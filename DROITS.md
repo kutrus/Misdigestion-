@@ -1,9 +1,9 @@
 # Mentions artistiques et droits
 
-Misdigestion est une œuvre artistique de fiction, expérimentale et non commerciale. Le menu, les personnages et les situations sont fictifs. Toute ressemblance avec des personnes ou événements réels serait fortuite. Les descriptions ne constituent ni des conseils médicaux ou nutritionnels, ni une offre de restauration. Certaines séquences peuvent être dérangeantes ou comporter des effets visuels et sonores intenses.
+Misdigestion est une œuvre artistique de fiction, expérimentale et non commerciale. Le menu, les personnages et les situations sont fictifs. Toute ressemblance serait fortuite. Aucun conseil médical ou nutritionnel. Certaines séquences peuvent être dérangeantes.
 
-## Médias et musique
-Avant publication, vérifier les droits de chaque vidéo, photographie, musique, parole et traduction. Utiliser des créations originales, des œuvres du domaine public ou des médias dont la licence autorise les usages envisagés, ou obtenir les autorisations nécessaires. Créditer les auteurs selon les conditions applicables. Un projet non commercial ne dispense pas de ces obligations.
+## Code
+La WTFPL version 2 s'applique uniquement au code du framework (index.html et framework/), dans la mesure des droits détenus par l'auteur. Les contenus artistiques, textes, photographies, vidéos et musiques en sont exclus.
 
-## Licence du projet
-Aucune licence ouverte générale n'est accordée à ce stade. Une licence du code et une licence distincte des contenus originaux pourront être choisies par l'auteur. Les droits des tiers sont exclus de toute future licence du projet.
+## Créations audiovisuelles
+Photographies originales de l'auteur ; paroles originales ; musiques réalisées avec Suno pendant un abonnement payant ; vidéos réalisées avec Kling AI à partir des photographies de l'auteur. Ces médias restent soumis aux droits applicables et aux conditions des services utilisés. Vérifier les autorisations de diffusion avant publication, notamment pour Kling AI et les éventuels droits à l'image. Aucune licence de redistribution des médias n'est accordée par la WTFPL.
