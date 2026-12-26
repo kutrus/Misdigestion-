@@ -38,3 +38,84 @@
 /* Fix intrinsic image sizing in the fixed-height projection stage. */
 .gallery-stage img {position:absolute;inset:0;min-width:0;min-height:0;max-width:100%;max-height:100%}
 #gallery-status {position:relative;z-index:1}
+
+/* An ordinary customer satisfaction terminal, outside the menu. */
+#book[data-mode="feedback"] {
+  --bg:#f7f7f5;
+  --ink:#222;
+  --accent:#777;
+  max-width:none;
+  font-family:Arial,Helvetica,sans-serif;
+  transition:none;
+}
+#feedback {
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(34px,7dvh,72px);
+  padding:32px 20px max(36px,env(safe-area-inset-bottom));
+}
+#book #feedback-question {
+  font:700 clamp(32px,8vw,52px)/1.14 Arial,Helvetica,sans-serif;
+  letter-spacing:-.04em;
+  margin:0;
+  text-align:center;
+}
+.feedback-options {
+  width:min(100%,440px);
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  justify-items:center;
+  gap:clamp(16px,5vw,36px);
+}
+#feedback .feedback-choice {
+  display:block;
+  position:relative;
+  border:0;
+  border-radius:50%;
+  width:min(100%,174px);
+  aspect-ratio:1;
+  padding:0;
+  color:#182421;
+  background:#50c66f;
+  box-shadow:0 6px 0 #329852,0 12px 23px #1824211a;
+  transition:transform .12s,box-shadow .12s;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+#feedback .feedback-negative {
+  color:#351e1c;
+  background:#f16a63;
+  box-shadow:0 6px 0 #cb4641,0 12px 23px #351e1c1a;
+}
+.feedback-face {display:block;position:absolute;inset:0}
+.feedback-eye {position:absolute;width:10%;height:10%;top:30%;border-radius:50%;background:currentColor}
+.feedback-eye-left {left:27%}
+.feedback-eye-right {right:27%}
+.feedback-mouth {
+  position:absolute;
+  left:26%;
+  top:49%;
+  width:48%;
+  height:25%;
+  border:0 solid currentColor;
+  border-bottom-width:clamp(4px,1.55vw,9px);
+  border-radius:0 0 100% 100% / 0 0 100% 100%;
+}
+.feedback-negative .feedback-mouth {
+  top:57%;
+  border-bottom-width:0;
+  border-top-width:clamp(4px,1.55vw,9px);
+  border-radius:100% 100% 0 0 / 100% 100% 0 0;
+}
+#feedback .feedback-choice:active,#feedback .feedback-choice.is-pressed {
+  transform:translateY(5px) scale(.96);
+  box-shadow:0 1px 0 #0003,0 4px 8px #0001;
+}
+#feedback .feedback-choice:disabled {opacity:1;cursor:default}
+#feedback .feedback-choice:focus-visible {outline:3px solid #252525;outline-offset:7px}
+@media(prefers-reduced-motion:reduce) {
+  #feedback .feedback-choice:active,#feedback .feedback-choice.is-pressed {transform:none;box-shadow:0 1px 0 #0003}
+}

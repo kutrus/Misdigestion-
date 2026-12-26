@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const visitVersion = Date.now().toString(36);
 const fresh = path => path + "?v=" + visitVersion;
 let current = 0, token = 0, sound = false;
-let galleryTimers = [], closeTimer = null, selection = 0;
+let galleryTimers = [], closeTimer = null, feedbackTimer = null, selection = 0;
 const audio = new Audio();
 audio.loop = true;
 
@@ -37,7 +37,8 @@ function showMode(mode) {
   $("menu-nav").hidden = mode !== "menu";
   $("closing").hidden = mode !== "closing";
   $("gallery").hidden = mode !== "gallery";
-  $("book").querySelector("header").hidden = mode === "gallery";
+  $("feedback").hidden = mode !== "feedback";
+  $("book").querySelector("header").hidden = mode === "gallery" || mode === "feedback";
 }
 function closeMenu() {
   if ($("book").dataset.mode !== "closing" || closeTimer !== null) return;
@@ -48,6 +49,36 @@ function closeMenu() {
     closeTimer = null;
     if (t === token && location.hash === "#23") go(24);
   }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 550);
+}
+function resetFeedback() {
+  clearTimeout(feedbackTimer);
+  feedbackTimer = null;
+  ["feedback-yes","feedback-no"].forEach(id=>{
+    $(id).disabled = false;
+    $(id).classList.remove("is-pressed");
+  });
+}
+function respondFeedback(event) {
+  if ($("book").dataset.mode !== "feedback" || feedbackTimer !== null) return;
+  const t = token;
+  event.currentTarget.classList.add("is-pressed");
+  $("feedback-yes").disabled = true;
+  $("feedback-no").disabled = true;
+  // The tap is never saved or sent; both buttons take the same route.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    try { navigator.vibrate?.(35); } catch {}
+  }
+  feedbackTimer = setTimeout(()=>{
+    feedbackTimer = null;
+    if (t === token && location.hash === "#25") go(26);
+  }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 180 : 420);
+}
+async function renderFeedback(folder,t) {
+  $("feedback-question").textContent = "C'était bien ?";
+  try {
+    const question = (await readFile(folder+"description.txt")).split(/\r?\n/)[0].trim();
+    if (t === token && question) $("feedback-question").textContent = question;
+  } catch {}
 }
 async function renderClosing(folder,t) {
   $("closing-title").textContent = "Fin du service";
@@ -171,6 +202,7 @@ async function renderGallery(folder,t) {
 async function render() {
   const t = ++token;
   cancelGallery();
+  resetFeedback();
   clearTimeout(closeTimer);
   closeTimer = null;
   delete $("book").dataset.closing;
@@ -181,11 +213,12 @@ async function render() {
   const folder = "content/" + (help ? "help" : paths[current]) + "/";
   const level = current===0 ? 0 : current===26 ? 5 : Math.ceil(current/5);
   $("book").dataset.level = !help && (current===11 || current===12) ? 1 : level;
-  const mode = !help && current===23 ? "closing" : !help && current===24 ? "gallery" : "menu";
+  const mode = !help && current===23 ? "closing" : !help && current===24 ? "gallery" : !help && current===25 ? "feedback" : "menu";
   showMode(mode);
   window.scrollTo(0,0);
   if (mode === "closing") return renderClosing(folder,t);
   if (mode === "gallery") return renderGallery(folder,t);
+  if (mode === "feedback") return renderFeedback(folder,t);
   $("chapter").textContent = help ? "Aide" : current===0 ? "Invitation" : current===26 ? "Épilogue" : "Chapitre "+level;
   $("counter").textContent = help ? "Help" : current+" / 26";
   $("prev").disabled = !help && current===0;
@@ -222,6 +255,8 @@ $("close-menu").onclick = closeMenu;
 $("closing-back").onclick = ()=>go(22);
 $("gallery-back").onclick = ()=>go(23);
 $("gallery-next").onclick = ()=>go(25);
+$("feedback-yes").onclick = respondFeedback;
+$("feedback-no").onclick = respondFeedback;
 $("sound").onclick = ()=>{
   sound=!sound;
   $("sound").textContent="Son : "+(sound?"oui":"non");
@@ -239,11 +274,12 @@ addEventListener("keydown",e=>{
   if(e.key==="ArrowRight") {
     if($("book").dataset.mode==="closing") closeMenu();
     else if($("book").dataset.mode==="gallery") go(25);
-    else $("next").click();
+    else if($("book").dataset.mode!=="feedback") $("next").click();
   }
   if(e.key==="ArrowLeft") {
     if($("book").dataset.mode==="closing") go(22);
     else if($("book").dataset.mode==="gallery") go(23);
+    else if($("book").dataset.mode==="feedback") go(24);
     else $("prev").click();
   }
 });

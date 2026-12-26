@@ -8,6 +8,9 @@ Site statique HTML/CSS/JS. Tester via un serveur HTTP local (python -m http.serv
 - `#23` : fermeture du menu à 00:00. Le texte de la couverture est dans `content/chapitre-5/page-23/description.txt` (titre en première ligne, puis sous-texte).
 - `#24` : galerie interactive, sans score ni interprétation imposée. Chaque sélection réalise portrait → image → même portrait. Les images sont servies localement dans le dépôt, sans serveur applicatif.
 - Dans `content/chapitre-5/page-24/`, remplacer `portrait.jpg` par le portrait de l'artiste et les six fichiers `01-repas.jpg` à `06-soleil.jpg` par les véritables images, ou modifier les noms dans `gallery.json`. Ce JSON contient les textes alternatifs descriptifs, les crédits et les durées des plans en millisecondes. Adapter ou supprimer les anciens crédits au remplacement des images. Les images provisoires restent sous leurs licences respectives ; elles ne sont pas couvertes par la licence du framework. Le portrait d'archive n'est pas celui de l'artiste. Les miniatures sont cadrées par CSS.
-- Le texte de consigne est dans `page-24/description.txt`. La page 25 et l'épilogue restent réservés à la suite artistique.
+- Le texte de consigne est dans `page-24/description.txt`. La page 25 est un écran d'évaluation. Les deux choix mènent à la page 26 sans enregistrer ni transmettre la réponse. L'épilogue reste inchangé.
 
 Le portrait d'archive est grossi par les paramètres facultatifs `zoom` et `focus` dans `gallery.json` afin de mettre le visage en valeur. Retirer ces deux paramètres lors du remplacement du portrait si le cadrage d'origine convient.
+
+
+- `#25` : borne de satisfaction, deux boutons. Question modifiable dans `content/chapitre-5/page-25/description.txt`. Réponse visuelle momentanée et vibration facultative selon la compatibilité du navigateur ; aucun vote stocké ou envoyé, aucun branchement des réponses.
