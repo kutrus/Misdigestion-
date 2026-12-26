@@ -1,4 +1,32 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#161411"><title>Misdigestion — Menu</title><link rel="stylesheet" href="framework/style.css?v=11"></head><body><main id="book" data-level="0"><header><span>MISDIGESTION</span><a id="header-help" href="#help">Help</a></header><section id="page" tabindex="-1" aria-labelledby="title"><div class="media" id="menu-media"><video id="video" loop playsinline preload="metadata"></video><div id="placeholder">FILM À VENIR</div></div><article id="menu-copy"><small id="chapter"></small><h1 id="title"></h1><div id="description"></div></article></section><section id="closing" tabindex="-1" hidden aria-labelledby="closing-title">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#161411"><title>Misdigestion — Menu</title><link rel="stylesheet" href="framework/style.css?v=12"></head><body><main id="book" data-level="0" data-mode="preflight"><header hidden><span>MISDIGESTION</span><a id="header-help" href="#help">Help</a></header><section id="page" hidden tabindex="-1" aria-labelledby="title"><div class="media" id="menu-media"><video id="video" loop playsinline preload="auto"></video><div id="placeholder">FILM À VENIR</div></div><article id="menu-copy"><small id="chapter"></small><h1 id="title"></h1><div id="description"></div></article></section><section id="preflight" tabindex="-1" aria-labelledby="preflight-title">
+  <div class="preflight-panel">
+    <h1 id="preflight-title">Avant de commencer</h1>
+    <p class="preflight-intro">Pour profiter pleinement de l’expérience, vérifiez ces quelques réglages sur votre appareil.</p>
+    <div class="preflight-list">
+      <div class="preflight-row">
+        <div><h2>Son</h2><p>Vérifiez que vous entendez le son de test et ajustez votre volume.</p></div>
+        <button id="preflight-sound" type="button">Tester</button>
+        <p id="preflight-sound-status" class="preflight-status" role="status">Activé par défaut.</p>
+      </div>
+      <div class="preflight-row">
+        <div><h2>Caméra</h2><p>Autorisez son accès si vous souhaitez utiliser l’appareil photo durant l’expérience.</p></div>
+        <button id="preflight-camera" type="button" aria-label="Autoriser la caméra">Autoriser</button>
+        <p id="preflight-camera-status" class="preflight-status" role="status">Facultatif.</p>
+      </div>
+      <div class="preflight-row">
+        <div><h2>Microphone</h2><p>Autorisez son accès si vous souhaitez enregistrer votre voix.</p></div>
+        <button id="preflight-mic" type="button" aria-label="Autoriser le microphone">Autoriser</button>
+        <p id="preflight-mic-status" class="preflight-status" role="status">Facultatif.</p>
+      </div>
+    </div>
+    <p class="preflight-note">Aucune photo ni aucun son n’est enregistré lors de ces vérifications. Si vous choisissez ensuite un fichier ou créez une contribution, elle reste temporairement sur cet appareil : rien n’est transmis à l’auteur.</p>
+    <p class="preflight-note">Vous pouvez continuer sans autoriser ces accès ; certaines interactions pourront être indisponibles. Votre navigateur peut demander à nouveau une autorisation au moment de l’utiliser.</p>
+    <p class="preflight-note">Cette œuvre peut contenir des images et des sons intenses. Vous pouvez ajuster votre volume ou quitter à tout moment.</p>
+    <button id="preflight-start" type="button">Commencer l’expérience</button>
+    <a id="preflight-help" href="#help">Help</a>
+  </div>
+</section>
+<section id="closing" tabindex="-1" hidden aria-labelledby="closing-title">
   <div class="closing-cover">
     <p class="closing-brand">MISDIGESTION</p>
     <div class="closing-rule"></div>
@@ -73,7 +101,7 @@
     </form>
   </div>
 </section>
-<nav id="menu-nav" aria-label="Navigation">
+<nav id="menu-nav" aria-label="Navigation" hidden>
   <button id="prev" class="nav-arrow" type="button" aria-label="Page précédente"><span class="chevron chevron-left" aria-hidden="true"></span></button>
   <div class="nav-center">
     <span id="counter" aria-live="polite" aria-atomic="true"></span>
@@ -81,5 +109,6 @@
     <a id="nav-help" href="#help" hidden>Help</a>
   </div>
   <button id="next" class="nav-arrow" type="button" aria-label="Page suivante"><span class="chevron chevron-right" aria-hidden="true"></span></button>
-</nav></main><script src="framework/expression.js?v=2"></script><script src="framework/book.js?v=11"></script></body></html>
+</nav></main><script src="framework/expression.js?v=2"></script><script src="framework/preflight.js?v=1"></script><script src="framework/book.js?v=12"></script></body></html>
+
 

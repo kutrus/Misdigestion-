@@ -6,6 +6,8 @@ const visitVersion = Date.now().toString(36);
 const fresh = path => path + "?v=" + visitVersion;
 let current = 0, token = 0, sound = true;
 let videoBlocked = false, audioBlocked = false, videoAttempt = 0, audioAttempt = 0;
+let videoPlayPending = false, videoMonitor = null, mediaResume = null;
+const audioChecks = new Map();
 let helpReturn = false, renderedOnce = false;
 let galleryTimers = [], closeTimer = null, feedbackTimer = null, selection = 0;
 const audio = new Audio();
@@ -25,11 +27,13 @@ function navigateBack() {
     else location.replace("#" + current);
     return;
   }
+  if ($("book").dataset.mode === "preflight") return;
   if (current > 0 && allowLeave()) go(current - 1);
+  else if (current === 0) location.hash = "#preparation";
 }
 function navigateNext() {
   const mode = $("book").dataset.mode;
-  if (location.hash === "#help") return;
+  if (location.hash === "#help" || mode === "preflight") return;
   if ($("next").disabled) return;
   if (mode === "closing") closeMenu();
   else if (mode === "expression") $("expression-send").click();
@@ -48,8 +52,8 @@ function updateNavigation(mode, help) {
   $("sound").hidden = !menu || help;
   $("nav-help").hidden = menu || help;
   $("header-help").hidden = help;
-  $("prev").disabled = !help && current === 0;
-  $("prev").setAttribute("aria-label",help ? "Retour à la lecture" : "Page précédente");
+  $("prev").disabled = false;
+  $("prev").setAttribute("aria-label",help ? "Retour à la lecture" : current===0 ? "Retour à la préparation" : "Page précédente");
   $("next").disabled = help || current === LAST_PAGE || mode === "feedback" || mode === "expression";
   $("next").setAttribute("aria-label", mode === "expression" ? "Envoyer et continuer" : mode === "closing" ? "Fermer le menu et continuer" : "Page suivante");
 }
@@ -60,24 +64,121 @@ function updateSoundControl() {
   button.setAttribute("aria-label", sound && !blocked ? "Couper le son" : "Activer le son");
   button.setAttribute("aria-pressed", String(sound && !blocked));
 }
-function playSceneVideo() {
+function playSceneVideo(tryAudible = true) {
   const v = $("video"), t = token, attempt = ++videoAttempt;
   if (!v.getAttribute("src")) return;
-  v.muted = !sound;
+  const audible = sound && (tryAudible || !videoBlocked);
+  v.muted = !audible;
+  videoPlayPending = true;
   v.play().then(()=>{
     if (t !== token || attempt !== videoAttempt) return;
-    videoBlocked = false;
+    videoPlayPending = false;
+    if (audible || !sound) videoBlocked = false;
     updateSoundControl();
   }).catch(error=>{
     if (t !== token || attempt !== videoAttempt) return;
-    if (sound && error?.name === "NotAllowedError") {
+    videoPlayPending = false;
+    if (audible && error?.name === "NotAllowedError") {
       // Autoplay with sound requires a user gesture in some browsers.
       videoBlocked = true;
       v.muted = true;
       updateSoundControl();
-      v.play().catch(()=>{});
+      videoPlayPending = true;
+      v.play().catch(()=>{}).finally(()=>{
+        if (t === token && attempt === videoAttempt) videoPlayPending = false;
+      });
     }
   });
+}
+function prepareSceneAudio(folder, t) {
+  const url = fresh(folder+"audio.mp3");
+  if (!audioChecks.has(url)) {
+    // Drop-in audio remains supported, but a missing MP3 must never open a
+    // second media player or interrupt the video on a mobile browser.
+    audioChecks.set(url, fetch(url,{method:"HEAD"}).then(r=>r.ok).catch(()=>false));
+  }
+  audioChecks.get(url).then(exists=>{
+    if (!exists || t !== token || $("book").dataset.mode !== "menu") return;
+    audio.onerror = ()=>{if(t===token) {audioBlocked=false;updateSoundControl();}};
+    audio.src = url;
+    if (sound) playSceneAudio();
+  });
+}
+function startVideoMonitor(t) {
+  const v=$("video");
+  let previous=v.currentTime || 0, lastProgress=Date.now(), lastAttempt=0, reloads=0;
+  let recovering=false, recoverStarted=0;
+  const currentScene=()=>t===token && $("book").dataset.mode==="menu" && !!v.getAttribute("src");
+  const inView=()=>{
+    if (document.hidden) return false;
+    const rect=v.getBoundingClientRect();
+    return rect.width>0 && rect.height>0 && rect.bottom>0 && rect.top<window.innerHeight;
+  };
+  function recover() {
+    if (!currentScene() || !inView() || reloads>=2) return;
+    const at=v.currentTime||0;
+    reloads++;recovering=true;recoverStarted=Date.now();
+    ++videoAttempt;
+    videoPlayPending=false;
+    $("placeholder").textContent="Reconnexion…";
+    $("placeholder").style.display="grid";
+    v.onloadedmetadata=()=>{
+      if (!currentScene()) return;
+      v.onloadedmetadata=null;
+      try { if (Number.isFinite(v.duration)&&at>0&&at<v.duration-.15) v.currentTime=at; } catch {}
+      recovering=false;lastProgress=Date.now();
+      playSceneVideo(false);
+    };
+    v.load();
+  }
+  mediaResume=()=>{
+    if (!currentScene() || !inView()) return;
+    lastProgress=Date.now();previous=v.currentTime||0;
+    if (!videoPlayPending && (v.paused||v.ended) && !v.error) {
+      if(v.ended) try {v.currentTime=0;} catch {}
+      playSceneVideo(false);
+    }
+  };
+  v.onended=()=>{
+    if(!currentScene() || document.hidden) return;
+    try{v.currentTime=0;}catch{}
+    playSceneVideo(false);
+  };
+  videoMonitor=setInterval(()=>{
+    if (!currentScene()) return;
+    const now=Date.now(), position=v.currentTime||0;
+    if (!inView()) {previous=position;lastProgress=now;return;}
+    if(v.error && v.error.code!==2) return;
+    if(recovering) {
+      if(now-recoverStarted>7000) recovering=false; else return;
+    }
+    if (Math.abs(position-previous)>.04) {
+      previous=position;lastProgress=now;
+      return;
+    }
+    if (v.ended) {
+      try{v.currentTime=0;}catch{}
+      playSceneVideo(false);lastProgress=now;return;
+    }
+    if (v.paused && !v.error && !videoPlayPending && now-lastAttempt>1800) {
+      lastAttempt=now;
+      playSceneVideo(false);
+    }
+    // Time (not frame appearance) detects an actual stalled decoder or stream.
+    if(now-lastProgress>6500 && reloads<2) {
+      lastProgress=now;
+      recover();
+    }
+  },1000);
+}
+function testEntrySound() {
+  const v=$("video");
+  sound=true;
+  // A short, neutral diagnostic tone on the same player gives browsers a
+  // genuine user interaction before the main experience.
+  v.pause();v.loop=false;v.muted=false;
+  v.src=fresh("framework/sound-check.mp4");
+  return v.play();
 }
 function playSceneAudio() {
   if (!sound || !audio.getAttribute("src")) return;
@@ -105,11 +206,14 @@ function cancelGallery() {
 }
 function clearMedia() {
   const v = $("video");
-  v.onloadeddata = null;
+  clearInterval(videoMonitor);videoMonitor=null;mediaResume=null;
+  v.onloadeddata = null;v.onloadedmetadata=null;v.onended=null;v.onplaying=null;
   v.onerror = null;
+  videoPlayPending=false;
   v.pause();
   v.removeAttribute("src");
   v.load();
+  $("placeholder").textContent = "FILM À VENIR";
   $("placeholder").style.display = "grid";
   videoAttempt++; audioAttempt++;
   videoBlocked = false; audioBlocked = false;
@@ -117,6 +221,7 @@ function clearMedia() {
   updateSoundControl();
   audio.pause();
   audio.removeAttribute("src");
+  audio.load();
 }
 async function readFile(file) {
   const r = await fetch(fresh(file));
@@ -126,13 +231,14 @@ async function readFile(file) {
 function showMode(mode) {
   $("book").dataset.mode = mode;
   $("page").hidden = mode !== "menu";
-  $("menu-nav").hidden = false;
+  $("menu-nav").hidden = mode === "preflight";
+  $("preflight").hidden = mode !== "preflight";
   $("closing").hidden = mode !== "closing";
   $("gallery").hidden = mode !== "gallery";
   $("feedback").hidden = mode !== "feedback";
   $("who").hidden = mode !== "who";
   $("expression").hidden = mode !== "expression";
-  $("book").querySelector("header").hidden = mode === "gallery" || mode === "feedback" || mode === "who" || mode === "expression";
+  $("book").querySelector("header").hidden = mode === "gallery" || mode === "feedback" || mode === "who" || mode === "expression" || mode === "preflight";
 }
 function closeMenu() {
   if ($("book").dataset.mode !== "closing" || closeTimer !== null) return;
@@ -322,11 +428,24 @@ async function render() {
   cancelGallery();
   resetFeedback();
   ExpressionStage.reset();
+  PreflightStage.reset();
   clearTimeout(closeTimer);
   closeTimer = null;
   delete $("book").dataset.closing;
   clearMedia();
   const help = location.hash === "#help";
+  const preflight = !location.hash || location.hash === "#preparation";
+  if(preflight) {
+    current=0;helpReturn=false;
+    $("book").dataset.page="preparation";
+    $("book").dataset.level="0";
+    showMode("preflight");
+    window.scrollTo(0,0);
+    if(renderedOnce) $("preflight").focus({preventScroll:true});
+    renderedOnce=true;
+    PreflightStage.activate(testEntrySound,()=>{sound=true;go(0);});
+    return;
+  }
   if (!help) helpReturn = false;
   const n = Number(location.hash.slice(1));
   if (!help && n===LAST_PAGE && !expressionCompleted) {
@@ -370,29 +489,32 @@ async function render() {
   if(t!==token) return;
   $("menu-copy").setAttribute("aria-busy","false");
   const v = $("video");
-  v.onloadeddata = ()=>{
+  v.onloadeddata = v.onplaying = ()=>{
     if(t===token) {
       $("menu-media").hidden=false;
       $("placeholder").style.display="none";
-
     }
   };
-  v.onerror = ()=>{ if(t===token) {$("placeholder").style.display="grid";$("menu-media").hidden=help;videoBlocked=false;updateSoundControl();} };
+  v.onerror = ()=>{
+    if(t!==token) return;
+    $("placeholder").textContent = v.error?.code===2 ? "Connexion interrompue" : "FILM À VENIR";
+    $("placeholder").style.display="grid";
+    $("menu-media").hidden=help;
+    videoBlocked=false;videoPlayPending=false;
+    updateSoundControl();
+  };
+  v.loop=true;
   v.muted = !sound;
   v.src = fresh(folder+"video.mp4");
   playSceneVideo();
-  if(!help) {
-    audio.onerror = ()=>{if(t===token) {audioBlocked=false;updateSoundControl();}};
-    if(sound) {
-      audio.src = fresh(folder+"audio.mp3");
-      playSceneAudio();
-    }
-  }
+  startVideoMonitor(t);
+  if(!help) prepareSceneAudio(folder,t);
 }
 $("next").onclick = navigateNext;
 $("prev").onclick = navigateBack;
 $("header-help").onclick = openHelp;
 $("nav-help").onclick = openHelp;
+$("preflight-help").onclick = openHelp;
 $("close-menu").onclick = closeMenu;
 $("feedback-yes").onclick = respondFeedback;
 $("feedback-no").onclick = respondFeedback;
@@ -402,7 +524,6 @@ $("sound").onclick = ()=>{
     sound=true;
     videoBlocked=false; audioBlocked=false;
     playSceneVideo();
-    if (!audio.getAttribute("src") && location.hash!=="#help") audio.src=fresh("content/"+paths[current]+"/audio.mp3");
     playSceneAudio();
   } else {
     sound=false;
@@ -417,6 +538,9 @@ $("sound").onclick = ()=>{
 // Retry an audible start as soon as the reader naturally interacts.
 document.addEventListener("click",retrySoundOnGesture,true);
 document.addEventListener("keydown",retrySoundOnGesture,true);
+document.addEventListener("visibilitychange",()=>{
+  if (!document.hidden) mediaResume?.();
+});
 addEventListener("hashchange",render);
 addEventListener("keydown",e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey || e.target.closest?.("button,a,summary,input,textarea,audio,video")) return;
@@ -424,5 +548,6 @@ addEventListener("keydown",e=>{
   if(e.key==="ArrowLeft") { e.preventDefault(); navigateBack(); }
 });
 render();
+
 
 
