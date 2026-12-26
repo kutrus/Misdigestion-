@@ -23,6 +23,7 @@ const ExpressionStage = (() => {
   }
   function updateSend() {
     $("expression-send").disabled = !active || !valid();
+    if(active) $("next").disabled = $("expression-send").disabled;
   }
   function safeFile(file,kind) {
     if (!file || file.size<=0) return false;
@@ -285,5 +286,9 @@ const ExpressionStage = (() => {
     if(recorder?.state==="recording") toggleAudio();
   });
   addEventListener("pagehide",reset);
-  return {reset,activate};
+  function hasDraft() {
+    return active && (valid() || cameraStream !== null || recorder !== null || $("expression-selfie").disabled || $("expression-record").disabled);
+  }
+  return {reset,activate,hasDraft};
 })();
+

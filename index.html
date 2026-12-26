@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#161411"><title>Misdigestion — Menu</title><link rel="stylesheet" href="framework/style.css?v=8"></head><body><main id="book" data-level="0"><header><span>MISDIGESTION</span><a href="#help">Help</a></header><section id="page"><div class="media"><video id="video" muted loop playsinline preload="metadata"></video><div id="placeholder">FILM À VENIR</div></div><article><small id="chapter"></small><h1 id="title"></h1><div id="description"></div></article></section><section id="closing" hidden aria-labelledby="closing-title">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#161411"><title>Misdigestion — Menu</title><link rel="stylesheet" href="framework/style.css?v=9"></head><body><main id="book" data-level="0"><header><span>MISDIGESTION</span><a id="header-help" href="#help">Help</a></header><section id="page" tabindex="-1" aria-labelledby="title"><div class="media"><video id="video" muted loop playsinline preload="metadata"></video><div id="placeholder">FILM À VENIR</div><button id="video-toggle" type="button" aria-label="Mettre la vidéo en pause" hidden><span aria-hidden="true">Ⅱ</span></button></div><article id="menu-copy"><small id="chapter"></small><h1 id="title"></h1><div id="description"></div></article></section><section id="closing" tabindex="-1" hidden aria-labelledby="closing-title">
   <div class="closing-cover">
     <p class="closing-brand">MISDIGESTION</p>
     <div class="closing-rule"></div>
@@ -6,10 +6,9 @@
     <h1 id="closing-title">Fin du service</h1>
     <p id="closing-description"></p>
     <button id="close-menu" type="button">Fermer le menu <span aria-hidden="true">→</span></button>
-    <button id="closing-back" type="button" class="quiet-action">Page précédente</button>
   </div>
 </section>
-<section id="gallery" hidden aria-label="Galerie interactive">
+<section id="gallery" tabindex="-1" hidden aria-label="Galerie interactive">
   <div id="gallery-stage" class="gallery-stage">
     <img id="gallery-image" alt="" hidden>
     <p id="gallery-status" role="status">Chargement…</p>
@@ -17,15 +16,10 @@
   <div class="gallery-content">
     <p id="gallery-instruction">Sélectionnez une image.</p>
     <div id="gallery-grid" aria-label="Images à associer"></div>
-    <div class="gallery-actions">
-      <button id="gallery-back" type="button">‹ Retour</button>
-      <button id="gallery-next" type="button">Continuer ›</button>
-    </div>
     <details id="gallery-credits"><summary>Crédits des images</summary><ul id="credits-list"></ul></details>
-    <a class="gallery-help" href="#help">Help</a>
   </div>
 </section>
-<section id="feedback" hidden aria-labelledby="feedback-question">
+<section id="feedback" tabindex="-1" hidden aria-labelledby="feedback-question">
   <h1 id="feedback-question">C'était bien ?</h1>
   <div class="feedback-options" role="group" aria-labelledby="feedback-question">
     <button class="feedback-choice feedback-positive" id="feedback-yes" type="button" aria-label="Oui">
@@ -36,10 +30,10 @@
     </button>
   </div>
 </section>
-<section id="who" hidden aria-label="Qui ?">
+<section id="who" tabindex="-1" hidden aria-label="Qui ?">
   <button id="who-next" type="button" aria-label="Qui ? — Continuer">Qui ?</button>
 </section>
-<section id="expression" hidden aria-labelledby="expression-title">
+<section id="expression" tabindex="-1" hidden aria-labelledby="expression-title">
   <div class="expression-panel">
     <h1 id="expression-title">Qui décide ?</h1>
     <form id="expression-form" autocomplete="off">
@@ -79,4 +73,12 @@
     </form>
   </div>
 </section>
-<nav id="menu-nav"><button id="prev" aria-label="Page précédente">‹</button><span id="counter"></span><button id="sound" aria-label="Activer le son">Son : non</button><button id="next" aria-label="Page suivante">›</button></nav></main><script src="framework/expression.js?v=1"></script><script src="framework/book.js?v=8"></script></body></html>
+<nav id="menu-nav" aria-label="Navigation">
+  <button id="prev" class="nav-arrow" type="button" aria-label="Page précédente"><span class="chevron chevron-left" aria-hidden="true"></span></button>
+  <div class="nav-center">
+    <span id="counter" aria-live="polite" aria-atomic="true"></span>
+    <button id="sound" type="button" aria-label="Activer le son" aria-pressed="false">Son : non</button>
+    <a id="nav-help" href="#help" hidden>Help</a>
+  </div>
+  <button id="next" class="nav-arrow" type="button" aria-label="Page suivante"><span class="chevron chevron-right" aria-hidden="true"></span></button>
+</nav></main><script src="framework/expression.js?v=2"></script><script src="framework/book.js?v=9"></script></body></html>

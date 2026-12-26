@@ -183,3 +183,81 @@
 .expression-audio-list audio {width:100%;display:block}
 .expression-audio-list .expression-attachment .expression-remove {top:5px;right:6px}
 .expression-attachment {margin:0}
+
+
+/* Shared, accessible navigation across every scene. The artwork remains distinct. */
+:root {color-scheme:light; -webkit-text-size-adjust:100%; text-size-adjust:100%}
+body {overflow-x:hidden}
+#book {display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;overflow-wrap:anywhere}
+#book > header {flex:none;padding-top:max(18px,env(safe-area-inset-top));padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right))}
+#book > header a {display:inline-flex;align-items:center;min-height:44px;margin-block:-12px;text-underline-offset:3px}
+#book > section:not([hidden]) {flex:1 0 auto;min-width:0}
+#page {padding-bottom:24px}
+#page article {padding-bottom:32px}
+#book > section:focus {outline:none}
+#closing,#gallery,#feedback,#who,#expression {min-height:0}
+#closing {padding-block:32px}
+#gallery {padding-block:clamp(16px,4vw,32px)}
+#feedback {padding-top:max(32px,env(safe-area-inset-top));padding-bottom:32px}
+#who {padding-top:max(24px,env(safe-area-inset-top))}
+#expression {padding-top:max(32px,env(safe-area-inset-top));padding-bottom:28px}
+#expression .expression-panel {margin:auto}
+#book[data-mode="feedback"],#book[data-mode="expression"] {--nav-line:#dededb;--nav-fill:#f7f7f5;--nav-control:#e5e5e2;--nav-text:#343434}
+#book[data-mode="gallery"] {--nav-line:#343434;--nav-fill:#0b0c0d;--nav-control:#252628;--nav-text:#e2e2e0}
+#book[data-mode="who"] {--nav-line:#151515;--nav-fill:#000;--nav-control:#171717;--nav-text:#aaa}
+#book[data-mode="closing"] {--nav-line:#5a4c36;--nav-fill:#181613;--nav-control:#312a20;--nav-text:#e7dcc8}
+#book[data-level="2"] {--accent:#4d5e6b}
+#book[data-level="4"] {--accent:#c38a8a}
+#book[data-level="5"] {--accent:#959595}
+#menu-nav {
+  position:sticky;bottom:0;left:auto;transform:none;width:100%;
+  display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:12px;
+  flex:none;z-index:20;margin-top:auto;
+  padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  background:var(--nav-fill,var(--bg));color:var(--nav-text,var(--ink));
+  border-top:1px solid var(--nav-line,var(--accent));
+}
+.nav-center {min-width:0;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2.5vw,16px)}
+#menu-nav button,#menu-nav a {font:500 13px/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;touch-action:manipulation;min-height:48px}
+#menu-nav .nav-arrow {display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid transparent;border-radius:14px;background:var(--nav-control,transparent);color:inherit;transition:background .14s,transform .14s}
+#menu-nav .nav-arrow:disabled {opacity:.27;cursor:default}
+.chevron {display:block;width:12px;height:12px;border-top:2px solid currentColor;border-right:2px solid currentColor}
+.chevron-left {transform:rotate(-135deg);margin-left:4px}
+.chevron-right {transform:rotate(45deg);margin-right:4px}
+#counter {white-space:nowrap;font:500 13px/1.3 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+#menu-nav #sound {border:1px solid var(--accent);border-radius:24px;padding:0 12px;white-space:nowrap}
+#menu-nav #nav-help {display:inline-flex;align-items:center;justify-content:center;min-width:48px;padding:0 10px;text-decoration:none;color:inherit;opacity:.8}
+#menu-nav .nav-arrow:active:not(:disabled),#menu-nav #sound:active {transform:scale(.94)}
+#book a:focus-visible,#book button:focus-visible,#book textarea:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+#book[data-mode="who"] #menu-nav {border-color:transparent}
+#book[data-mode="who"] #menu-nav .nav-arrow {background:transparent}
+#book[data-mode="who"] #nav-help {color:#aaa}
+#video-toggle {position:absolute;z-index:2;right:12px;bottom:12px;display:grid;place-items:center;width:44px;min-height:44px;padding:0;border:1px solid #ffffff5c;background:#161411c9;color:#fff;border-radius:50%;font:600 16px/1 system-ui,sans-serif}
+#expression .expression-remove {width:44px;height:44px;min-height:44px}
+.expression-audio-list .expression-attachment figcaption {padding-right:52px;min-height:48px}
+#expression .expression-option {border-radius:12px}
+#expression-send {border-radius:12px}
+#expression-form {gap:14px}
+#expression-text {scroll-margin-block:24px}
+#gallery-grid button {touch-action:manipulation}
+@media (hover:hover) {
+  #menu-nav .nav-arrow:hover:not(:disabled) {border-color:currentColor}
+  #menu-nav #nav-help:hover {text-decoration:underline}
+  #expression .expression-action:hover:not(:disabled) {background:#f4f4f2}
+}
+@media(max-width:350px) {
+  #menu-nav {gap:6px;padding-inline:10px;grid-template-columns:44px minmax(0,1fr) 44px}
+  #menu-nav .nav-arrow {width:44px;min-height:44px;height:44px}
+  #menu-nav #sound {padding-inline:8px}
+  .nav-center {gap:6px}
+  #expression .expression-action {padding:14px 12px}
+}
+@media(max-height:500px) and (orientation:landscape) {
+  #feedback {gap:24px}
+  #feedback .feedback-choice {width:min(100%,84px)}
+}
+@media(prefers-reduced-motion:reduce) {
+  #menu-nav .nav-arrow:active:not(:disabled),#menu-nav #sound:active {transform:none}
+}
+/* The form's footer is part of the scroll flow: it never covers a keyboard or a field. */
+#book[data-mode="expression"] #menu-nav {position:relative;bottom:auto}

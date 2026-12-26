@@ -5,12 +5,64 @@ const $ = id => document.getElementById(id);
 const visitVersion = Date.now().toString(36);
 const fresh = path => path + "?v=" + visitVersion;
 let current = 0, token = 0, sound = false;
+let motionPaused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let helpReturn = false, renderedOnce = false;
 let galleryTimers = [], closeTimer = null, feedbackTimer = null, selection = 0;
 const audio = new Audio();
 audio.loop = true;
 
 function go(i) {
   location.hash = String(Math.max(0, Math.min(LAST_PAGE, i)));
+}
+function allowLeave() {
+  return $("book").dataset.mode !== "expression" ||
+    !ExpressionStage.hasDraft() ||
+    window.confirm("Quitter cette page ? Votre contribution et les médias en cours seront effacés.");
+}
+function navigateBack() {
+  if (location.hash === "#help") {
+    if (helpReturn) { helpReturn = false; history.back(); }
+    else location.replace("#" + current);
+    return;
+  }
+  if (current > 0 && allowLeave()) go(current - 1);
+}
+function navigateNext() {
+  const mode = $("book").dataset.mode;
+  if (location.hash === "#help") return;
+  if ($("next").disabled) return;
+  if (mode === "closing") closeMenu();
+  else if (mode === "expression") $("expression-send").click();
+  else if (current < LAST_PAGE && mode !== "feedback") go(current + 1);
+}
+function openHelp(event) {
+  event.preventDefault();
+  if (location.hash === "#help" || !allowLeave()) return;
+  helpReturn = true;
+  location.hash = "#help";
+}
+function updateNavigation(mode, help) {
+  const menu = mode === "menu";
+  $("counter").hidden = !menu;
+  $("counter").textContent = help ? "Help" : current + " / " + LAST_PAGE;
+  $("sound").hidden = !menu || help;
+  $("nav-help").hidden = menu || help;
+  $("header-help").hidden = help;
+  $("prev").disabled = !help && current === 0;
+  $("prev").setAttribute("aria-label",help ? "Retour à la lecture" : "Page précédente");
+  $("next").disabled = help || current === LAST_PAGE || mode === "feedback" || mode === "expression";
+  $("next").setAttribute("aria-label", mode === "expression" ? "Envoyer et continuer" : mode === "closing" ? "Fermer le menu et continuer" : "Page suivante");
+}
+function updateVideoToggle() {
+  const button = $("video-toggle");
+  button.setAttribute("aria-label", motionPaused ? "Lire la vidéo" : "Mettre la vidéo en pause");
+  button.textContent = motionPaused ? "▶" : "Ⅱ";
+}
+function showVideo() {
+  const v = $("video");
+  if (motionPaused) v.pause();
+  else v.play().catch(()=>{});
+  updateVideoToggle();
 }
 function cancelGallery() {
   selection++;
@@ -25,6 +77,7 @@ function clearMedia() {
   v.removeAttribute("src");
   v.load();
   $("placeholder").style.display = "grid";
+  $("video-toggle").hidden = true;
   audio.pause();
   audio.removeAttribute("src");
 }
@@ -36,7 +89,7 @@ async function readFile(file) {
 function showMode(mode) {
   $("book").dataset.mode = mode;
   $("page").hidden = mode !== "menu";
-  $("menu-nav").hidden = mode !== "menu";
+  $("menu-nav").hidden = false;
   $("closing").hidden = mode !== "closing";
   $("gallery").hidden = mode !== "gallery";
   $("feedback").hidden = mode !== "feedback";
@@ -48,6 +101,7 @@ function closeMenu() {
   if ($("book").dataset.mode !== "closing" || closeTimer !== null) return;
   const t = token;
   $("close-menu").disabled = true;
+  $("next").disabled = true;
   $("book").dataset.closing = "true";
   closeTimer = setTimeout(()=>{
     closeTimer = null;
@@ -236,6 +290,7 @@ async function render() {
   delete $("book").dataset.closing;
   clearMedia();
   const help = location.hash === "#help";
+  if (!help) helpReturn = false;
   const n = Number(location.hash.slice(1));
   if (!help && n===LAST_PAGE && !expressionCompleted) {
     location.replace("#27");
@@ -247,20 +302,23 @@ async function render() {
   $("book").dataset.level = !help && (current===11 || current===12) ? 1 : level;
   const mode = !help && current===23 ? "closing" : !help && current===24 ? "gallery" : !help && current===25 ? "feedback" : !help && current===26 ? "who" : !help && current===27 ? "expression" : "menu";
   showMode(mode);
+  updateNavigation(mode,help);
   window.scrollTo(0,0);
+  // Focus the newly displayed stage, never a hidden or disabled control.
+  const stage = $(mode === "menu" ? "page" : mode);
+  if (renderedOnce) stage.focus({preventScroll:true});
+  renderedOnce = true;
   if (mode === "closing") return renderClosing(folder,t);
   if (mode === "gallery") return renderGallery(folder,t);
   if (mode === "feedback") return renderFeedback(folder,t);
   if (mode === "who") return renderWho(folder,t);
   if (mode === "expression") return renderExpression(folder,t);
   $("chapter").textContent = help ? "Aide" : current===0 ? "Invitation" : current===LAST_PAGE ? "Épilogue" : "Chapitre "+level;
-  $("counter").textContent = help ? "Help" : current+" / "+LAST_PAGE;
-  $("prev").disabled = !help && current===0;
-  $("next").disabled = !help && current===LAST_PAGE;
   $("page").style.animation = "none";
   void $("page").offsetWidth;
   $("page").style.animation = "";
-  $("title").textContent = "";
+  $("title").textContent = "Chargement…";
+  $("menu-copy").setAttribute("aria-busy","true");
   $("description").textContent = "";
   try {
     const lines = (await readFile(folder+"description.txt")).split(/\r?\n/);
@@ -271,11 +329,16 @@ async function render() {
     if(t===token) $("title").textContent = "Contenu à venir";
   }
   if(t!==token) return;
+  $("menu-copy").setAttribute("aria-busy","false");
   const v = $("video");
   v.onloadeddata = ()=>{
-    if(t===token) { $("placeholder").style.display="none"; v.play().catch(()=>{}); }
+    if(t===token) {
+      $("placeholder").style.display="none";
+      $("video-toggle").hidden=false;
+      showVideo();
+    }
   };
-  v.onerror = ()=>{ if(t===token) $("placeholder").style.display="grid"; };
+  v.onerror = ()=>{ if(t===token) {$("placeholder").style.display="grid";$("video-toggle").hidden=true;} };
   v.muted = !sound;
   v.src = fresh(folder+"video.mp4");
   if(sound) {
@@ -283,12 +346,15 @@ async function render() {
     audio.play().catch(()=>{});
   }
 }
-$("next").onclick = ()=>location.hash==="#help" ? go(current) : go(current+1);
-$("prev").onclick = ()=>location.hash==="#help" ? go(current) : go(current-1);
+$("next").onclick = navigateNext;
+$("prev").onclick = navigateBack;
+$("header-help").onclick = openHelp;
+$("nav-help").onclick = openHelp;
+$("video-toggle").onclick = ()=>{
+  motionPaused = !motionPaused;
+  showVideo();
+};
 $("close-menu").onclick = closeMenu;
-$("closing-back").onclick = ()=>go(22);
-$("gallery-back").onclick = ()=>go(23);
-$("gallery-next").onclick = ()=>go(25);
 $("feedback-yes").onclick = respondFeedback;
 $("feedback-no").onclick = respondFeedback;
 $("who-next").onclick = ()=>go(27);
@@ -296,9 +362,10 @@ $("sound").onclick = ()=>{
   sound=!sound;
   $("sound").textContent="Son : "+(sound?"oui":"non");
   $("sound").setAttribute("aria-label",sound?"Couper le son":"Activer le son");
+  $("sound").setAttribute("aria-pressed", String(sound));
   $("video").muted=!sound;
   if(sound) {
-    $("video").play().catch(()=>{});
+    if (!motionPaused) $("video").play().catch(()=>{});
     audio.src=fresh("content/"+(location.hash==="#help"?"help":paths[current])+"/audio.mp3");
     audio.play().catch(()=>{});
   } else audio.pause();
@@ -306,19 +373,8 @@ $("sound").onclick = ()=>{
 addEventListener("hashchange",render);
 addEventListener("keydown",e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey || e.target.closest?.("button,a,summary,input,textarea,audio,video")) return;
-  if(e.key==="ArrowRight") {
-    if($("book").dataset.mode==="closing") closeMenu();
-    else if($("book").dataset.mode==="gallery") go(25);
-    else if($("book").dataset.mode==="who") go(27);
-    else if(!["feedback","expression"].includes($("book").dataset.mode)) $("next").click();
-  }
-  if(e.key==="ArrowLeft") {
-    if($("book").dataset.mode==="closing") go(22);
-    else if($("book").dataset.mode==="gallery") go(23);
-    else if($("book").dataset.mode==="feedback") go(24);
-    else if($("book").dataset.mode==="who") go(25);
-    else if($("book").dataset.mode==="expression") go(26);
-    else $("prev").click();
-  }
+  if(e.key==="ArrowRight") { e.preventDefault(); navigateNext(); }
+  if(e.key==="ArrowLeft") { e.preventDefault(); navigateBack(); }
 });
 render();
+
