@@ -1,0 +1,64 @@
+{
+  "portrait": {
+    "file": "portrait.jpg",
+    "alt": "Portrait d’un homme",
+    "credit": "Bain News Service / Library of Congress — Unidentified portrait of a young man",
+    "source": "https://commons.wikimedia.org/wiki/File:Unidentified_portrait_of_a_young_man_LCCN2014693622.jpg",
+    "license": "Domaine public",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "images": [
+    {
+      "file": "01-repas.jpg",
+      "alt": "Repas sur une table",
+      "credit": "Simon Speed — XmasDinner",
+      "source": "https://commons.wikimedia.org/wiki/File:XmasDinner.JPG",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "02-chaises.jpg",
+      "alt": "Chaises vides",
+      "credit": "Kullatan Kin — Empty Chairs",
+      "source": "https://commons.wikimedia.org/wiki/File:Empty_Chairs.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "03-lit.jpg",
+      "alt": "Lit défait",
+      "credit": "maxronnersjo — Unmade bed",
+      "source": "https://commons.wikimedia.org/wiki/File:Unmade_bed.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "file": "04-tasse.jpg",
+      "alt": "Tasse cassée",
+      "credit": "ANUPAM2580 — Broken cup",
+      "source": "https://commons.wikimedia.org/wiki/File:Broken_cup.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "file": "05-pluie.jpg",
+      "alt": "Gouttes de pluie sur une fenêtre",
+      "credit": "Raysonho @ Open Grid Scheduler / Grid Engine — RaindropsOnWindow",
+      "source": "https://commons.wikimedia.org/wiki/File:RaindropsOnWindow.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "06-soleil.jpg",
+      "alt": "Lumière du soleil par une fenêtre",
+      "credit": "Pr7013 — Sunlight from window",
+      "source": "https://commons.wikimedia.org/wiki/File:Sunlight_from_window.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "timing": {
+    "portraitMs": 500,
+    "contextMs": 1800
+  }
+}
