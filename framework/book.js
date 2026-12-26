@@ -4,8 +4,8 @@ let expressionCompleted = false;
 const $ = id => document.getElementById(id);
 const visitVersion = Date.now().toString(36);
 const fresh = path => path + "?v=" + visitVersion;
-let current = 0, token = 0, sound = false;
-let motionPaused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let current = 0, token = 0, sound = true;
+let videoBlocked = false, audioBlocked = false, videoAttempt = 0, audioAttempt = 0;
 let helpReturn = false, renderedOnce = false;
 let galleryTimers = [], closeTimer = null, feedbackTimer = null, selection = 0;
 const audio = new Audio();
@@ -53,16 +53,50 @@ function updateNavigation(mode, help) {
   $("next").disabled = help || current === LAST_PAGE || mode === "feedback" || mode === "expression";
   $("next").setAttribute("aria-label", mode === "expression" ? "Envoyer et continuer" : mode === "closing" ? "Fermer le menu et continuer" : "Page suivante");
 }
-function updateVideoToggle() {
-  const button = $("video-toggle");
-  button.setAttribute("aria-label", motionPaused ? "Lire la vidéo" : "Mettre la vidéo en pause");
-  button.textContent = motionPaused ? "▶" : "Ⅱ";
+function updateSoundControl() {
+  const blocked = sound && (videoBlocked || audioBlocked);
+  const button = $("sound");
+  button.textContent = blocked ? "Activer le son" : sound ? "Son : oui" : "Son : non";
+  button.setAttribute("aria-label", sound && !blocked ? "Couper le son" : "Activer le son");
+  button.setAttribute("aria-pressed", String(sound && !blocked));
 }
-function showVideo() {
-  const v = $("video");
-  if (motionPaused) v.pause();
-  else v.play().catch(()=>{});
-  updateVideoToggle();
+function playSceneVideo() {
+  const v = $("video"), t = token, attempt = ++videoAttempt;
+  if (!v.getAttribute("src")) return;
+  v.muted = !sound;
+  v.play().then(()=>{
+    if (t !== token || attempt !== videoAttempt) return;
+    videoBlocked = false;
+    updateSoundControl();
+  }).catch(error=>{
+    if (t !== token || attempt !== videoAttempt) return;
+    if (sound && error?.name === "NotAllowedError") {
+      // Autoplay with sound requires a user gesture in some browsers.
+      videoBlocked = true;
+      v.muted = true;
+      updateSoundControl();
+      v.play().catch(()=>{});
+    }
+  });
+}
+function playSceneAudio() {
+  if (!sound || !audio.getAttribute("src")) return;
+  const t = token, attempt = ++audioAttempt;
+  audio.play().then(()=>{
+    if (t !== token || attempt !== audioAttempt) return;
+    audioBlocked = false;
+    updateSoundControl();
+  }).catch(error=>{
+    if (t !== token || attempt !== audioAttempt) return;
+    audioBlocked = error?.name === "NotAllowedError";
+    updateSoundControl();
+  });
+}
+function retrySoundOnGesture(event) {
+  if (!sound || !(videoBlocked || audioBlocked) || event.target.closest?.("#sound") ||
+      $("book").dataset.mode !== "menu" || location.hash === "#help") return;
+  if (videoBlocked) playSceneVideo();
+  if (audioBlocked) playSceneAudio();
 }
 function cancelGallery() {
   selection++;
@@ -77,7 +111,10 @@ function clearMedia() {
   v.removeAttribute("src");
   v.load();
   $("placeholder").style.display = "grid";
-  $("video-toggle").hidden = true;
+  videoAttempt++; audioAttempt++;
+  videoBlocked = false; audioBlocked = false;
+  audio.onerror = null;
+  updateSoundControl();
   audio.pause();
   audio.removeAttribute("src");
 }
@@ -299,6 +336,7 @@ async function render() {
   if (!help) current = Number.isInteger(n) && n>=0 && n<=LAST_PAGE ? n : 0;
   const folder = "content/" + (help ? "help" : paths[current]) + "/";
   const level = current===0 ? 0 : Math.min(5,Math.ceil(current/5));
+  $("book").dataset.page = help ? "help" : String(current);
   $("book").dataset.level = !help && (current===11 || current===12) ? 1 : level;
   const mode = !help && current===23 ? "closing" : !help && current===24 ? "gallery" : !help && current===25 ? "feedback" : !help && current===26 ? "who" : !help && current===27 ? "expression" : "menu";
   showMode(mode);
@@ -336,42 +374,49 @@ async function render() {
     if(t===token) {
       $("menu-media").hidden=false;
       $("placeholder").style.display="none";
-      $("video-toggle").hidden=false;
-      showVideo();
+
     }
   };
-  v.onerror = ()=>{ if(t===token) {$("placeholder").style.display="grid";$("video-toggle").hidden=true;$("menu-media").hidden=help;} };
+  v.onerror = ()=>{ if(t===token) {$("placeholder").style.display="grid";$("menu-media").hidden=help;videoBlocked=false;updateSoundControl();} };
   v.muted = !sound;
   v.src = fresh(folder+"video.mp4");
-  if(sound && !help) {
-    audio.src = fresh(folder+"audio.mp3");
-    audio.play().catch(()=>{});
+  playSceneVideo();
+  if(!help) {
+    audio.onerror = ()=>{if(t===token) {audioBlocked=false;updateSoundControl();}};
+    if(sound) {
+      audio.src = fresh(folder+"audio.mp3");
+      playSceneAudio();
+    }
   }
 }
 $("next").onclick = navigateNext;
 $("prev").onclick = navigateBack;
 $("header-help").onclick = openHelp;
 $("nav-help").onclick = openHelp;
-$("video-toggle").onclick = ()=>{
-  motionPaused = !motionPaused;
-  showVideo();
-};
 $("close-menu").onclick = closeMenu;
 $("feedback-yes").onclick = respondFeedback;
 $("feedback-no").onclick = respondFeedback;
 $("who-next").onclick = ()=>go(27);
 $("sound").onclick = ()=>{
-  sound=!sound;
-  $("sound").textContent="Son : "+(sound?"oui":"non");
-  $("sound").setAttribute("aria-label",sound?"Couper le son":"Activer le son");
-  $("sound").setAttribute("aria-pressed", String(sound));
-  $("video").muted=!sound;
-  if(sound) {
-    if (!motionPaused) $("video").play().catch(()=>{});
-    audio.src=fresh("content/"+(location.hash==="#help"?"help":paths[current])+"/audio.mp3");
-    audio.play().catch(()=>{});
-  } else audio.pause();
+  if (!sound || videoBlocked || audioBlocked) {
+    sound=true;
+    videoBlocked=false; audioBlocked=false;
+    playSceneVideo();
+    if (!audio.getAttribute("src") && location.hash!=="#help") audio.src=fresh("content/"+paths[current]+"/audio.mp3");
+    playSceneAudio();
+  } else {
+    sound=false;
+    videoBlocked=false; audioBlocked=false;
+    $("video").muted=true;
+    audioAttempt++;
+    audio.pause();
+    playSceneVideo();
+  }
+  updateSoundControl();
 };
+// Retry an audible start as soon as the reader naturally interacts.
+document.addEventListener("click",retrySoundOnGesture,true);
+document.addEventListener("keydown",retrySoundOnGesture,true);
 addEventListener("hashchange",render);
 addEventListener("keydown",e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey || e.target.closest?.("button,a,summary,input,textarea,audio,video")) return;
@@ -379,4 +424,5 @@ addEventListener("keydown",e=>{
   if(e.key==="ArrowLeft") { e.preventDefault(); navigateBack(); }
 });
 render();
+
 
