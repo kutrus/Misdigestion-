@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#161411"><title>Misdigestion — Menu</title><link rel="stylesheet" href="framework/style.css?v=7"></head><body><main id="book" data-level="0"><header><span>MISDIGESTION</span><a href="#help">Help</a></header><section id="page"><div class="media"><video id="video" muted loop playsinline preload="metadata"></video><div id="placeholder">FILM À VENIR</div></div><article><small id="chapter"></small><h1 id="title"></h1><div id="description"></div></article></section><section id="closing" hidden aria-labelledby="closing-title">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#161411"><title>Misdigestion — Menu</title><link rel="stylesheet" href="framework/style.css?v=8"></head><body><main id="book" data-level="0"><header><span>MISDIGESTION</span><a href="#help">Help</a></header><section id="page"><div class="media"><video id="video" muted loop playsinline preload="metadata"></video><div id="placeholder">FILM À VENIR</div></div><article><small id="chapter"></small><h1 id="title"></h1><div id="description"></div></article></section><section id="closing" hidden aria-labelledby="closing-title">
   <div class="closing-cover">
     <p class="closing-brand">MISDIGESTION</p>
     <div class="closing-rule"></div>
@@ -36,4 +36,47 @@
     </button>
   </div>
 </section>
-<nav id="menu-nav"><button id="prev" aria-label="Page précédente">‹</button><span id="counter"></span><button id="sound" aria-label="Activer le son">Son : non</button><button id="next" aria-label="Page suivante">›</button></nav></main><script src="framework/book.js?v=6"></script></body></html>
+<section id="who" hidden aria-label="Qui ?">
+  <button id="who-next" type="button" aria-label="Qui ? — Continuer">Qui ?</button>
+</section>
+<section id="expression" hidden aria-labelledby="expression-title">
+  <div class="expression-panel">
+    <h1 id="expression-title">Qui décide ?</h1>
+    <form id="expression-form" autocomplete="off">
+      <div class="expression-option">
+        <button id="expression-import" class="expression-action" type="button">Uploader une photo <span aria-hidden="true">+</span></button>
+        <input id="expression-photo-input" type="file" accept="image/*" multiple hidden>
+        <div id="expression-photos" class="expression-attachments" aria-label="Photos importées"></div>
+        <p id="expression-photo-status" class="expression-status" role="status" hidden></p>
+      </div>
+      <div class="expression-option">
+        <button id="expression-selfie" class="expression-action" type="button">Faire un selfie <span aria-hidden="true">+</span></button>
+        <div id="expression-camera" hidden>
+          <div class="expression-camera-frame"><video id="expression-live" autoplay muted playsinline></video></div>
+          <div class="expression-capture-actions">
+            <button id="expression-snap" type="button" disabled>Prendre la photo</button>
+            <button id="expression-camera-cancel" type="button">Annuler</button>
+          </div>
+        </div>
+        <p id="expression-camera-status" class="expression-status" role="status" hidden></p>
+        <button id="expression-native-selfie" class="expression-fallback" type="button" hidden>Ouvrir l'appareil photo</button>
+        <input id="expression-selfie-input" type="file" accept="image/*" capture="user" hidden>
+        <div id="expression-selfies" class="expression-attachments" aria-label="Selfies"></div>
+      </div>
+      <div class="expression-option">
+        <button id="expression-record" class="expression-action" type="button" aria-label="Faire un enregistrement audio">Faire un enregistrement audio <span aria-hidden="true">+</span></button>
+        <p id="expression-audio-status" class="expression-status" role="status" hidden></p>
+        <button id="expression-native-audio" type="button" class="expression-fallback" hidden>Ouvrir l'enregistreur ou choisir un son</button>
+        <input id="expression-audio-input" type="file" accept="audio/*" capture="user" multiple hidden>
+        <div id="expression-recordings" class="expression-attachments expression-audio-list" aria-label="Enregistrements audio"></div>
+      </div>
+      <div class="expression-option expression-writing">
+        <label for="expression-text">Écrire un texte</label>
+        <textarea id="expression-text" rows="4" placeholder="..." autocomplete="off" spellcheck="false"></textarea>
+      </div>
+      <button id="expression-send" type="submit" disabled>Envoyer</button>
+      <p class="expression-privacy">Rien n'est transmis à l'auteur. Les contributions restent en mémoire sur cet appareil et sont effacées en quittant cet écran.</p>
+    </form>
+  </div>
+</section>
+<nav id="menu-nav"><button id="prev" aria-label="Page précédente">‹</button><span id="counter"></span><button id="sound" aria-label="Activer le son">Son : non</button><button id="next" aria-label="Page suivante">›</button></nav></main><script src="framework/expression.js?v=1"></script><script src="framework/book.js?v=8"></script></body></html>

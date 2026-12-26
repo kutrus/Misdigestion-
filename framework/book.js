@@ -1,4 +1,6 @@
-const paths = ["00-accueil", ...Array.from({length:25}, (_,i)=>"chapitre-"+Math.ceil((i+1)/5)+"/page-"+String(i+1).padStart(2,"0")), "26-fin"];
+const paths = ["00-accueil", ...Array.from({length:25}, (_,i)=>"chapitre-"+Math.ceil((i+1)/5)+"/page-"+String(i+1).padStart(2,"0")), "26-qui", "27-expression", "26-fin"];
+const LAST_PAGE = paths.length - 1;
+let expressionCompleted = false;
 const $ = id => document.getElementById(id);
 const visitVersion = Date.now().toString(36);
 const fresh = path => path + "?v=" + visitVersion;
@@ -8,7 +10,7 @@ const audio = new Audio();
 audio.loop = true;
 
 function go(i) {
-  location.hash = String(Math.max(0, Math.min(26, i)));
+  location.hash = String(Math.max(0, Math.min(LAST_PAGE, i)));
 }
 function cancelGallery() {
   selection++;
@@ -38,7 +40,9 @@ function showMode(mode) {
   $("closing").hidden = mode !== "closing";
   $("gallery").hidden = mode !== "gallery";
   $("feedback").hidden = mode !== "feedback";
-  $("book").querySelector("header").hidden = mode === "gallery" || mode === "feedback";
+  $("who").hidden = mode !== "who";
+  $("expression").hidden = mode !== "expression";
+  $("book").querySelector("header").hidden = mode === "gallery" || mode === "feedback" || mode === "who" || mode === "expression";
 }
 function closeMenu() {
   if ($("book").dataset.mode !== "closing" || closeTimer !== null) return;
@@ -78,6 +82,29 @@ async function renderFeedback(folder,t) {
   try {
     const question = (await readFile(folder+"description.txt")).split(/\r?\n/)[0].trim();
     if (t === token && question) $("feedback-question").textContent = question;
+  } catch {}
+}
+async function renderWho(folder,t) {
+  $("who-next").textContent="Qui ?";
+  try {
+    const question=(await readFile(folder+"description.txt")).split(/\r?\n/)[0].trim();
+    if(t===token&&question) {
+      $("who-next").textContent=question;
+      $("who-next").setAttribute("aria-label",question+" — Continuer");
+    }
+  } catch {}
+}
+async function renderExpression(folder,t) {
+  $("expression-title").textContent="Qui décide ?";
+  expressionCompleted=false;
+  ExpressionStage.activate(()=>{
+    if(t!==token||location.hash!=="#27") return;
+    expressionCompleted=true;
+    go(LAST_PAGE);
+  });
+  try {
+    const question=(await readFile(folder+"description.txt")).split(/\r?\n/)[0].trim();
+    if(t===token&&question) $("expression-title").textContent=question;
   } catch {}
 }
 async function renderClosing(folder,t) {
@@ -203,26 +230,33 @@ async function render() {
   const t = ++token;
   cancelGallery();
   resetFeedback();
+  ExpressionStage.reset();
   clearTimeout(closeTimer);
   closeTimer = null;
   delete $("book").dataset.closing;
   clearMedia();
   const help = location.hash === "#help";
   const n = Number(location.hash.slice(1));
-  if (!help) current = Number.isInteger(n) && n>=0 && n<=26 ? n : 0;
+  if (!help && n===LAST_PAGE && !expressionCompleted) {
+    location.replace("#27");
+    return;
+  }
+  if (!help) current = Number.isInteger(n) && n>=0 && n<=LAST_PAGE ? n : 0;
   const folder = "content/" + (help ? "help" : paths[current]) + "/";
-  const level = current===0 ? 0 : current===26 ? 5 : Math.ceil(current/5);
+  const level = current===0 ? 0 : Math.min(5,Math.ceil(current/5));
   $("book").dataset.level = !help && (current===11 || current===12) ? 1 : level;
-  const mode = !help && current===23 ? "closing" : !help && current===24 ? "gallery" : !help && current===25 ? "feedback" : "menu";
+  const mode = !help && current===23 ? "closing" : !help && current===24 ? "gallery" : !help && current===25 ? "feedback" : !help && current===26 ? "who" : !help && current===27 ? "expression" : "menu";
   showMode(mode);
   window.scrollTo(0,0);
   if (mode === "closing") return renderClosing(folder,t);
   if (mode === "gallery") return renderGallery(folder,t);
   if (mode === "feedback") return renderFeedback(folder,t);
-  $("chapter").textContent = help ? "Aide" : current===0 ? "Invitation" : current===26 ? "Épilogue" : "Chapitre "+level;
-  $("counter").textContent = help ? "Help" : current+" / 26";
+  if (mode === "who") return renderWho(folder,t);
+  if (mode === "expression") return renderExpression(folder,t);
+  $("chapter").textContent = help ? "Aide" : current===0 ? "Invitation" : current===LAST_PAGE ? "Épilogue" : "Chapitre "+level;
+  $("counter").textContent = help ? "Help" : current+" / "+LAST_PAGE;
   $("prev").disabled = !help && current===0;
-  $("next").disabled = !help && current===26;
+  $("next").disabled = !help && current===LAST_PAGE;
   $("page").style.animation = "none";
   void $("page").offsetWidth;
   $("page").style.animation = "";
@@ -257,6 +291,7 @@ $("gallery-back").onclick = ()=>go(23);
 $("gallery-next").onclick = ()=>go(25);
 $("feedback-yes").onclick = respondFeedback;
 $("feedback-no").onclick = respondFeedback;
+$("who-next").onclick = ()=>go(27);
 $("sound").onclick = ()=>{
   sound=!sound;
   $("sound").textContent="Son : "+(sound?"oui":"non");
@@ -270,16 +305,19 @@ $("sound").onclick = ()=>{
 };
 addEventListener("hashchange",render);
 addEventListener("keydown",e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey || e.target.closest?.("button,a,summary,input,textarea")) return;
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey || e.target.closest?.("button,a,summary,input,textarea,audio,video")) return;
   if(e.key==="ArrowRight") {
     if($("book").dataset.mode==="closing") closeMenu();
     else if($("book").dataset.mode==="gallery") go(25);
-    else if($("book").dataset.mode!=="feedback") $("next").click();
+    else if($("book").dataset.mode==="who") go(27);
+    else if(!["feedback","expression"].includes($("book").dataset.mode)) $("next").click();
   }
   if(e.key==="ArrowLeft") {
     if($("book").dataset.mode==="closing") go(22);
     else if($("book").dataset.mode==="gallery") go(23);
     else if($("book").dataset.mode==="feedback") go(24);
+    else if($("book").dataset.mode==="who") go(25);
+    else if($("book").dataset.mode==="expression") go(26);
     else $("prev").click();
   }
 });
