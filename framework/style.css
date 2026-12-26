@@ -64,31 +64,26 @@
   text-align:center;
 }
 .feedback-options {
-  width:min(100%,440px);
+  width:min(100%,288px);
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   justify-items:center;
-  gap:clamp(16px,5vw,36px);
+  gap:clamp(16px,5vw,28px);
 }
 #feedback .feedback-choice {
   display:block;
   position:relative;
   border:0;
   border-radius:50%;
-  width:min(100%,174px);
+  width:min(100%,116px);
   aspect-ratio:1;
   padding:0;
-  color:#182421;
-  background:#50c66f;
-  box-shadow:0 6px 0 #329852,0 12px 23px #1824211a;
+  color:#414141;
+  background:#c6c6c6;
+  box-shadow:0 5px 0 #a1a1a1,0 8px 18px #00000014;
   transition:transform .12s,box-shadow .12s;
   touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
-}
-#feedback .feedback-negative {
-  color:#351e1c;
-  background:#f16a63;
-  box-shadow:0 6px 0 #cb4641,0 12px 23px #351e1c1a;
 }
 .feedback-face {display:block;position:absolute;inset:0}
 .feedback-eye {position:absolute;width:10%;height:10%;top:30%;border-radius:50%;background:currentColor}
@@ -101,13 +96,13 @@
   width:48%;
   height:25%;
   border:0 solid currentColor;
-  border-bottom-width:clamp(4px,1.55vw,9px);
+  border-bottom-width:clamp(3px,1.2vw,6px);
   border-radius:0 0 100% 100% / 0 0 100% 100%;
 }
 .feedback-negative .feedback-mouth {
   top:57%;
   border-bottom-width:0;
-  border-top-width:clamp(4px,1.55vw,9px);
+  border-top-width:clamp(3px,1.2vw,6px);
   border-radius:100% 100% 0 0 / 100% 100% 0 0;
 }
 #feedback .feedback-choice:active,#feedback .feedback-choice.is-pressed {
