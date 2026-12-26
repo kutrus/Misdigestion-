@@ -110,6 +110,8 @@ async function renderGallery(folder,t) {
       if (t !== token) return;
       const url = imgUrl(item);
       stage.alt = item.alt || "";
+      stage.style.transform = "scale(" + Math.max(1,Math.min(3,Number(item.zoom)||1)) + ")";
+      stage.style.transformOrigin = item.focus || "50% 50%";
       stage.onload = ()=>{
         if (t === token && stage.getAttribute("src") === url) {
           stage.hidden = false;
