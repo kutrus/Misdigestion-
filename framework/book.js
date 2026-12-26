@@ -302,6 +302,7 @@ async function render() {
   $("book").dataset.level = !help && (current===11 || current===12) ? 1 : level;
   const mode = !help && current===23 ? "closing" : !help && current===24 ? "gallery" : !help && current===25 ? "feedback" : !help && current===26 ? "who" : !help && current===27 ? "expression" : "menu";
   showMode(mode);
+  $("menu-media").hidden = help;
   updateNavigation(mode,help);
   window.scrollTo(0,0);
   // Focus the newly displayed stage, never a hidden or disabled control.
@@ -333,15 +334,16 @@ async function render() {
   const v = $("video");
   v.onloadeddata = ()=>{
     if(t===token) {
+      $("menu-media").hidden=false;
       $("placeholder").style.display="none";
       $("video-toggle").hidden=false;
       showVideo();
     }
   };
-  v.onerror = ()=>{ if(t===token) {$("placeholder").style.display="grid";$("video-toggle").hidden=true;} };
+  v.onerror = ()=>{ if(t===token) {$("placeholder").style.display="grid";$("video-toggle").hidden=true;$("menu-media").hidden=help;} };
   v.muted = !sound;
   v.src = fresh(folder+"video.mp4");
-  if(sound) {
+  if(sound && !help) {
     audio.src = fresh(folder+"audio.mp3");
     audio.play().catch(()=>{});
   }
