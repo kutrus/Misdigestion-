@@ -1,4 +1,11 @@
-const paths = ["00-accueil", ...Array.from({length:25}, (_,i)=>"chapitre-"+Math.ceil((i+1)/5)+"/page-"+String(i+1).padStart(2,"0")), "26-qui", "27-expression", "26-fin"];
+const menuPaths = Array.from({length:25}, (_,i)=>"chapitre-"+Math.ceil((i+1)/5)+"/page-"+String(i+1).padStart(2,"0"));
+const paths = ["00-accueil", ...menuPaths.slice(0,21), "chapitre-5/page-22-plaisirs", "chapitre-5/page-23-abandon", ...menuPaths.slice(21), "26-qui", "27-expression", "26-fin"];
+const ABANDON_PAGE = paths.indexOf("chapitre-5/page-23-abandon");
+const CLOSING_PAGE = paths.indexOf("chapitre-5/page-23");
+const GALLERY_PAGE = paths.indexOf("chapitre-5/page-24");
+const FEEDBACK_PAGE = paths.indexOf("chapitre-5/page-25");
+const WHO_PAGE = paths.indexOf("26-qui");
+const EXPRESSION_PAGE = paths.indexOf("27-expression");
 const LAST_PAGE = paths.length - 1;
 let expressionCompleted = false;
 const $ = id => document.getElementById(id);
@@ -10,6 +17,7 @@ let videoPlayPending = false, videoMonitor = null, mediaResume = null;
 const audioChecks = new Map();
 let helpReturn = false, renderedOnce = false;
 let galleryTimers = [], closeTimer = null, closingClock = null, feedbackTimer = null, selection = 0;
+let imageRetryTimer = null, imageRetries = 0;
 const audio = new Audio();
 audio.loop = true;
 
@@ -236,7 +244,7 @@ function closeMenu() {
   $("book").dataset.closing = "true";
   closeTimer = setTimeout(()=>{
     closeTimer = null;
-    if (t === token && location.hash === "#23") go(24);
+    if (t === token && location.hash === "#" + CLOSING_PAGE) go(GALLERY_PAGE);
   }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 550);
 }
 function resetFeedback() {
@@ -259,7 +267,7 @@ function respondFeedback(event) {
   }
   feedbackTimer = setTimeout(()=>{
     feedbackTimer = null;
-    if (t === token && location.hash === "#25") go(26);
+    if (t === token && location.hash === "#" + FEEDBACK_PAGE) go(WHO_PAGE);
   }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 180 : 420);
 }
 async function renderFeedback(folder,t) {
@@ -283,7 +291,7 @@ async function renderExpression(folder,t) {
   $("expression-title").textContent="Qui décide ?";
   expressionCompleted=false;
   ExpressionStage.activate(()=>{
-    if(t!==token||location.hash!=="#27") return;
+    if(t!==token||location.hash!=="#" + EXPRESSION_PAGE) return;
     expressionCompleted=true;
     go(LAST_PAGE);
   });
@@ -417,6 +425,53 @@ async function renderGallery(folder,t) {
     $("gallery-status").textContent = "Galerie indisponible.";
   }
 }
+// The missing picture and display artifacts are local theatrical effects.
+function resetAbandonedImage() {
+  clearTimeout(imageRetryTimer);
+  imageRetryTimer = null;
+  imageRetries = 0;
+  delete $("book").dataset.scene;
+  delete $("book").dataset.signal;
+  $("abandoned-media").hidden = true;
+  $("abandoned-retry").disabled = false;
+  $("abandoned-media").setAttribute("aria-busy","false");
+  $("display-defect").hidden = true;
+  $("video").hidden = false;
+}
+function showAbandonedImage(t) {
+  $("video").hidden = true;
+  $("placeholder").style.display = "none";
+  $("abandoned-media").hidden = false;
+  $("abandoned-status").textContent = "Impossible de charger l’image.";
+  $("abandoned-retry").textContent = "Réessayer";
+  $("abandoned-retry").onclick = ()=>{
+    if (t !== token || imageRetryTimer !== null) return;
+    if (imageRetries >= 2) return;
+    imageRetries++;
+    $("abandoned-media").setAttribute("aria-busy","true");
+    $("abandoned-retry").disabled = true;
+    $("abandoned-retry").textContent = "Chargement…";
+    $("abandoned-status").textContent = "Chargement de l’image…";
+    imageRetryTimer = setTimeout(()=>{
+      imageRetryTimer = null;
+      if (t !== token) return;
+      $("abandoned-media").setAttribute("aria-busy","false");
+      if (imageRetries === 1) {
+        $("abandoned-status").textContent = "Le délai d’attente est dépassé.";
+        $("abandoned-retry").textContent = "Réessayer";
+        $("abandoned-retry").disabled = false;
+      } else {
+        $("abandoned-status").textContent = "Image indisponible.";
+        $("abandoned-retry").textContent = "Réessayer";
+        $("abandoned-retry").disabled = true;
+        $("book").dataset.signal = "lost";
+        $("display-defect").hidden = false;
+        $("next").disabled = false;
+        $("next").focus({preventScroll:true});
+      }
+    }, imageRetries === 1 ? 900 : 1150);
+  };
+}
 async function render() {
   const t = ++token;
   cancelGallery();
@@ -428,11 +483,12 @@ async function render() {
   closeTimer = null;
   delete $("book").dataset.closing;
   clearMedia();
+  resetAbandonedImage();
   const help = location.hash === "#help";
   if (!help) helpReturn = false;
   const n = Number(location.hash.slice(1));
   if (!help && n===LAST_PAGE && !expressionCompleted) {
-    location.replace("#27");
+    location.replace("#" + EXPRESSION_PAGE);
     return;
   }
   if (!help) current = Number.isInteger(n) && n>=0 && n<=LAST_PAGE ? n : 0;
@@ -440,10 +496,17 @@ async function render() {
   const level = current===0 ? 0 : Math.min(5,Math.ceil(current/5));
   $("book").dataset.page = help ? "help" : String(current);
   $("book").dataset.level = !help && (current===11 || current===12) ? 1 : level;
-  const mode = !help && current===23 ? "closing" : !help && current===24 ? "gallery" : !help && current===25 ? "feedback" : !help && current===26 ? "who" : !help && current===27 ? "expression" : "menu";
+  const mode = !help && current===CLOSING_PAGE ? "closing" : !help && current===GALLERY_PAGE ? "gallery" : !help && current===FEEDBACK_PAGE ? "feedback" : !help && current===WHO_PAGE ? "who" : !help && current===EXPRESSION_PAGE ? "expression" : "menu";
   showMode(mode);
   $("menu-media").hidden = help;
   updateNavigation(mode,help);
+  const abandoned = !help && current === ABANDON_PAGE;
+  if (abandoned) {
+    $("book").dataset.scene = "abandonment";
+    $("next").disabled = true;
+    $("sound").hidden = true;
+    showAbandonedImage(t);
+  }
   window.scrollTo(0,0);
   // Focus the newly displayed stage, never a hidden or disabled control.
   const stage = $(mode === "menu" ? "page" : mode);
@@ -471,6 +534,7 @@ async function render() {
   }
   if(t!==token) return;
   $("menu-copy").setAttribute("aria-busy","false");
+  if (abandoned) return;
   const v = $("video");
   v.onloadeddata = v.onplaying = ()=>{
     if(t===token) {
@@ -500,7 +564,7 @@ $("nav-help").onclick = openHelp;
 $("close-menu").onclick = closeMenu;
 $("feedback-yes").onclick = respondFeedback;
 $("feedback-no").onclick = respondFeedback;
-$("who-next").onclick = ()=>go(27);
+$("who-next").onclick = ()=>go(EXPRESSION_PAGE);
 $("sound").onclick = ()=>{
   if (!sound || videoBlocked || audioBlocked) {
     sound=true;

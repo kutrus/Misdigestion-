@@ -275,3 +275,49 @@ body {overflow-x:hidden}
 
 /* The second video has blurred bands baked into a square frame; reveal its original central 16:9 image without distorting it. */
 #book[data-page="2"] #video {object-fit:cover;object-position:50% 50%}
+
+/* A retained legacy page: ordinary missing-asset state, old typography and small display defects. */
+#book[data-scene="abandonment"] {
+  --bg:#deddd6;--ink:#32312e;--accent:#66655f;--nav-fill:#d5d4ce;
+  --nav-line:#a5a49d;--nav-text:#35342f;--nav-control:#e4e3df;
+  background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,serif;transition:none;
+}
+#book[data-scene="abandonment"] header {letter-spacing:.08em;border-bottom:1px solid #a6a59f;padding-block:12px}
+#book[data-scene="abandonment"] #header-help {margin-block:-6px;color:#444440;text-decoration:underline}
+#book[data-scene="abandonment"] #page {animation:none}
+#book[data-scene="abandonment"] #menu-media {
+  background:#d0cfc8;border:1px solid #aaa9a1;box-shadow:inset 0 1px 5px #0000000b;
+  margin:12px 12px 0;
+}
+#abandoned-media {
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:12px;text-align:center;padding:12px;color:#55544e;font:14px/1.35 Arial,Helvetica,sans-serif;
+}
+.missing-picture {width:27px;height:23px;border:1px solid #818078;background:#e4e3dc;position:relative;overflow:hidden}
+.missing-picture::before {content:"";position:absolute;left:4px;top:3px;width:5px;height:5px;background:#a4a39a;border-radius:50%}
+.missing-picture::after {content:"";position:absolute;left:4px;bottom:-6px;width:17px;height:17px;transform:rotate(45deg);border:1px solid #77776d;background:#b9b8ad}
+#abandoned-status {margin:0;min-height:20px}
+#book #abandoned-retry {
+  display:block;min-height:44px;min-width:132px;padding:8px 18px;font:14px/1.15 Arial,Helvetica,sans-serif;
+  color:#262622;background:#e7e6e1;border:2px solid #99988e;border-top-color:#fff;border-left-color:#fff;
+  border-radius:2px;box-shadow:1px 1px 0 #7f7e75;touch-action:manipulation;
+}
+#book #abandoned-retry:active:not(:disabled) {border-color:#77776d;border-bottom-color:#fff;border-right-color:#fff}
+#book #abandoned-retry:disabled {opacity:.55}
+#book[data-scene="abandonment"] #menu-copy {padding:22px 22px 32px}
+#book[data-scene="abandonment"] #chapter {font:12px/1.3 "Times New Roman",Times,serif;letter-spacing:0;text-transform:none;color:#66655f}
+#book[data-scene="abandonment"] #title {font:700 clamp(28px,7vw,34px)/1.1 "Times New Roman",Times,serif;letter-spacing:0;margin:13px 0 16px}
+#book[data-scene="abandonment"] #description {font:17px/1.45 "Times New Roman",Times,serif;color:#383731}
+#display-defect {position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+#display-defect i {position:absolute;width:2px;height:2px;background:#222}
+#display-defect i:nth-child(1){left:16%;top:23%;background:#687f61}
+#display-defect i:nth-child(2){left:16.5%;top:23.2%;background:#333}
+#display-defect i:nth-child(3){left:76%;top:39%;background:#4b777a}
+#display-defect i:nth-child(4){left:53%;top:64%;background:#58554f}
+#display-defect i:nth-child(5){left:89%;top:77%;background:#956c80}
+#display-defect i:nth-child(6){left:10%;top:81%;background:#333}
+#display-defect b {position:absolute;left:81%;top:0;bottom:0;width:1px;background:#656f72;opacity:.38}
+#display-defect em {position:absolute;left:0;right:0;top:38%;height:2px;background:#727971;opacity:.22}
+#book[data-signal="lost"] #page {animation:display-slip .48s step-end 1}
+@keyframes display-slip {0%{transform:translateX(0)} 30%{transform:translateX(3px)} 65%{transform:translateX(-1px)} 100%{transform:none}}
+@media(prefers-reduced-motion:reduce) {#book[data-signal="lost"] #page {animation:none}}
