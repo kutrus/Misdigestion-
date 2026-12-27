@@ -423,3 +423,17 @@ body:has(#book[data-mode="blank"]) {background:#000}
   .invitation-rule {margin:17px 0 19px}
   #invitation-message {margin:14px 0 22px}
 }
+
+/* A single white interstitial, not a real navigation error. */
+#back-notice {
+  position:fixed;inset:0;z-index:100;width:100%;height:100vh;height:100dvh;
+  min-height:0;display:grid;place-items:center;box-sizing:border-box;
+  padding:clamp(24px,8vw,56px);background:#fff;color:#242424;
+  border:0;border-radius:0;text-align:center;cursor:pointer;touch-action:manipulation;
+  font:400 clamp(19px,5.6vw,28px)/1.45 Georgia,serif;
+}
+#back-notice span {max-width:390px;animation:back-notice-text .36s .2s ease-out both}
+@keyframes back-notice-text {from{opacity:0}to{opacity:1}}
+#back-notice:focus-visible {outline:1px solid #999;outline-offset:-3px}
+@media(prefers-reduced-motion:reduce) {#back-notice span {animation:none}}
+body:has(#back-notice:not([hidden])) {overflow:hidden}

@@ -33,3 +33,6 @@ Le média de cette page est remplacé par la caméra avant (flux vidéo local, s
 
 ## Accueil — invitation (#0)
 Une carte d’invitation remplace le cadre vidéo. Le titre et le message sont modifiables dans `content/00-accueil/description.txt` (première ligne = titre, reste = message). Le bouton Prendre place ouvre la première page, sans demander d’autorisations. Le lien Avertissements et droits reste disponible ; aucune image ou vidéo n’est nécessaire sur l’accueil.
+
+## Retour impossible (dans le menu)
+Le bouton précédent garde son apparence. À partir de la page 1, il affiche un écran blanc pendant 2,8 secondes : « Il est impossible de retourner en arrière. » Toucher l’écran ou appuyer sur Échap le ferme et révèle la même page, sans changer l’URL. Les médias sont suspendus ; la caméra et le microphone sont arrêtés si nécessaire, les contributions déjà saisies restent intactes. Le retour depuis Help et les commandes natives du navigateur ne sont pas modifiés.

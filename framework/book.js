@@ -20,6 +20,7 @@ let helpReturn = false, renderedOnce = false;
 let galleryTimers = [], closingClock = null, feedbackTimer = null, selection = 0;
 let imageRetryTimer = null, imageRetries = 0;
 let fractureStream = null, fractureRequest = 0, fracturePending = false, fractureOptIn = false;
+let backNoticeActive = false, backNoticeTimer = null;
 const audio = new Audio();
 audio.loop = true;
 
@@ -37,18 +38,53 @@ function navigateBack() {
     else location.replace("#" + current);
     return;
   }
-  if (current > 0 && allowLeave()) go(current - 1);
+  if (current > 0 && current < LAST_PAGE) showBackNotice();
 }
 function navigateNext() {
   const mode = $("book").dataset.mode;
-  if (location.hash === "#help") return;
+  if (location.hash === "#help" || backNoticeActive) return;
   if ($("next").disabled) return;
   if (mode === "expression") $("expression-send").click();
   else if (current < LAST_PAGE && mode !== "closing") go(current + 1);
 }
+function closeBackNotice(resume = true) {
+  clearTimeout(backNoticeTimer);
+  backNoticeTimer = null;
+  if (!backNoticeActive) return;
+  backNoticeActive = false;
+  $("back-notice").hidden = true;
+  $("book").inert = false;
+  if (resume) {
+    if (!document.hidden) {
+      mediaResume?.();
+      if (sound) playSceneAudio();
+    }
+    $("prev").focus({preventScroll:true});
+  }
+}
+function showBackNotice() {
+  if (backNoticeActive) return;
+  backNoticeActive = true;
+  // This is a local interstitial; the current page and draft are preserved.
+  ++videoAttempt; ++audioAttempt;
+  videoPlayPending = false;
+  $("video").pause();
+  audio.pause();
+  if ($("book").dataset.scene === "fracture" && (fractureStream || fracturePending)) {
+    fractureOptIn = false;
+    stopFractureCamera();
+    $("fracture-status").textContent = "Caméra arrêtée.";
+    $("fracture-start").textContent = "Réactiver la caméra";
+  }
+  ExpressionStage.suspendCapture();
+  $("book").inert = true;
+  $("back-notice").hidden = false;
+  $("back-notice").focus({preventScroll:true});
+  backNoticeTimer = setTimeout(()=>closeBackNotice(),2800);
+}
 function openHelp(event) {
   event.preventDefault();
-  if (location.hash === "#help" || !allowLeave()) return;
+  if (location.hash === "#help" || backNoticeActive || !allowLeave()) return;
   helpReturn = true;
   location.hash = "#help";
 }
@@ -72,6 +108,7 @@ function updateSoundControl() {
   button.setAttribute("aria-pressed", String(sound && !blocked));
 }
 function playSceneVideo(tryAudible = true) {
+  if (backNoticeActive) return;
   const v = $("video"), t = token, attempt = ++videoAttempt;
   if (!v.getAttribute("src")) return;
   const audible = sound && (tryAudible || !videoBlocked);
@@ -117,7 +154,7 @@ function startVideoMonitor(t) {
   let recovering=false, recoverStarted=0;
   const currentScene=()=>t===token && $("book").dataset.mode==="menu" && !!v.getAttribute("src");
   const inView=()=>{
-    if (document.hidden) return false;
+    if (document.hidden || backNoticeActive) return false;
     const rect=v.getBoundingClientRect();
     return rect.width>0 && rect.height>0 && rect.bottom>0 && rect.top<window.innerHeight;
   };
@@ -179,7 +216,7 @@ function startVideoMonitor(t) {
   },1000);
 }
 function playSceneAudio() {
-  if (!sound || !audio.getAttribute("src")) return;
+  if (!sound || backNoticeActive || !audio.getAttribute("src")) return;
   const t = token, attempt = ++audioAttempt;
   audio.play().then(()=>{
     if (t !== token || attempt !== audioAttempt) return;
@@ -192,7 +229,7 @@ function playSceneAudio() {
   });
 }
 function retrySoundOnGesture(event) {
-  if (!sound || !(videoBlocked || audioBlocked) || event.target.closest?.("#sound") ||
+  if (backNoticeActive || !sound || !(videoBlocked || audioBlocked) || event.target.closest?.("#sound") ||
       $("book").dataset.mode !== "menu" || location.hash === "#help") return;
   if (videoBlocked) playSceneVideo();
   if (audioBlocked) playSceneAudio();
@@ -600,6 +637,7 @@ async function renderInvitation(folder,t) {
 }
 async function render() {
   const t = ++token;
+  closeBackNotice(false);
   cancelGallery();
   resetFeedback();
   setAgeRange(0,122);
@@ -695,6 +733,7 @@ async function render() {
 }
 $("next").onclick = navigateNext;
 $("prev").onclick = navigateBack;
+$("back-notice").onclick = ()=>closeBackNotice();
 $("header-help").onclick = openHelp;
 $("nav-help").onclick = openHelp;
 $("invitation-help").onclick = openHelp;
@@ -737,6 +776,10 @@ addEventListener("pagehide",()=>{
 });
 addEventListener("hashchange",render);
 addEventListener("keydown",e=>{
+  if (backNoticeActive) {
+    if(e.key==="Escape") {e.preventDefault();closeBackNotice();}
+    return;
+  }
   if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey || e.target.closest?.("button,a,summary,input,textarea,audio,video")) return;
   if(e.key==="ArrowRight") { e.preventDefault(); navigateNext(); }
   if(e.key==="ArrowLeft") { e.preventDefault(); navigateBack(); }

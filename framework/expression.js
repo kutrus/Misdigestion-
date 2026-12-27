@@ -280,15 +280,25 @@ const ExpressionStage = (() => {
     reset();
     complete?.();
   };
-  document.addEventListener("visibilitychange",()=>{
-    if(!active||!document.hidden) return;
-    if(cameraStream) {closeCamera();status("expression-camera-status","Caméra arrêtée.");}
+  function suspendCapture() {
+    if(!active) return;
+    if(cameraStream || $("expression-selfie").disabled) {
+      closeCamera();status("expression-camera-status","Caméra arrêtée.");
+    }
     if(recorder?.state==="recording") toggleAudio();
+    else if(!recorder&&!audioStream&&$("expression-record").disabled) {
+      audioRequest++;
+      readyRecorder();
+      status("expression-audio-status","Microphone arrêté.");
+    }
+  }
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden) suspendCapture();
   });
   addEventListener("pagehide",reset);
   function hasDraft() {
     return active && (valid() || cameraStream !== null || recorder !== null || $("expression-selfie").disabled || $("expression-record").disabled);
   }
-  return {reset,activate,hasDraft};
+  return {reset,activate,hasDraft,suspendCapture};
 })();
 
