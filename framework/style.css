@@ -2,29 +2,24 @@
 /* Chapter V: closing the book and leaving its visual frame. */
 [hidden] {display:none!important}
 #book[data-mode="closing"] {--bg:#181613;--ink:#e7dcc8;--accent:#a18b60;perspective:1200px}
-#closing {min-height:calc(100dvh - 60px);padding:24px 24px 40px;display:grid;place-items:center}
-.closing-cover {width:100%;min-height:min(65dvh,520px);border:1px solid #6d5e43;outline:1px solid #332c22;outline-offset:6px;padding:38px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform-origin:left center;background:radial-gradient(ellipse at 50% 35%,#27221b,#171512)}
+#closing {min-height:calc(100dvh - 60px);padding:24px 24px 40px;display:grid;place-items:start center}
+.closing-cover {width:100%;min-height:0;border:1px solid #6d5e43;outline:1px solid #332c22;outline-offset:6px;padding:clamp(22px,6dvh,40px) 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform-origin:left center;background:radial-gradient(ellipse at 50% 35%,#27221b,#171512)}
 .closing-brand {letter-spacing:.28em;color:#aa9875;font-size:11px;margin:0}
-.closing-rule {width:36px;height:1px;background:#a18b60;margin:24px 0}
-.closing-time {font:400 clamp(58px,16vw,100px)/1 Georgia,serif;letter-spacing:-.06em;margin:8px 0 16px;font-variant-numeric:tabular-nums}
+.closing-rule {width:36px;height:1px;background:#a18b60;margin:16px 0}
+.closing-time {font:400 clamp(58px,16vw,100px)/1 Georgia,serif;letter-spacing:-.06em;margin:4px 0 14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #book #closing-title {font:400 27px/1.2 Georgia,serif;letter-spacing:0;margin:0 0 12px}
-#closing-description {font-size:15px;line-height:1.55;white-space:pre-line;margin:0 0 28px;color:#b8ad99}
+#closing-description {font-size:15px;line-height:1.55;white-space:pre-line;margin:0 0 18px;color:#b8ad99}
 #close-menu {
-  display:block;position:relative;width:min(100%,290px);min-height:62px;
-  padding:15px 20px;text-align:center;cursor:pointer;touch-action:manipulation;
-  border:3px solid #613617;border-top-color:#e4b56f;border-left-color:#c08a4d;border-bottom-color:#4c2812;border-right-color:#71411e;
-  border-radius:8px;
-  background:
-    repeating-linear-gradient(3deg,transparent 0 7px,#65340c23 8px,#f6d69d40 9px,transparent 11px 18px),
-    repeating-linear-gradient(-2deg,#683a1517 0 3px,transparent 4px 13px),
-    linear-gradient(180deg,#c99250 0%,#b77a34 48%,#93531c 53%,#ac7031 100%);
-  color:#fff9e9;font:700 19px/1.2 Georgia,serif;
-  text-shadow:0 2px 2px #3b200c;
-  box-shadow:inset 0 1px 2px #fff3, inset 0 -2px 4px #542b1a66,0 6px 0 #4e2913,0 10px 24px #0008;
+  display:block;position:relative;width:min(100%,290px);min-height:54px;
+  padding:13px 20px;text-align:center;cursor:pointer;touch-action:manipulation;
+  border:2px solid #827d71;border-top-color:#eee9dd;border-left-color:#d6d0c3;border-bottom-color:#59564e;border-right-color:#6d685d;
+  border-radius:5px;background:linear-gradient(180deg,#d9d4c9 0%,#b7b2a7 49%,#aaa59a 51%,#c2bdb2 100%);
+  color:#26241f;font:700 17px/1.2 Georgia,serif;
+  box-shadow:inset 0 1px 1px #fff8,0 4px 0 #45423b,0 8px 16px #0007;
   transition:transform .12s,box-shadow .12s,filter .12s
 }
 #close-menu:hover:not(:disabled) {filter:brightness(1.09)}
-#close-menu:active:not(:disabled),#close-menu:disabled {transform:translateY(5px);box-shadow:inset 0 2px 4px #522a1580,0 1px 0 #4e2913,0 4px 9px #0007}
+#close-menu:active:not(:disabled),#close-menu:disabled {transform:translateY(3px);box-shadow:inset 0 2px 3px #0002,0 1px 0 #45423b,0 4px 9px #0007}
 #close-menu:disabled {opacity:.85}
 
 .quiet-action {border:0;font:inherit;font-size:12px;color:#a89c87;margin-top:12px}
@@ -212,7 +207,7 @@ body {overflow-x:hidden}
 #page article {padding-bottom:32px}
 #book > section:focus {outline:none}
 #closing,#gallery,#feedback,#who,#expression {min-height:0}
-#closing {padding-block:32px}
+#closing {padding-block:clamp(20px,4dvh,32px)}
 #gallery {padding-block:clamp(16px,4vw,32px)}
 #feedback {padding-top:max(32px,env(safe-area-inset-top));padding-bottom:32px}
 #who {padding-top:max(24px,env(safe-area-inset-top))}
@@ -280,24 +275,3 @@ body {overflow-x:hidden}
 
 /* The second video has blurred bands baked into a square frame; reveal its original central 16:9 image without distorting it. */
 #book[data-page="2"] #video {object-fit:cover;object-position:50% 50%}
-
-
-/* Quiet preparation screen, deliberately outside the pagination. */
-#book[data-mode="preflight"] {--bg:#f7f7f5;--ink:#252525;--accent:#70706b;max-width:none;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:none}
-#preflight {display:flex;justify-content:center;align-items:center;padding:max(32px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));min-height:100vh;min-height:100dvh}
-.preflight-panel {width:min(100%,520px);margin:auto}
-#book #preflight-title {font:600 clamp(30px,7vw,44px)/1.13 system-ui,-apple-system,sans-serif;letter-spacing:-.045em;margin:0 0 12px}
-.preflight-intro {color:#565652;font-size:15px;line-height:1.55;margin:0 0 24px}
-.preflight-list {display:grid;gap:12px}
-.preflight-row {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 14px;padding:15px 16px;background:#fff;border:1px solid #dcdcd7;border-radius:12px}
-.preflight-row h2 {font:600 16px/1.3 system-ui,-apple-system,sans-serif;letter-spacing:0;margin:0 0 4px}
-.preflight-row p {font-size:13px;line-height:1.45;color:#62625d;margin:0}
-.preflight-row button {border:1px solid #bfbfba;border-radius:8px;min-height:44px;padding:8px 13px;font:550 13px/1.25 system-ui,-apple-system,sans-serif;background:#f7f7f5}
-.preflight-row button:disabled {opacity:.55}
-.preflight-row .preflight-status {grid-column:1/-1;color:#575752;font-size:12px;border-top:1px solid #e8e8e5;padding-top:8px}
-.preflight-note {font-size:12px;line-height:1.55;color:#5c5c58;margin:14px 0 0}
-#preflight-start {display:block;width:100%;margin-top:24px;border:0;border-radius:12px;background:#30302d;color:#fff;min-height:54px;padding:12px;font:600 16px/1.3 system-ui,-apple-system,sans-serif}
-#preflight-help {display:flex;min-height:44px;align-items:center;justify-content:center;margin-top:8px;font-size:13px;color:#565652}
-#preflight button {touch-action:manipulation}
-#preflight button:active:not(:disabled) {filter:brightness(.93)}
-@media(max-width:350px){.preflight-row {padding:12px;gap:7px}.preflight-row button{padding-inline:9px}}

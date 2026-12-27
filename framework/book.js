@@ -9,7 +9,7 @@ let videoBlocked = false, audioBlocked = false, videoAttempt = 0, audioAttempt =
 let videoPlayPending = false, videoMonitor = null, mediaResume = null;
 const audioChecks = new Map();
 let helpReturn = false, renderedOnce = false;
-let galleryTimers = [], closeTimer = null, feedbackTimer = null, selection = 0;
+let galleryTimers = [], closeTimer = null, closingClock = null, feedbackTimer = null, selection = 0;
 const audio = new Audio();
 audio.loop = true;
 
@@ -27,13 +27,11 @@ function navigateBack() {
     else location.replace("#" + current);
     return;
   }
-  if ($("book").dataset.mode === "preflight") return;
   if (current > 0 && allowLeave()) go(current - 1);
-  else if (current === 0) location.hash = "#preparation";
 }
 function navigateNext() {
   const mode = $("book").dataset.mode;
-  if (location.hash === "#help" || mode === "preflight") return;
+  if (location.hash === "#help") return;
   if ($("next").disabled) return;
   if (mode === "closing") closeMenu();
   else if (mode === "expression") $("expression-send").click();
@@ -52,8 +50,8 @@ function updateNavigation(mode, help) {
   $("sound").hidden = !menu || help;
   $("nav-help").hidden = menu || help;
   $("header-help").hidden = help;
-  $("prev").disabled = false;
-  $("prev").setAttribute("aria-label",help ? "Retour à la lecture" : current===0 ? "Retour à la préparation" : "Page précédente");
+  $("prev").disabled = !help && current === 0;
+  $("prev").setAttribute("aria-label",help ? "Retour à la lecture" : "Page précédente");
   $("next").disabled = help || current === LAST_PAGE || mode === "feedback" || mode === "expression";
   $("next").setAttribute("aria-label", mode === "expression" ? "Envoyer et continuer" : mode === "closing" ? "Fermer le menu et continuer" : "Page suivante");
 }
@@ -171,15 +169,6 @@ function startVideoMonitor(t) {
     }
   },1000);
 }
-function testEntrySound() {
-  const v=$("video");
-  sound=true;
-  // A short, neutral diagnostic tone on the same player gives browsers a
-  // genuine user interaction before the main experience.
-  v.pause();v.loop=false;v.muted=false;
-  v.src=fresh("framework/sound-check.mp4");
-  return v.play();
-}
 function playSceneAudio() {
   if (!sound || !audio.getAttribute("src")) return;
   const t = token, attempt = ++audioAttempt;
@@ -231,14 +220,13 @@ async function readFile(file) {
 function showMode(mode) {
   $("book").dataset.mode = mode;
   $("page").hidden = mode !== "menu";
-  $("menu-nav").hidden = mode === "preflight";
-  $("preflight").hidden = mode !== "preflight";
+  $("menu-nav").hidden = false;
   $("closing").hidden = mode !== "closing";
   $("gallery").hidden = mode !== "gallery";
   $("feedback").hidden = mode !== "feedback";
   $("who").hidden = mode !== "who";
   $("expression").hidden = mode !== "expression";
-  $("book").querySelector("header").hidden = mode === "gallery" || mode === "feedback" || mode === "who" || mode === "expression" || mode === "preflight";
+  $("book").querySelector("header").hidden = mode === "gallery" || mode === "feedback" || mode === "who" || mode === "expression";
 }
 function closeMenu() {
   if ($("book").dataset.mode !== "closing" || closeTimer !== null) return;
@@ -305,6 +293,12 @@ async function renderExpression(folder,t) {
   } catch {}
 }
 async function renderClosing(folder,t) {
+  let elapsed = 1;
+  $("closing-time").textContent = "-001";
+  closingClock = setInterval(()=>{
+    if (t !== token) return;
+    $("closing-time").textContent = "-" + String(++elapsed).padStart(3,"0");
+  },1000);
   $("closing-title").textContent = "Fin du service";
   $("closing-description").textContent = "Le restaurant est fermé.";
   $("close-menu").disabled = false;
@@ -428,24 +422,13 @@ async function render() {
   cancelGallery();
   resetFeedback();
   ExpressionStage.reset();
-  PreflightStage.reset();
+  clearInterval(closingClock);
+  closingClock = null;
   clearTimeout(closeTimer);
   closeTimer = null;
   delete $("book").dataset.closing;
   clearMedia();
   const help = location.hash === "#help";
-  const preflight = !location.hash || location.hash === "#preparation";
-  if(preflight) {
-    current=0;helpReturn=false;
-    $("book").dataset.page="preparation";
-    $("book").dataset.level="0";
-    showMode("preflight");
-    window.scrollTo(0,0);
-    if(renderedOnce) $("preflight").focus({preventScroll:true});
-    renderedOnce=true;
-    PreflightStage.activate(testEntrySound,()=>{sound=true;go(0);});
-    return;
-  }
   if (!help) helpReturn = false;
   const n = Number(location.hash.slice(1));
   if (!help && n===LAST_PAGE && !expressionCompleted) {
@@ -514,7 +497,6 @@ $("next").onclick = navigateNext;
 $("prev").onclick = navigateBack;
 $("header-help").onclick = openHelp;
 $("nav-help").onclick = openHelp;
-$("preflight-help").onclick = openHelp;
 $("close-menu").onclick = closeMenu;
 $("feedback-yes").onclick = respondFeedback;
 $("feedback-no").onclick = respondFeedback;
