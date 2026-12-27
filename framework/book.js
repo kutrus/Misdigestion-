@@ -318,15 +318,24 @@ function setAgeRange(min,max) {
   $("age-max").textContent = String(max);
   updateAgeValue();
 }
+function setAgeQuestion(text) {
+  const title = $("age-question");
+  const match = /\bvos\b/i.exec(text);
+  if (!match) { title.textContent = text; return; }
+  const word = document.createElement("span");
+  word.className = "age-emphasis";
+  word.textContent = match[0];
+  title.replaceChildren(text.slice(0,match.index),word,text.slice(match.index+match[0].length));
+}
 async function renderAge(folder,t) {
-  $("age-question").textContent = "Jusqu’à quel âge souhaitez-vous continuer à profiter de vos repas ?";
+  setAgeQuestion("Jusqu’à quel âge souhaitez-vous continuer à profiter de vos repas ?");
   setAgeRange(0,122);
   try {
     const [question, configText] = await Promise.all([
       readFile(folder+"description.txt"), readFile(folder+"range.json")
     ]);
     if(t!==token) return;
-    if(question.trim()) $("age-question").textContent = question.trim();
+    if(question.trim()) setAgeQuestion(question.trim());
     const config = JSON.parse(configText);
     const min=Number(config.min), max=Number(config.max);
     if(Number.isInteger(min)&&Number.isInteger(max)&&min>=0&&max>min && (Number($("age-range").min)!==min || Number($("age-range").max)!==max)) setAgeRange(min,max);

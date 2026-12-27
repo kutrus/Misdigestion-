@@ -375,3 +375,6 @@ body {overflow-x:hidden}
 #age-range:focus-visible {outline:1px solid #999;outline-offset:3px;border-radius:4px}
 .age-endpoints {display:flex;justify-content:space-between;width:100%;font:13px/1.3 system-ui,sans-serif;color:#999;margin-top:3px;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce) {#closing .feedback-choice:active:not(:disabled),#closing .feedback-choice.is-pressed {transform:none}}
+
+/* A deliberately slight emphasis on the reader's own meals. */
+#age-question .age-emphasis {font-size:1.22em;line-height:1;font-weight:inherit}
