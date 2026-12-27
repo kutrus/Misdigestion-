@@ -604,7 +604,7 @@ async function render() {
   if (!help && n===LAST_PAGE) {
     if (!expressionCompleted) location.replace("#" + EXPRESSION_PAGE);
     else {
-      // Render white immediately, then replace the route with a separate empty document.
+      // Render black immediately, then replace the route with a separate empty document.
       showMode("blank");
       location.replace("fin.html");
     }
