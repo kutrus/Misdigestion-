@@ -229,7 +229,7 @@ async function readFile(file) {
 function showMode(mode) {
   $("book").dataset.mode = mode;
   $("page").hidden = mode !== "menu";
-  $("menu-nav").hidden = false;
+  $("menu-nav").hidden = mode === "blank";
   $("closing").hidden = mode !== "closing";
   $("gallery").hidden = mode !== "gallery";
   $("age").hidden = mode !== "age";
@@ -601,8 +601,13 @@ async function render() {
   const help = location.hash === "#help";
   if (!help) helpReturn = false;
   const n = Number(location.hash.slice(1));
-  if (!help && n===LAST_PAGE && !expressionCompleted) {
-    location.replace("#" + EXPRESSION_PAGE);
+  if (!help && n===LAST_PAGE) {
+    if (!expressionCompleted) location.replace("#" + EXPRESSION_PAGE);
+    else {
+      // Render white immediately, then replace the route with a separate empty document.
+      showMode("blank");
+      location.replace("fin.html");
+    }
     return;
   }
   if (!help) current = Number.isInteger(n) && n>=0 && n<=LAST_PAGE ? n : 0;

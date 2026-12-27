@@ -378,3 +378,7 @@ body {overflow-x:hidden}
 
 /* A deliberately slight emphasis on the reader's own meals. */
 #age-question .age-emphasis {font-size:1.22em;line-height:1;font-weight:inherit}
+
+/* Instant white while loading the standalone empty final document. */
+#book[data-mode="blank"] {max-width:none;min-height:100vh;min-height:100dvh;background:#fff;transition:none;color-scheme:light}
+body:has(#book[data-mode="blank"]) {background:#fff}
