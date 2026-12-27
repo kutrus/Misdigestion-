@@ -229,7 +229,8 @@ async function readFile(file) {
 function showMode(mode) {
   $("book").dataset.mode = mode;
   $("page").hidden = mode !== "menu";
-  $("menu-nav").hidden = mode === "blank";
+  $("menu-nav").hidden = mode === "blank" || mode === "invitation";
+  $("invitation").hidden = mode !== "invitation";
   $("closing").hidden = mode !== "closing";
   $("gallery").hidden = mode !== "gallery";
   $("age").hidden = mode !== "age";
@@ -587,6 +588,16 @@ function showFractureCamera(t) {
     }).catch(()=>{});
   }
 }
+async function renderInvitation(folder,t) {
+  $("invitation-title").textContent = "Une table vous attend.";
+  $("invitation-message").textContent = "Nous n’attendions plus que vous.";
+  try {
+    const lines=(await readFile(folder+"description.txt")).split(/\r?\n/);
+    if(t!==token) return;
+    $("invitation-title").textContent = lines.shift()?.trim() || "Une table vous attend.";
+    $("invitation-message").textContent = lines.join("\n").trim();
+  } catch {}
+}
 async function render() {
   const t = ++token;
   cancelGallery();
@@ -615,7 +626,7 @@ async function render() {
   const level = current===0 ? 0 : Math.min(5,Math.ceil(current/5));
   $("book").dataset.page = help ? "help" : String(current);
   $("book").dataset.level = !help && (current===11 || current===12) ? 1 : level;
-  const mode = !help && current===CLOSING_PAGE ? "closing" : !help && current===GALLERY_PAGE ? "gallery" : !help && current===AGE_PAGE ? "age" : !help && current===WHO_PAGE ? "who" : !help && current===EXPRESSION_PAGE ? "expression" : "menu";
+  const mode = !help && current===0 ? "invitation" : !help && current===CLOSING_PAGE ? "closing" : !help && current===GALLERY_PAGE ? "gallery" : !help && current===AGE_PAGE ? "age" : !help && current===WHO_PAGE ? "who" : !help && current===EXPRESSION_PAGE ? "expression" : "menu";
   showMode(mode);
   $("menu-media").hidden = help;
   updateNavigation(mode,help);
@@ -636,6 +647,7 @@ async function render() {
   const stage = $(mode === "menu" ? "page" : mode);
   if (renderedOnce) stage.focus({preventScroll:true});
   renderedOnce = true;
+  if (mode === "invitation") return renderInvitation(folder,t);
   if (mode === "closing") return renderClosing(folder,t);
   if (mode === "gallery") return renderGallery(folder,t);
   if (mode === "age") return renderAge(folder,t);
@@ -685,6 +697,8 @@ $("next").onclick = navigateNext;
 $("prev").onclick = navigateBack;
 $("header-help").onclick = openHelp;
 $("nav-help").onclick = openHelp;
+$("invitation-help").onclick = openHelp;
+$("invitation-enter").onclick = ()=>{if($("book").dataset.mode === "invitation") go(1);};
 $("age-range").oninput = updateAgeValue;
 $("feedback-yes").onclick = respondFeedback;
 $("feedback-no").onclick = respondFeedback;

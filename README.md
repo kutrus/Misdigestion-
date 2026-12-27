@@ -30,3 +30,6 @@ L'ancienne borne de satisfaction autonome a été fusionnée avec #25 ; son anci
 
 ## Fracture : miroir en direct (#24)
 Le média de cette page est remplacé par la caméra avant (flux vidéo local, sans microphone). Une activation volontaire est demandée sur la page ; un retour ultérieur dans la même session peut reprendre le flux si la permission est toujours accordée. Aucun enregistrement, téléchargement de photo ou envoi réseau n’est réalisé. Le flux est libéré à la sortie, à la mise en arrière-plan, à la fermeture ou en appuyant sur Couper la caméra. Le refus et l’indisponibilité ne bloquent pas la navigation. Le texte reste dans `content/chapitre-5/page-22/description.txt`.
+
+## Accueil — invitation (#0)
+Une carte d’invitation remplace le cadre vidéo. Le titre et le message sont modifiables dans `content/00-accueil/description.txt` (première ligne = titre, reste = message). Le bouton Prendre place ouvre la première page, sans demander d’autorisations. Le lien Avertissements et droits reste disponible ; aucune image ou vidéo n’est nécessaire sur l’accueil.
