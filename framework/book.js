@@ -1,6 +1,7 @@
 const menuPaths = Array.from({length:25}, (_,i)=>"chapitre-"+Math.ceil((i+1)/5)+"/page-"+String(i+1).padStart(2,"0"));
 const paths = ["00-accueil", ...menuPaths.slice(0,21), "chapitre-5/page-22-plaisirs", "chapitre-5/page-23-abandon", ...menuPaths.slice(21), "26-qui", "27-expression", "26-fin"];
 const ABANDON_PAGE = paths.indexOf("chapitre-5/page-23-abandon");
+const FRACTURE_PAGE = paths.indexOf("chapitre-5/page-22");
 const CLOSING_PAGE = paths.indexOf("chapitre-5/page-23");
 const GALLERY_PAGE = paths.indexOf("chapitre-5/page-24");
 const FEEDBACK_PAGE = paths.indexOf("chapitre-5/page-25");
@@ -18,6 +19,7 @@ const audioChecks = new Map();
 let helpReturn = false, renderedOnce = false;
 let galleryTimers = [], closeTimer = null, closingClock = null, feedbackTimer = null, selection = 0;
 let imageRetryTimer = null, imageRetries = 0;
+let fractureStream = null, fractureRequest = 0, fracturePending = false, fractureOptIn = false;
 const audio = new Audio();
 audio.loop = true;
 
@@ -472,6 +474,97 @@ function showAbandonedImage(t) {
     }, imageRetries === 1 ? 900 : 1150);
   };
 }
+// Fracture is a live mirror only; no recording, capture, or transmission.
+function isFracture(t) {
+  return t === token && location.hash === "#" + FRACTURE_PAGE &&
+    $("book").dataset.scene === "fracture" && !document.hidden;
+}
+function stopFractureCamera() {
+  fractureRequest++;
+  fracturePending = false;
+  const live = $("fracture-live");
+  live.pause();
+  live.srcObject = null;
+  live.hidden = true;
+  fractureStream?.getTracks().forEach(track=>track.stop());
+  fractureStream = null;
+  $("fracture-start-panel").hidden = false;
+  $("fracture-start").disabled = false;
+  $("fracture-stop").hidden = true;
+}
+function resetFractureCamera() {
+  stopFractureCamera();
+  $("fracture-camera").hidden = true;
+}
+async function startFractureCamera(t) {
+  if (!isFracture(t) || fracturePending || fractureStream) return;
+  const request = ++fractureRequest;
+  fracturePending = true;
+  $("fracture-start").disabled = true;
+  $("fracture-status").textContent = "Autorisation de la caméra…";
+  let stream;
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw Error("API indisponible");
+    stream = await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:{ideal:"user"}}, audio:false
+    });
+    if (!isFracture(t) || request !== fractureRequest) {
+      stream.getTracks().forEach(track=>track.stop());
+      return;
+    }
+    fractureStream = stream;
+    fractureOptIn = true;
+    const live = $("fracture-live");
+    live.muted = true;
+    live.playsInline = true;
+    live.srcObject = stream;
+    live.hidden = false;
+    await live.play();
+    if (!isFracture(t) || request !== fractureRequest) return;
+    fracturePending = false;
+    $("fracture-start-panel").hidden = true;
+    $("fracture-stop").hidden = false;
+    $("fracture-status").textContent = "";
+    stream.getTracks().forEach(track=>track.addEventListener?.("ended",()=>{
+      if (!isFracture(t) || request !== fractureRequest) return;
+      fractureOptIn = false;
+      stopFractureCamera();
+      $("fracture-status").textContent = "Caméra interrompue.";
+      $("fracture-start").textContent = "Réessayer";
+    }));
+  } catch(error) {
+    stream?.getTracks().forEach(track=>track.stop());
+    if (!isFracture(t) || request !== fractureRequest) return;
+    fractureOptIn = false;
+    stopFractureCamera();
+    $("fracture-status").textContent = error?.name === "NotAllowedError"
+      ? "Accès à la caméra non autorisé."
+      : "Caméra indisponible.";
+    $("fracture-start").textContent = "Réessayer";
+  }
+}
+function showFractureCamera(t) {
+  $("video").hidden = true;
+  $("placeholder").style.display = "none";
+  $("fracture-camera").hidden = false;
+  $("fracture-start-panel").hidden = false;
+  $("fracture-status").textContent = "Image en direct. Aucune capture ni transmission.";
+  $("fracture-start").textContent = "Activer la caméra";
+  $("fracture-start").onclick = ()=>startFractureCamera(t);
+  $("fracture-stop").onclick = ()=>{
+    fractureOptIn = false;
+    stopFractureCamera();
+    $("fracture-status").textContent = "Caméra arrêtée.";
+    $("fracture-start").textContent = "Réactiver la caméra";
+  };
+  // On subsequent visits, resume automatically only after explicit session consent
+  // and a confirmed browser permission; otherwise the activation button remains.
+  if (fractureOptIn && navigator.permissions?.query) {
+    navigator.permissions.query({name:"camera"}).then(p=>{
+      if (p.state === "granted" && isFracture(t)) startFractureCamera(t);
+    }).catch(()=>{});
+  }
+}
 async function render() {
   const t = ++token;
   cancelGallery();
@@ -484,6 +577,7 @@ async function render() {
   delete $("book").dataset.closing;
   clearMedia();
   resetAbandonedImage();
+  resetFractureCamera();
   const help = location.hash === "#help";
   if (!help) helpReturn = false;
   const n = Number(location.hash.slice(1));
@@ -501,11 +595,16 @@ async function render() {
   $("menu-media").hidden = help;
   updateNavigation(mode,help);
   const abandoned = !help && current === ABANDON_PAGE;
+  const fracture = !help && current === FRACTURE_PAGE;
   if (abandoned) {
     $("book").dataset.scene = "abandonment";
     $("next").disabled = true;
     $("sound").hidden = true;
     showAbandonedImage(t);
+  } else if (fracture) {
+    $("book").dataset.scene = "fracture";
+    $("sound").hidden = true;
+    showFractureCamera(t);
   }
   window.scrollTo(0,0);
   // Focus the newly displayed stage, never a hidden or disabled control.
@@ -534,7 +633,7 @@ async function render() {
   }
   if(t!==token) return;
   $("menu-copy").setAttribute("aria-busy","false");
-  if (abandoned) return;
+  if (abandoned || fracture) return;
   const v = $("video");
   v.onloadeddata = v.onplaying = ()=>{
     if(t===token) {
@@ -586,6 +685,16 @@ document.addEventListener("click",retrySoundOnGesture,true);
 document.addEventListener("keydown",retrySoundOnGesture,true);
 document.addEventListener("visibilitychange",()=>{
   if (!document.hidden) mediaResume?.();
+  else if ($("book").dataset.scene === "fracture") {
+    fractureOptIn = false;
+    stopFractureCamera();
+    $("fracture-status").textContent = "Caméra arrêtée.";
+    $("fracture-start").textContent = "Réactiver la caméra";
+  }
+});
+addEventListener("pagehide",()=>{
+  fractureOptIn = false;
+  stopFractureCamera();
 });
 addEventListener("hashchange",render);
 addEventListener("keydown",e=>{
