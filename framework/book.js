@@ -1,9 +1,8 @@
 const menuPaths = Array.from({length:25}, (_,i)=>"chapitre-"+Math.ceil((i+1)/5)+"/page-"+String(i+1).padStart(2,"0"));
-const paths = ["00-accueil", ...menuPaths.slice(0,21), "chapitre-5/page-22-plaisirs", "chapitre-5/page-23-abandon", ...menuPaths.slice(21,23), "chapitre-5/page-26-age", menuPaths[23], "26-qui", "27-expression", "26-fin"];
+const paths = ["00-accueil", ...menuPaths.slice(0,21), "chapitre-5/page-22-plaisirs", "chapitre-5/page-23-abandon", ...menuPaths.slice(21,23), "chapitre-5/page-26-age", "26-qui", "27-expression", "26-fin"];
 const ABANDON_PAGE = paths.indexOf("chapitre-5/page-23-abandon");
 const FRACTURE_PAGE = paths.indexOf("chapitre-5/page-22");
 const CLOSING_PAGE = paths.indexOf("chapitre-5/page-23");
-const GALLERY_PAGE = paths.indexOf("chapitre-5/page-24");
 const AGE_PAGE = paths.indexOf("chapitre-5/page-26-age");
 const WHO_PAGE = paths.indexOf("26-qui");
 const EXPRESSION_PAGE = paths.indexOf("27-expression");
@@ -17,7 +16,7 @@ let videoBlocked = false, audioBlocked = false, videoAttempt = 0, audioAttempt =
 let videoPlayPending = false, videoMonitor = null, mediaResume = null;
 const audioChecks = new Map();
 let helpReturn = false, renderedOnce = false;
-let galleryTimers = [], closingClock = null, feedbackTimer = null, selection = 0;
+let closingClock = null, feedbackTimer = null;
 let imageRetryTimer = null, imageRetries = 0;
 let fractureStream = null, fractureRequest = 0, fracturePending = false, fractureOptIn = false;
 let backNoticeActive = false, backNoticeTimer = null;
@@ -234,11 +233,6 @@ function retrySoundOnGesture(event) {
   if (videoBlocked) playSceneVideo();
   if (audioBlocked) playSceneAudio();
 }
-function cancelGallery() {
-  selection++;
-  galleryTimers.forEach(clearTimeout);
-  galleryTimers = [];
-}
 function clearMedia() {
   const v = $("video");
   clearInterval(videoMonitor);videoMonitor=null;mediaResume=null;
@@ -269,7 +263,6 @@ function showMode(mode) {
   $("menu-nav").hidden = mode === "blank" || mode === "invitation";
   $("invitation").hidden = mode !== "invitation";
   $("closing").hidden = mode !== "closing";
-  $("gallery").hidden = mode !== "gallery";
   $("age").hidden = mode !== "age";
   $("who").hidden = mode !== "who";
   $("expression").hidden = mode !== "expression";
@@ -378,114 +371,6 @@ async function renderAge(folder,t) {
     const min=Number(config.min), max=Number(config.max);
     if(Number.isInteger(min)&&Number.isInteger(max)&&min>=0&&max>min && (Number($("age-range").min)!==min || Number($("age-range").max)!==max)) setAgeRange(min,max);
   } catch {}
-}
-function makeCredit(item) {
-  if (!item.credit && !item.license) return;
-  const li = document.createElement("li");
-  const source = document.createElement("a");
-  source.textContent = item.credit || item.file;
-  if (item.source) {
-    source.href = item.source;
-    source.target = "_blank";
-    source.rel = "noopener noreferrer";
-  }
-  li.append(source);
-  if (item.license) {
-    li.append(" — ");
-    const license = document.createElement("a");
-    license.textContent = item.license;
-    if (item.licenseUrl) {
-      license.href = item.licenseUrl;
-      license.target = "_blank";
-      license.rel = "noopener noreferrer";
-    }
-    li.append(license);
-  }
-  $("credits-list").append(li);
-}
-async function renderGallery(folder,t) {
-  const stage = $("gallery-image"), grid = $("gallery-grid");
-  stage.hidden = true;
-  stage.onload = null;
-  stage.onerror = null;
-  stage.removeAttribute("src");
-  $("gallery-status").hidden = false;
-  $("gallery-status").textContent = "Chargement…";
-  $("gallery-instruction").textContent = "Sélectionnez une image.";
-  grid.replaceChildren();
-  $("credits-list").replaceChildren();
-  $("gallery-credits").open = false;
-  $("gallery-credits").hidden = true;
-  try {
-    const config = JSON.parse(await readFile(folder+"gallery.json"));
-    if (t !== token) return;
-    if (!config.portrait?.file || !Array.isArray(config.images) || !config.images.length) throw Error("Galerie vide");
-    const portrait = config.portrait;
-    const timings = config.timing || {};
-    const portraitMs = Math.max(100, Math.min(5000, Number(timings.portraitMs) || 500));
-    const contextMs = Math.max(500, Math.min(10000, Number(timings.contextMs) || 1800));
-    const imgUrl = item => fresh(folder+item.file);
-    function show(item) {
-      if (t !== token) return;
-      const url = imgUrl(item);
-      stage.alt = item.alt || "";
-      stage.style.transform = "scale(" + Math.max(1,Math.min(3,Number(item.zoom)||1)) + ")";
-      stage.style.transformOrigin = item.focus || "50% 50%";
-      stage.onload = ()=>{
-        if (t === token && stage.getAttribute("src") === url) {
-          stage.hidden = false;
-          $("gallery-status").hidden = true;
-        }
-      };
-      stage.onerror = ()=>{
-        if (t === token && stage.getAttribute("src") === url) {
-          stage.hidden = true;
-          $("gallery-status").textContent = "Image indisponible.";
-          $("gallery-status").hidden = false;
-        }
-      };
-      stage.src = url;
-      if (stage.complete && stage.naturalWidth) {
-        stage.hidden = false;
-        $("gallery-status").hidden = true;
-      }
-    }
-    show(portrait);
-    makeCredit(portrait);
-    config.images.forEach(item=>{
-      if (!item.file) return;
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "gallery-choice";
-      button.setAttribute("aria-label", item.alt || "Associer cette image");
-      button.setAttribute("aria-pressed", "false");
-      const thumb = document.createElement("img");
-      thumb.alt = item.alt || "";
-      thumb.src = imgUrl(item);
-      button.append(thumb);
-      button.addEventListener("click",()=>{
-        cancelGallery();
-        const active = selection;
-        grid.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
-        show(portrait);
-        galleryTimers.push(setTimeout(()=>{
-          if (t === token && active === selection) show(item);
-        }, portraitMs));
-        galleryTimers.push(setTimeout(()=>{
-          if (t === token && active === selection) show(portrait);
-        }, portraitMs+contextMs));
-      });
-      grid.append(button);
-      makeCredit(item);
-    });
-    $("gallery-credits").hidden = !$("credits-list").children.length;
-    readFile(folder+"description.txt").then(instruction=>{
-      if(t===token && instruction.trim()) $("gallery-instruction").textContent = instruction.trim();
-    }).catch(()=>{});
-  } catch {
-    if (t !== token) return;
-    $("gallery-status").textContent = "Galerie indisponible.";
-  }
 }
 // The missing picture and display artifacts are local theatrical effects.
 function resetAbandonedImage() {
@@ -638,7 +523,6 @@ async function renderInvitation(folder,t) {
 async function render() {
   const t = ++token;
   closeBackNotice(false);
-  cancelGallery();
   resetFeedback();
   setAgeRange(0,122);
   ExpressionStage.reset();
@@ -664,7 +548,7 @@ async function render() {
   const level = current===0 ? 0 : Math.min(5,Math.ceil(current/5));
   $("book").dataset.page = help ? "help" : String(current);
   $("book").dataset.level = !help && (current===11 || current===12) ? 1 : level;
-  const mode = !help && current===0 ? "invitation" : !help && current===CLOSING_PAGE ? "closing" : !help && current===GALLERY_PAGE ? "gallery" : !help && current===AGE_PAGE ? "age" : !help && current===WHO_PAGE ? "who" : !help && current===EXPRESSION_PAGE ? "expression" : "menu";
+  const mode = !help && current===0 ? "invitation" : !help && current===CLOSING_PAGE ? "closing" : !help && current===AGE_PAGE ? "age" : !help && current===WHO_PAGE ? "who" : !help && current===EXPRESSION_PAGE ? "expression" : "menu";
   showMode(mode);
   $("menu-media").hidden = help;
   updateNavigation(mode,help);
@@ -687,7 +571,6 @@ async function render() {
   renderedOnce = true;
   if (mode === "invitation") return renderInvitation(folder,t);
   if (mode === "closing") return renderClosing(folder,t);
-  if (mode === "gallery") return renderGallery(folder,t);
   if (mode === "age") return renderAge(folder,t);
   if (mode === "who") return renderWho(folder,t);
   if (mode === "expression") return renderExpression(folder,t);

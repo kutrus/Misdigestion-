@@ -1,5 +1,5 @@
 # Misdigestion — framework V2
-31 écrans (accueil, 27 pages, deux écrans hors cadre et épilogue), plus Help indépendant.
+30 écrans (accueil, 26 pages, deux écrans hors cadre et écran final), plus Help indépendant.
 Chaque dossier content/ contient description.txt : première ligne = titre, reste = texte libre. Déposer video.mp4 dans le même dossier. Facultatif audio.mp3. Les vidéos absentes affichent un écran provisoire. Les 5 chapitres sont indépendants et ne répètent aucun produit imposé.
 Site statique HTML/CSS/JS. Tester via un serveur HTTP local (python -m http.server), pas file://. GitHub Pages : branche main, racine, selon les droits et le forfait. GitLab Pages : importer le dépôt dans GitLab et activer le pipeline fourni. Aucun hébergement GitLab n'est créé automatiquement. Vidéos H.264/AAC compressées recommandées.
 
@@ -7,21 +7,16 @@ Site statique HTML/CSS/JS. Tester via un serveur HTTP local (python -m http.serv
 ## Chapitre V — sortie du menu (prototype)
 - `#25` : écran noir « Votre temps est écoulé. Avez-vous profité de votre repas ? », compteur -001, -002, -003… et deux smileys gris identiques. Les deux réponses mènent à #26 et ne sont ni stockées ni envoyées. Les textes sont modifiables dans `content/chapitre-5/page-23/description.txt`.
 - `#26` : écran noir avec une question sur l’âge et un curseur. Le texte est modifiable dans `content/chapitre-5/page-26-age/description.txt`, les bornes dans `range.json` (0–122 par défaut). Le déplacement reste local, n'est pas enregistré et n’influence pas la suite.
-- `#27` : galerie interactive, sans score ni interprétation imposée. Chaque sélection réalise portrait → image → même portrait. Les images sont servies localement dans le dépôt, sans serveur applicatif.
-- Dans `content/chapitre-5/page-24/`, remplacer `portrait.jpg` par le portrait de l'artiste et les six fichiers `01-repas.jpg` à `06-soleil.jpg` par les véritables images, ou modifier les noms dans `gallery.json`. Ce JSON contient les textes alternatifs descriptifs, les crédits et les durées des plans en millisecondes. Adapter ou supprimer les anciens crédits au remplacement des images. Les images provisoires restent sous leurs licences respectives ; elles ne sont pas couvertes par la licence du framework. Le portrait d'archive n'est pas celui de l'artiste. Les miniatures sont cadrées par CSS.
-- Le texte de consigne est dans `page-24/description.txt`. L'épilogue reste à l’index 30.
-
-Le portrait d'archive est grossi par les paramètres facultatifs `zoom` et `focus` dans `gallery.json` afin de mettre le visage en valeur. Retirer ces deux paramètres lors du remplacement du portrait si le cadrage d'origine convient.
-
+La galerie Koulechov et ses contrôles ne font plus partie du parcours. Les anciens fichiers du dossier `content/chapitre-5/page-24/` sont conservés sans être affichés.
 
 L'ancienne borne de satisfaction autonome a été fusionnée avec #25 ; son ancien dossier reste dans le dépôt mais n'apparaît plus dans le parcours.
 
 
-## Hors cadre après la galerie
-- `#28` : écran noir « Qui ? ». Appuyer sur le mot pour avancer ; texte modifiable dans `content/26-qui/description.txt`.
-- `#29` : écran neutre « Qui décide ? », question modifiable dans `content/27-expression/description.txt`. Import de photos multiples, selfies frontaux, enregistrements audio multiples et texte libre, cumulables. Le bouton Envoyer s'active seulement si au moins une contribution valable est présente. Un fichier vide, une simple ouverture de caméra ou du texte blanc ne suffisent pas. On peut supprimer une contribution, ce qui recalcule immédiatement l'état du bouton.
+## Hors cadre après le curseur
+- `#27` : écran noir « Qui ? ». Appuyer sur le mot pour avancer ; texte modifiable dans `content/26-qui/description.txt`.
+- `#28` : écran neutre « Qui décide ? », question modifiable dans `content/27-expression/description.txt`. Import de photos multiples, selfies frontaux, enregistrements audio multiples et texte libre, cumulables. Le bouton Envoyer s'active seulement si au moins une contribution valable est présente. Un fichier vide, une simple ouverture de caméra ou du texte blanc ne suffisent pas. On peut supprimer une contribution, ce qui recalcule immédiatement l'état du bouton.
 - Prototype **strictement local** : aucun endpoint, analytics de contribution, cookie ou stockage persistant. Les médias sont des Blob URLs locales, qui sont révoquées à la suppression ou à la sortie. Envoyer déverrouille seulement la page suivante, ne transmet aucun contenu. L’accueil s’ouvre directement, sans demander d’autorisation. Caméra et microphone demandent chacun une autorisation du navigateur uniquement lorsque le lecteur choisit l’action correspondante et sont arrêtés à la sortie. Prévoir une collecte séparée et une validation de confidentialité si cette fonction doit un jour transmettre des contributions réelles.
-- `#30` : après validation d'une contribution, transition immédiate vers un écran noir puis remplacement de l'URL par `fin.html`, document HTML vide, sans script, média, navigation ou contenu. Le dossier `content/26-fin/` est conservé sans être affiché. L'accès direct à #30 sans validation revient à #29 ; `fin.html` elle-même est publique et ne contient aucune donnée.
+- `#29` : après validation d'une contribution, transition immédiate vers un écran noir puis remplacement de l'URL par `fin.html`, document HTML vide, sans script, média, navigation ou contenu. Le dossier `content/26-fin/` est conservé sans être affiché. L'accès direct à #29 sans validation revient à #28 ; `fin.html` elle-même est publique et ne contient aucune donnée.
 
 ## Deux nouvelles pages avant Fracture
 - `#22` : Plaisirs artificiels, dossier `content/chapitre-5/page-22-plaisirs/`, vidéo et texte remplaçables.
