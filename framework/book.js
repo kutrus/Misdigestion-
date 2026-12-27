@@ -1,10 +1,10 @@
 const menuPaths = Array.from({length:25}, (_,i)=>"chapitre-"+Math.ceil((i+1)/5)+"/page-"+String(i+1).padStart(2,"0"));
-const paths = ["00-accueil", ...menuPaths.slice(0,21), "chapitre-5/page-22-plaisirs", "chapitre-5/page-23-abandon", ...menuPaths.slice(21), "26-qui", "27-expression", "26-fin"];
+const paths = ["00-accueil", ...menuPaths.slice(0,21), "chapitre-5/page-22-plaisirs", "chapitre-5/page-23-abandon", ...menuPaths.slice(21,23), "chapitre-5/page-26-age", menuPaths[23], "26-qui", "27-expression", "26-fin"];
 const ABANDON_PAGE = paths.indexOf("chapitre-5/page-23-abandon");
 const FRACTURE_PAGE = paths.indexOf("chapitre-5/page-22");
 const CLOSING_PAGE = paths.indexOf("chapitre-5/page-23");
 const GALLERY_PAGE = paths.indexOf("chapitre-5/page-24");
-const FEEDBACK_PAGE = paths.indexOf("chapitre-5/page-25");
+const AGE_PAGE = paths.indexOf("chapitre-5/page-26-age");
 const WHO_PAGE = paths.indexOf("26-qui");
 const EXPRESSION_PAGE = paths.indexOf("27-expression");
 const LAST_PAGE = paths.length - 1;
@@ -17,7 +17,7 @@ let videoBlocked = false, audioBlocked = false, videoAttempt = 0, audioAttempt =
 let videoPlayPending = false, videoMonitor = null, mediaResume = null;
 const audioChecks = new Map();
 let helpReturn = false, renderedOnce = false;
-let galleryTimers = [], closeTimer = null, closingClock = null, feedbackTimer = null, selection = 0;
+let galleryTimers = [], closingClock = null, feedbackTimer = null, selection = 0;
 let imageRetryTimer = null, imageRetries = 0;
 let fractureStream = null, fractureRequest = 0, fracturePending = false, fractureOptIn = false;
 const audio = new Audio();
@@ -43,9 +43,8 @@ function navigateNext() {
   const mode = $("book").dataset.mode;
   if (location.hash === "#help") return;
   if ($("next").disabled) return;
-  if (mode === "closing") closeMenu();
-  else if (mode === "expression") $("expression-send").click();
-  else if (current < LAST_PAGE && mode !== "feedback") go(current + 1);
+  if (mode === "expression") $("expression-send").click();
+  else if (current < LAST_PAGE && mode !== "closing") go(current + 1);
 }
 function openHelp(event) {
   event.preventDefault();
@@ -62,8 +61,8 @@ function updateNavigation(mode, help) {
   $("header-help").hidden = help;
   $("prev").disabled = !help && current === 0;
   $("prev").setAttribute("aria-label",help ? "Retour à la lecture" : "Page précédente");
-  $("next").disabled = help || current === LAST_PAGE || mode === "feedback" || mode === "expression";
-  $("next").setAttribute("aria-label", mode === "expression" ? "Envoyer et continuer" : mode === "closing" ? "Fermer le menu et continuer" : "Page suivante");
+  $("next").disabled = help || current === LAST_PAGE || mode === "closing" || mode === "expression";
+  $("next").setAttribute("aria-label", mode === "expression" ? "Envoyer et continuer" : mode === "age" ? "Continuer" : "Page suivante");
 }
 function updateSoundControl() {
   const blocked = sound && (videoBlocked || audioBlocked);
@@ -233,21 +232,10 @@ function showMode(mode) {
   $("menu-nav").hidden = false;
   $("closing").hidden = mode !== "closing";
   $("gallery").hidden = mode !== "gallery";
-  $("feedback").hidden = mode !== "feedback";
+  $("age").hidden = mode !== "age";
   $("who").hidden = mode !== "who";
   $("expression").hidden = mode !== "expression";
-  $("book").querySelector("header").hidden = mode === "gallery" || mode === "feedback" || mode === "who" || mode === "expression";
-}
-function closeMenu() {
-  if ($("book").dataset.mode !== "closing" || closeTimer !== null) return;
-  const t = token;
-  $("close-menu").disabled = true;
-  $("next").disabled = true;
-  $("book").dataset.closing = "true";
-  closeTimer = setTimeout(()=>{
-    closeTimer = null;
-    if (t === token && location.hash === "#" + CLOSING_PAGE) go(GALLERY_PAGE);
-  }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 550);
+  $("book").querySelector("header").hidden = mode !== "menu";
 }
 function resetFeedback() {
   clearTimeout(feedbackTimer);
@@ -258,7 +246,7 @@ function resetFeedback() {
   });
 }
 function respondFeedback(event) {
-  if ($("book").dataset.mode !== "feedback" || feedbackTimer !== null) return;
+  if ($("book").dataset.mode !== "closing" || feedbackTimer !== null) return;
   const t = token;
   event.currentTarget.classList.add("is-pressed");
   $("feedback-yes").disabled = true;
@@ -269,15 +257,8 @@ function respondFeedback(event) {
   }
   feedbackTimer = setTimeout(()=>{
     feedbackTimer = null;
-    if (t === token && location.hash === "#" + FEEDBACK_PAGE) go(WHO_PAGE);
+    if (t === token && location.hash === "#" + CLOSING_PAGE) go(AGE_PAGE);
   }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 180 : 420);
-}
-async function renderFeedback(folder,t) {
-  $("feedback-question").textContent = "C'était bien ?";
-  try {
-    const question = (await readFile(folder+"description.txt")).split(/\r?\n/)[0].trim();
-    if (t === token && question) $("feedback-question").textContent = question;
-  } catch {}
 }
 async function renderWho(folder,t) {
   $("who-next").textContent="Qui ?";
@@ -309,14 +290,46 @@ async function renderClosing(folder,t) {
     if (t !== token) return;
     $("closing-time").textContent = "-" + String(++elapsed).padStart(3,"0");
   },1000);
-  $("closing-title").textContent = "Fin du service";
-  $("closing-description").textContent = "Le restaurant est fermé.";
-  $("close-menu").disabled = false;
+  $("closing-title").textContent = "Votre temps est écoulé.";
+  $("feedback-question").textContent = "Avez-vous profité de votre repas ?";
   try {
     const lines = (await readFile(folder+"description.txt")).split(/\r?\n/);
     if (t !== token) return;
-    $("closing-title").textContent = lines.shift() || "Fin du service";
-    $("closing-description").textContent = lines.join("\n").trim();
+    $("closing-title").textContent = lines.shift()?.trim() || "Votre temps est écoulé.";
+    $("feedback-question").textContent = lines.join("\n").trim() || "Avez-vous profité de votre repas ?";
+  } catch {}
+}
+// The slider is a reflection, not a collected answer. No logging or branching.
+function updateAgeValue() {
+  const slider = $("age-range");
+  const value = Number(slider.value);
+  const min = Number(slider.min);
+  const max = Number(slider.max);
+  $("age-value").textContent = String(value);
+  slider.setAttribute("aria-valuetext", value+" ans");
+  slider.style.setProperty?.("--range-progress", 100*(value-min)/(max-min)+"%");
+}
+function setAgeRange(min,max) {
+  const slider = $("age-range");
+  slider.min = String(min);
+  slider.max = String(max);
+  slider.value = String(Math.round((min+max)/2));
+  $("age-min").textContent = String(min);
+  $("age-max").textContent = String(max);
+  updateAgeValue();
+}
+async function renderAge(folder,t) {
+  $("age-question").textContent = "Jusqu’à quel âge souhaitez-vous continuer à profiter de vos repas ?";
+  setAgeRange(0,122);
+  try {
+    const [question, configText] = await Promise.all([
+      readFile(folder+"description.txt"), readFile(folder+"range.json")
+    ]);
+    if(t!==token) return;
+    if(question.trim()) $("age-question").textContent = question.trim();
+    const config = JSON.parse(configText);
+    const min=Number(config.min), max=Number(config.max);
+    if(Number.isInteger(min)&&Number.isInteger(max)&&min>=0&&max>min && (Number($("age-range").min)!==min || Number($("age-range").max)!==max)) setAgeRange(min,max);
   } catch {}
 }
 function makeCredit(item) {
@@ -569,12 +582,10 @@ async function render() {
   const t = ++token;
   cancelGallery();
   resetFeedback();
+  setAgeRange(0,122);
   ExpressionStage.reset();
   clearInterval(closingClock);
   closingClock = null;
-  clearTimeout(closeTimer);
-  closeTimer = null;
-  delete $("book").dataset.closing;
   clearMedia();
   resetAbandonedImage();
   resetFractureCamera();
@@ -590,7 +601,7 @@ async function render() {
   const level = current===0 ? 0 : Math.min(5,Math.ceil(current/5));
   $("book").dataset.page = help ? "help" : String(current);
   $("book").dataset.level = !help && (current===11 || current===12) ? 1 : level;
-  const mode = !help && current===CLOSING_PAGE ? "closing" : !help && current===GALLERY_PAGE ? "gallery" : !help && current===FEEDBACK_PAGE ? "feedback" : !help && current===WHO_PAGE ? "who" : !help && current===EXPRESSION_PAGE ? "expression" : "menu";
+  const mode = !help && current===CLOSING_PAGE ? "closing" : !help && current===GALLERY_PAGE ? "gallery" : !help && current===AGE_PAGE ? "age" : !help && current===WHO_PAGE ? "who" : !help && current===EXPRESSION_PAGE ? "expression" : "menu";
   showMode(mode);
   $("menu-media").hidden = help;
   updateNavigation(mode,help);
@@ -613,7 +624,7 @@ async function render() {
   renderedOnce = true;
   if (mode === "closing") return renderClosing(folder,t);
   if (mode === "gallery") return renderGallery(folder,t);
-  if (mode === "feedback") return renderFeedback(folder,t);
+  if (mode === "age") return renderAge(folder,t);
   if (mode === "who") return renderWho(folder,t);
   if (mode === "expression") return renderExpression(folder,t);
   $("chapter").textContent = help ? "Aide" : current===0 ? "Invitation" : current===LAST_PAGE ? "Épilogue" : "Chapitre "+level;
@@ -660,7 +671,7 @@ $("next").onclick = navigateNext;
 $("prev").onclick = navigateBack;
 $("header-help").onclick = openHelp;
 $("nav-help").onclick = openHelp;
-$("close-menu").onclick = closeMenu;
+$("age-range").oninput = updateAgeValue;
 $("feedback-yes").onclick = respondFeedback;
 $("feedback-no").onclick = respondFeedback;
 $("who-next").onclick = ()=>go(EXPRESSION_PAGE);

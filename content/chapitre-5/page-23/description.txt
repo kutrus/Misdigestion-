@@ -1,2 +1,2 @@
-Fin du service
-Le restaurant est fermé.
+Votre temps est écoulé.
+Avez-vous profité de votre repas ?
