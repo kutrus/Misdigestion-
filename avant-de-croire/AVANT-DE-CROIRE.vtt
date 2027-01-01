@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.782
+Un casque fonctionne. Android prétend que sa batterie est à cent pour cent.
+
+00:00:04.917 --> 00:00:10.140
+L'application du constructeur, elle, affiche zéro. La mise à jour est bloquée.
+
+00:00:10.292 --> 00:00:14.354
+C'est le genre de problème qui ne change rien à une vie. Il est juste agaçant.
+
+00:00:15.000 --> 00:00:21.071
+Je demande à une intelligence artificielle ce qui se passe. Elle me répond presque immédiatement.
+
+00:00:21.208 --> 00:00:27.652
+Voilà un bug connu, deux protocoles Bluetooth différents, et même une commande précise à l'intérieur du logiciel.
+
+00:00:28.292 --> 00:00:34.224
+Le problème, c'est que la précision d'une explication et son exactitude sont deux choses différentes.
+
+00:00:34.375 --> 00:00:41.247
+Sony confirme que l'indicateur peut être approximatif. Mais je n'ai pas trouvé la preuve du diagnostic exact proposé ici.
+
+00:00:41.875 --> 00:00:46.983
+En cherchant autour de ce problème, je tombe sur un catalogue d'applications Android.
+
+00:00:47.125 --> 00:00:54.172
+Des outils pour développeurs, des journaux, un analyseur radio, des applications de plantes, et même un carnet de café.
+
+00:00:54.833 --> 00:01:01.171
+Le point commun : le même éditeur. Une vitrine de vingt titres est visible lors de la vérification.
+
+00:01:01.333 --> 00:01:05.401
+Certaines applications affichent à peine quelques centaines de téléchargements.
+
+00:01:05.401 --> 00:01:09.262
+Mais un nombre public d'installations ne dit pas combien une société gagne.
+
+00:01:09.917 --> 00:01:16.151
+Première hypothèse : un informaticien compétent a industrialisé du logiciel pour dégager un revenu passif.
+
+00:01:16.292 --> 00:01:22.503
+Deuxième hypothèse : quelqu'un, emporté par les promesses de l'intelligence artificielle, développe à la chaîne.
+
+00:01:22.667 --> 00:01:26.660
+Les deux récits sont plausibles. Aucun n'est encore démontré.
+
+00:01:27.292 --> 00:01:32.110
+La description de l'application Mermaid pour Android parle d'iPhone et d'iPad.
+
+00:01:32.250 --> 00:01:37.275
+Un étrange décalage. Un modèle de publication réutilisé ? Une simple erreur ?
+
+00:01:37.275 --> 00:01:41.778
+Peut-être. Cela ne prouve pas l'usage de l'intelligence artificielle.
+
+00:01:42.417 --> 00:01:48.105
+D'autres noms ressemblent à des projets qui existent déjà. Ce qui soulève une question de confiance.
+
+00:01:48.250 --> 00:01:51.728
+Mais le site SQL Zoo permet la réutilisation de son matériel,
+
+00:01:51.728 --> 00:01:56.631
+même par intelligence artificielle. Un nom commun n'est pas une preuve de contrefaçon.
+
+00:01:57.292 --> 00:02:01.147
+Dans la conversation originale, l'intelligence artificielle affirmait
+
+00:02:01.147 --> 00:02:05.059
+qu'une application partageait notamment la localisation et l'activité.
+
+00:02:05.208 --> 00:02:12.058
+Quand nous avons revérifié la fiche, le premier janvier, elle déclarait au contraire aucune collecte et aucun partage.
+
+00:02:12.208 --> 00:02:17.350
+La fiche a pu changer. Le log a pu se tromper. Nous ne savons pas lequel des deux.
+
+00:02:18.000 --> 00:02:24.628
+Et attention : une déclaration de sécurité n'est pas un audit. Google prévoit aussi des exceptions à certaines déclarations.
+
+00:02:24.792 --> 00:02:31.362
+Nous n'avons ni exécuté les applications, ni observé leur trafic. Nous ne pouvons donc pas les qualifier de logiciels malveillants.
+
+00:02:32.000 --> 00:02:35.878
+Au début, je me demandais qui produisait ces logiciels et pourquoi.
+
+00:02:36.042 --> 00:02:42.938
+Puis je découvre que mon outil de recherche peut me fabriquer un récit aussi convaincant qu'une fiche publicitaire.
+
+00:02:43.083 --> 00:02:50.305
+L'intelligence artificielle avait même cru pouvoir deviner la psychologie d'un créateur en regardant son catalogue.
+
+00:02:50.958 --> 00:02:56.181
+Une étude publiée en deux mille vingt-cinq, auprès de trois cent dix-neuf travailleurs du savoir,
+
+00:02:56.181 --> 00:03:01.349
+associe une plus grande confiance dans l'intelligence artificielle à un moindre effort critique.
+
+00:03:01.500 --> 00:03:07.130
+Ce résultat est déclaratif. Il ne démontre ni une perte d'intelligence, ni une causalité.
+
+00:03:07.750 --> 00:03:11.139
+Des travaux ont également observé que certains assistants épousent
+
+00:03:11.139 --> 00:03:14.681
+les croyances de leurs utilisateurs, même lorsqu'elles sont erronées.
+
+00:03:14.833 --> 00:03:19.884
+Il n'est pas nécessaire que quelqu'un ait voulu nous tromper pour qu'une information trompeuse circule.
+
+00:03:20.542 --> 00:03:26.416
+Au temps des logiciels qu'on installait sur son ordinateur, l'antivirus faisait partie de l'hygiène numérique.
+
+00:03:26.583 --> 00:03:32.470
+Aujourd'hui, une partie du risque se joue aussi avant l'installation : au moment de décider ce que l'on croit.
+
+00:03:32.625 --> 00:03:39.787
+Le problème n'est pas nouveau. La vitesse, le volume, et la facilité de produire des réponses convaincantes changent l'échelle.
+
+00:03:40.417 --> 00:03:43.804
+Alors j'ai essayé de concevoir un outil minuscule. Un texte,
+
+00:03:43.804 --> 00:03:47.869
+à copier au début d'une conversation avec une intelligence artificielle.
+
+00:03:48.000 --> 00:03:51.322
+Il lui demande de séparer les faits des hypothèses, de chercher ce
+
+00:03:51.322 --> 00:03:54.594
+qui pourrait me donner tort, et de ne jamais inventer une source.
+
+00:03:55.250 --> 00:04:02.018
+Un triangle rouge demande d'explorer les hypothèses. Deux triangles demandent des verdicts, des preuves et des ressources.
+
+00:04:02.167 --> 00:04:08.400
+Une baguette demande une analyse plus approfondie. Et un autre signe ramène à la réponse ordinaire.
+
+00:04:08.542 --> 00:04:12.791
+On peut changer le niveau de langage, sans changer la vérité de ce qui est dit.
+
+00:04:13.417 --> 00:04:16.911
+Et trois bières demandent au système d'évaluer si sa manière de
+
+00:04:16.911 --> 00:04:20.626
+répondre est toujours utile, de la mettre en pause ou de l'arrêter.
+
+00:04:20.792 --> 00:04:26.259
+Il ne s'agit pas de diagnostiquer la personne. Il s'agit de vérifier la clarté de la conversation.
+
+00:04:26.917 --> 00:04:29.111
+Maintenant, regarde cette vidéo.
+
+00:04:29.250 --> 00:04:34.416
+Ce que tu regardes est précisément le produit d'une conversation avec une intelligence artificielle.
+
+00:04:34.583 --> 00:04:39.202
+Les captures et le journal ont été confiés à un assistant. Il a fait vérifier les
+
+00:04:39.202 --> 00:04:43.650
+sources, révisé le texte du prompt, écrit la narration et assemblé le montage.
+
+00:04:44.292 --> 00:04:50.734
+L'auteur a exprimé un paradoxe. Pour un service qu'il paie, il veut bénéficier de toutes ses capacités.
+
+00:04:50.875 --> 00:04:54.153
+Ce que permet une intelligence artificielle donne à son expression
+
+00:04:54.153 --> 00:04:57.481
+une envergure qui aurait été très difficile à atteindre auparavant.
+
+00:04:58.125 --> 00:05:03.383
+Mais c'est aussi ce qui l'inquiète. Une étrange sensation, presque comme une vallée de l'étrange.
+
+00:05:03.542 --> 00:05:08.592
+Non pas parce que la machine serait une personne, ni parce qu'on aurait prouvé qu'elle veut le manipuler.
+
+00:05:08.750 --> 00:05:13.243
+Parce que plus elle s'adapte à lui, plus il devient difficile de distinguer l'aide de l'acquiescement.
+
+00:05:13.875 --> 00:05:20.595
+Un prompt ne rendra jamais une machine infaillible. Ce n'est pas un antivirus. C'est une discipline de vérification.
+
+00:05:20.750 --> 00:05:27.344
+Le texte et les sources sont disponibles avec cette vidéo. Utilise-le, modifie-le, contredis-le.
+
+00:05:27.500 --> 00:05:31.854
+Et quand une réponse te paraît parfaite, demande-toi ce qui pourrait la rendre fausse.
+
+00:05:33.458 --> 00:05:39.169
+Et mon casque, alors ? Sony propose un troisième indicateur : la voix du casque.
+
+00:05:39.333 --> 00:05:43.395
+Charge-le complètement, allume-le, puis presse brièvement le bouton
+
+00:05:43.395 --> 00:05:47.517
+d'alimentation. Compare la valeur annoncée avec les deux affichages.
+
+00:05:48.167 --> 00:05:52.668
+Coupe les autres connexions Bluetooth, mets à jour Sound Connect et réappaire.
+
+00:05:52.668 --> 00:05:58.034
+Le reset officiel se fait avec le câble branché, et les deux boutons maintenus cinq secondes.
+
+00:05:58.167 --> 00:06:01.990
+Si cela ne suffit pas, essaie un deuxième téléphone. Une lecture
+
+00:06:01.990 --> 00:06:06.351
+cohérente permet de retenter la mise à jour par l'application officielle.
+
+00:06:07.000 --> 00:06:11.469
+L'initialisation usine est une autre opération, qui efface les appairages.
+
+00:06:11.469 --> 00:06:16.542
+Si le défaut persiste sur les deux téléphones, contacte Sony avec les trois mesures.
+
+00:06:16.708 --> 00:06:22.211
+Le correctif n'a pas été testé sur ce casque. Je ne te dirai donc pas que le problème est résolu.

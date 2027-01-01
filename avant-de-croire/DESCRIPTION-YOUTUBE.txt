@@ -1,0 +1,12 @@
+Titre proposé : Mon casque affichait 100 % et 0 %. Puis j’ai demandé à une IA.
+
+Le problème de départ ne méritait probablement pas une vidéo : un casque Bluetooth affiche deux valeurs de batterie incompatibles. En cherchant une solution, je découvre un étrange catalogue d'applications, puis les limites de l'IA à laquelle j'avais confié l'enquête.
+
+Cette vidéo explore ce que nous faisons lorsque deux interfaces nous donnent deux réponses différentes, et comment l'intelligence artificielle peut à la fois augmenter notre liberté d'expression et brouiller notre rapport à la preuve.
+
+Le prompt à copier, la liste des sources et le post-scriptum technique :
+https://kutrus.github.io/Misdigestion-/avant-de-croire/
+
+Il s'agit d'une enquête documentaire, pas d'un audit de sécurité des applications citées. Aucun APK n'a été exécuté et aucune intention malveillante n'a été établie. La vidéo a été fabriquée avec l'aide d'une IA à partir d'une conversation, d'un journal et de captures fournies par l'auteur; voix de synthèse.
+
+#IA #HygièneNumérique #Enquête
