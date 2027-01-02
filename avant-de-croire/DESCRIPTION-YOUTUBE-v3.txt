@@ -1,0 +1,17 @@
+AVANT DE CROIRE. — Un problème banal avec un casque Sony devient une enquête sur le vibe coding, la fiabilité des réponses de l’IA et notre manière de chercher la vérité.
+
+Prompt gratuit, sources et détail du diagnostic : https://kutrus.github.io/Misdigestion-/avant-de-croire/
+
+Narration synthétique : elevenlabs.io (Eleven v4, Zak) ; reconstitutions et métaphores visuelles : Kling AI 4.5 Preview ; musique originale. Les documents réels et les reconstitutions sont identifiés. Ce film n’est pas un audit de sécurité.
+
+CHAPITRES
+00:00 Le casque de Schrödinger
+00:47 Une application de trop
+01:26 Hypothèse 1 : logiciel malveillant
+02:29 Hypothèse 2 : vibe coding individuel
+03:27 Hypothèse 3 : la fabrique à applications
+04:35 L’enquêteur devient suspect
+05:26 Pourquoi elle me donne raison
+06:13 Le prompt et l’hygiène informationnelle
+07:20 Vous regardez le résultat de cette expérience
+08:30 Post-scriptum : le casque

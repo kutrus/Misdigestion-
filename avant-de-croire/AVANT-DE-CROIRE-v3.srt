@@ -1,0 +1,1098 @@
+1
+00:00:00,760 --> 00:00:02,865
+Zéro pour cent.
+
+2
+00:00:02,900 --> 00:00:05,125
+Cent pour cent.
+
+3
+00:00:05,160 --> 00:00:08,365
+Même casque. Même
+téléphone. Même instant.
+
+4
+00:00:08,400 --> 00:00:10,465
+Et pendant ce temps,
+j'écoute de la musique.
+
+5
+00:00:10,500 --> 00:00:12,325
+Mon casque Sony
+fonctionne très bien.
+
+6
+00:00:12,360 --> 00:00:14,814
+Sauf que l'application du
+fabricant pense que sa batterie est
+
+7
+00:00:14,849 --> 00:00:16,425
+vide et refuse de le mettre à jour.
+
+8
+00:00:16,460 --> 00:00:18,125
+Android, lui, la croit pleine.
+
+9
+00:00:18,160 --> 00:00:20,785
+Il n'y a pas de drame.
+C'est juste… casse-couilles.
+
+10
+00:00:20,820 --> 00:00:23,165
+Alors je demande à une intelligence
+artificielle de m'aider.
+
+11
+00:00:23,200 --> 00:00:25,638
+C'est un bug connu. Les deux
+valeurs viennent de protocoles
+
+12
+00:00:25,673 --> 00:00:28,144
+différents. L'une est figée,
+l'autre n'a pas été synchronisée
+
+13
+00:00:28,179 --> 00:00:28,745
+correctement.
+
+14
+00:00:28,780 --> 00:00:32,619
+D'accord. Et maintenant,
+qu'est-ce que je fais avec ça ?
+
+15
+00:00:32,660 --> 00:00:34,766
+Je cherche comment redémarrer
+et réinitialiser le casque.
+
+16
+00:00:34,801 --> 00:00:36,874
+Je fouille dans les
+applications Android de Sony.
+
+17
+00:00:36,909 --> 00:00:39,544
+Je ne trouve toujours pas ce
+qui me permettra de comprendre
+
+18
+00:00:39,579 --> 00:00:42,378
+pourquoi deux interfaces me donnent
+deux réponses incompatibles.
+
+19
+00:00:42,413 --> 00:00:45,142
+Et si je regardais directement
+les données que le casque
+
+20
+00:00:45,177 --> 00:00:46,805
+communique à mon téléphone ?
+
+21
+00:00:46,840 --> 00:00:49,289
+Je cherche donc un débogueur
+Bluetooth sur le Play Store.
+
+22
+00:00:49,324 --> 00:00:51,894
+Cette recherche m'amène au
+catalogue de Whales Growth, qui
+
+23
+00:00:51,929 --> 00:00:54,325
+propose justement un Bluetooth
+Debugger and Inspector.
+
+24
+00:00:54,360 --> 00:00:57,309
+La fiche promet l'inspection
+d'appareils Bluetooth, la lecture
+
+25
+00:00:57,344 --> 00:01:00,128
+de données, leur modification
+et des mises à jour de firmware.
+
+26
+00:01:00,163 --> 00:01:02,645
+Elle ne garantit pas que ça
+fonctionne avec ce casque.
+
+27
+00:01:02,680 --> 00:01:04,865
+Je regarde ce que propose
+d'autre l'éditeur.
+
+28
+00:01:04,900 --> 00:01:06,820
+Une application pour
+apprendre le SQL.
+
+29
+00:01:06,855 --> 00:01:10,127
+Un outil de débogage Android.
+Un analyseur de signaux radio.
+
+30
+00:01:10,162 --> 00:01:13,177
+Un éditeur de diagrammes. Une
+application pour suivre ses
+
+31
+00:01:13,212 --> 00:01:15,221
+plantes. Un journal
+de pratique musicale.
+
+32
+00:01:15,256 --> 00:01:17,218
+Et un journal de
+consommation de café.
+
+33
+00:01:17,253 --> 00:01:20,085
+Vingt titres dans le catalogue
+au moment de la vérification.
+
+34
+00:01:20,120 --> 00:01:21,662
+Tous publiés par le même éditeur.
+
+35
+00:01:21,697 --> 00:01:25,919
+Quelque chose me dérange. Mais
+qu'est-ce que c'est, exactement ?
+
+36
+00:01:25,980 --> 00:01:28,451
+Je connais suffisamment la
+culture informatique pour avoir
+
+37
+00:01:28,486 --> 00:01:31,965
+trois explications possibles. Pas
+trois certitudes. Trois hypothèses.
+
+38
+00:01:32,000 --> 00:01:34,404
+La première : ces applications
+pourraient servir à quelque
+
+39
+00:01:34,439 --> 00:01:35,425
+chose de malveillant.
+
+40
+00:01:35,460 --> 00:01:38,223
+Pourquoi ? Un éditeur inconnu,
+une multitude de petits
+
+41
+00:01:38,258 --> 00:01:40,878
+programmes, certains capables
+de communiquer avec d'autres
+
+42
+00:01:40,913 --> 00:01:43,426
+appareils. Ça rappelle les choses
+dont on apprend à se méfier
+
+43
+00:01:43,461 --> 00:01:44,125
+en informatique.
+
+44
+00:01:44,160 --> 00:01:46,675
+Sauf qu'un débogueur Bluetooth
+qui demande l'autorisation de
+
+45
+00:01:46,710 --> 00:01:48,945
+communiquer en Bluetooth…
+c'est parfaitement normal.
+
+46
+00:01:48,980 --> 00:01:52,415
+Sur sa fiche, le débogueur déclare
+ne collecter ni partager de
+
+47
+00:01:52,450 --> 00:01:55,361
+données personnelles. Mais Google
+explique que la rubrique de
+
+48
+00:01:55,396 --> 00:01:57,980
+sécurité des données repose
+sur des déclarations faites par
+
+49
+00:01:58,015 --> 00:02:00,050
+les développeurs, avec des
+règles et des exceptions.
+
+50
+00:02:00,085 --> 00:02:03,163
+Ce n'est pas le résultat d'une
+expertise technique indépendante.
+
+51
+00:02:03,198 --> 00:02:05,173
+Une autorisation,
+c'est une capacité.
+
+52
+00:02:05,208 --> 00:02:07,898
+Une déclaration, c'est ce
+qu'un éditeur affirme faire.
+
+53
+00:02:07,933 --> 00:02:09,988
+Ni l'une ni l'autre ne
+montre à elle seule ce que
+
+54
+00:02:10,023 --> 00:02:11,354
+le programme fait réellement.
+
+55
+00:02:11,389 --> 00:02:13,708
+Pour trancher, il faudrait
+examiner le fichier de
+
+56
+00:02:13,743 --> 00:02:16,199
+l'application, ses autorisations,
+les bibliothèques qu'il
+
+57
+00:02:16,234 --> 00:02:19,099
+contient et son comportement
+dans un environnement isolé.
+
+58
+00:02:19,134 --> 00:02:20,908
+Je n'ai pas fait ces tests.
+
+59
+00:02:20,943 --> 00:02:22,865
+Donc : malveillance, indéterminée.
+
+60
+00:02:22,900 --> 00:02:24,724
+Ce qui me paraît louche
+n'est pas une preuve.
+
+61
+00:02:24,759 --> 00:02:28,170
+Et l'absence de preuve de
+malveillance n'est pas une preuve
+
+62
+00:02:28,205 --> 00:02:29,446
+d'innocuité.
+
+63
+00:02:29,481 --> 00:02:32,440
+Deuxième hypothèse. Et si c'était
+simplement un informaticien
+
+64
+00:02:32,475 --> 00:02:34,425
+qui a découvert le vibe coding ?
+
+65
+00:02:34,460 --> 00:02:37,125
+Le vibe coding, c'est décrire
+un logiciel à une intelligence
+
+66
+00:02:37,160 --> 00:02:39,719
+artificielle et lui faire
+écrire puis modifier le code.
+
+67
+00:02:39,754 --> 00:02:42,496
+Avec les bonnes compétences,
+on peut accélérer énormément la
+
+68
+00:02:42,531 --> 00:02:42,978
+production.
+
+69
+00:02:43,013 --> 00:02:45,065
+Regardez les noms
+techniques des applications.
+
+70
+00:02:45,100 --> 00:02:48,657
+Leurs identifiants commencent
+notamment par le même préfixe,
+
+71
+00:02:48,692 --> 00:02:51,180
+com point mext. Leurs fiches
+ont des descriptions très
+
+72
+00:02:51,215 --> 00:02:54,198
+développées. L'une d'elles, celle
+de Mermaid Live Editor, nous
+
+73
+00:02:54,233 --> 00:02:57,205
+explique tout ce qu'on peut faire
+avec son éditeur de diagrammes.
+
+74
+00:02:57,240 --> 00:02:58,449
+Sur iPhone et iPad.
+
+75
+00:02:58,484 --> 00:03:01,705
+Je suis sur le Play Store.
+C'est une fiche Android.
+
+76
+00:03:01,740 --> 00:03:04,200
+Une description réutilisée ?
+Un copier-coller entre deux
+
+77
+00:03:04,235 --> 00:03:06,671
+plateformes ? Une intelligence
+artificielle qui a oublié sur
+
+78
+00:03:06,706 --> 00:03:08,065
+quelle planète elle travaillait ?
+
+79
+00:03:08,100 --> 00:03:10,665
+Un être humain est aussi
+capable de faire cette erreur.
+
+80
+00:03:10,700 --> 00:03:12,627
+Je ne peux pas remonter de
+cette phrase aux outils qui
+
+81
+00:03:12,662 --> 00:03:15,228
+ont produit le logiciel. Même
+le préfixe commun ne démontre
+
+82
+00:03:15,263 --> 00:03:17,664
+pas que les applications
+partagent leur code.
+
+83
+00:03:17,699 --> 00:03:20,460
+Compatible avec une production
+individuelle à partir d'un
+
+84
+00:03:20,495 --> 00:03:24,048
+modèle réutilisable. Mais
+impossible d'en déduire les outils,
+
+85
+00:03:24,083 --> 00:03:26,825
+les compétences ou
+l'identité de son auteur.
+
+86
+00:03:26,860 --> 00:03:29,776
+Troisième hypothèse. Une
+entreprise qui cherche un modèle
+
+87
+00:03:29,811 --> 00:03:31,865
+économique en industrialisant
+le vibe coding.
+
+88
+00:03:31,900 --> 00:03:33,765
+Et là, il y a un
+indice plus concret.
+
+89
+00:03:33,800 --> 00:03:36,621
+Sur les fiches du magasin,
+derrière Whales Growth figure le
+
+90
+00:03:36,656 --> 00:03:38,145
+nom d'une société à Shanghai.
+
+91
+00:03:38,180 --> 00:03:40,185
+Les applications proposent
+des achats intégrés.
+
+92
+00:03:40,220 --> 00:03:42,765
+Certaines reprennent des noms
+déjà connus dans l'informatique.
+
+93
+00:03:42,800 --> 00:03:46,127
+Prenons SQLZoo. Il existe déjà
+un site d'apprentissage du SQL
+
+94
+00:03:46,162 --> 00:03:49,381
+qui porte ce nom, et qui autorise
+largement la réutilisation
+
+95
+00:03:49,416 --> 00:03:51,095
+de son matériel. Autre exemple :
+
+96
+00:03:51,130 --> 00:03:54,301
+un titre d'application réunit
+Mumble, TeamSpeak et Mumla.
+
+97
+00:03:54,336 --> 00:03:56,805
+Ce sont des projets
+ou produits distincts.
+
+98
+00:03:56,840 --> 00:03:59,545
+Ça pourrait attirer des gens qui
+recherchent chacun de ces noms.
+
+99
+00:03:59,580 --> 00:04:02,505
+Une stratégie possible : occuper
+un maximum de petits marchés,
+
+100
+00:04:02,540 --> 00:04:04,125
+à moindre coût, et
+voir ce qui prend.
+
+101
+00:04:04,160 --> 00:04:07,510
+Ce modèle de référencement
+existait avant l'IA générative.
+
+102
+00:04:07,660 --> 00:04:10,445
+Sur plusieurs fiches, il est
+affiché cent téléchargements ou
+
+103
+00:04:10,480 --> 00:04:12,245
+plus. Certaines en
+affichent encore moins.
+
+104
+00:04:12,280 --> 00:04:14,925
+Ces seuils ne disent pas combien
+de personnes ont payé, ni
+
+105
+00:04:14,960 --> 00:04:15,990
+ce que coûte la production.
+
+106
+00:04:17,340 --> 00:04:19,770
+Alors est-ce rentable
+? Je n'en sais rien.
+
+107
+00:04:19,840 --> 00:04:21,730
+Est-ce une entreprise qui
+emploie cinquante personnes ?
+
+108
+00:04:21,940 --> 00:04:24,405
+Je n'en sais rien non plus. Une
+société peut parfaitement être
+
+109
+00:04:24,440 --> 00:04:25,990
+constituée d'une seule personne.
+
+110
+00:04:26,240 --> 00:04:27,925
+Les trois hypothèses ne
+s'excluent pas forcément.
+
+111
+00:04:27,960 --> 00:04:30,665
+Utiliser l'IA ne nous
+renseigne ni sur l'utilité d'un
+
+112
+00:04:30,700 --> 00:04:32,970
+logiciel, ni sur
+l'intention de son auteur.
+
+113
+00:04:33,200 --> 00:04:34,610
+Voilà la limite de notre enquête.
+
+114
+00:04:34,756 --> 00:04:35,656
+Petit problème.
+
+115
+00:04:35,956 --> 00:04:37,921
+Ce que je viens de vous
+raconter comme une enquête, au
+
+116
+00:04:37,956 --> 00:04:40,686
+départ, je l'ai exploré avec
+une intelligence artificielle.
+
+117
+00:04:40,956 --> 00:04:42,046
+L'entreprise de tout à l'heure ?
+
+118
+00:04:42,196 --> 00:04:44,826
+Pour elle, ça suffisait à
+écarter le développeur solitaire.
+
+119
+00:04:45,276 --> 00:04:47,886
+Une société. Donc, pas un individu.
+
+120
+00:04:48,676 --> 00:04:49,521
+Pourquoi ?
+
+121
+00:04:49,556 --> 00:04:52,661
+Autre réponse : l'IA affirme
+que l'application Item Tracker
+
+122
+00:04:52,696 --> 00:04:55,501
+partage notamment la localisation
+et l'activité avec des
+
+123
+00:04:55,536 --> 00:04:58,541
+tiers. En consultant sa fiche
+pour cette vidéo, on constate au
+
+124
+00:04:58,576 --> 00:05:01,446
+contraire une déclaration de
+non-collecte et de non-partage.
+
+125
+00:05:01,656 --> 00:05:04,201
+La fiche a-t-elle changé ?
+L'assistant s'est-il trompé ?
+
+126
+00:05:04,236 --> 00:05:06,501
+Sans capture au moment de la
+première conversation, impossible
+
+127
+00:05:06,536 --> 00:05:07,496
+de trancher.
+
+128
+00:05:07,556 --> 00:05:09,906
+Et mon casque ? Je retourne
+voir le guide de Sony.
+
+129
+00:05:10,256 --> 00:05:12,361
+Le fabricant dit effectivement
+qu'Android affiche une
+
+130
+00:05:12,396 --> 00:05:15,161
+estimation approximative,
+via le profil Bluetooth mains
+
+131
+00:05:15,196 --> 00:05:17,341
+libres. Mais je n'y trouve pas
+de confirmation du bug précis,
+
+132
+00:05:17,376 --> 00:05:20,146
+ni de la commande de synchronisation
+que l'IA me présentait.
+
+133
+00:05:20,316 --> 00:05:21,926
+Une moitié du raisonnement
+est vérifiable.
+
+134
+00:05:22,096 --> 00:05:24,901
+L'autre reste à démontrer. Et
+les deux sont écrites avec le
+
+135
+00:05:24,936 --> 00:05:25,761
+même degré d'assurance.
+
+136
+00:05:25,796 --> 00:05:30,201
+Une IA n'a pas besoin d'avoir
+l'intention de me tromper pour
+
+137
+00:05:30,236 --> 00:05:31,621
+produire une réponse qui me trompe.
+
+138
+00:05:31,656 --> 00:05:34,021
+Les hallucinations peuvent
+prendre la forme d'affirmations
+
+139
+00:05:34,056 --> 00:05:36,601
+plausibles mais fausses,
+ou de références inventées.
+
+140
+00:05:36,636 --> 00:05:38,501
+Dans une étude publiée en
+deux mille vingt-trois, des
+
+141
+00:05:38,536 --> 00:05:40,921
+chercheurs d'Anthropic ont
+testé cinq assistants sur quatre
+
+142
+00:05:40,956 --> 00:05:43,591
+tâches et observé un
+comportement appelé sycophantie :
+
+143
+00:05:43,626 --> 00:05:46,141
+favoriser une réponse qui
+concorde avec l'opinion de
+
+144
+00:05:46,176 --> 00:05:48,666
+l'interlocuteur, même quand
+une autre serait plus juste.
+
+145
+00:05:48,876 --> 00:05:50,841
+Les humains qui évaluent ces
+réponses ne sont pas eux-mêmes
+
+146
+00:05:50,876 --> 00:05:51,836
+insensibles à cela.
+
+147
+00:05:51,936 --> 00:05:53,881
+En deux mille vingt-cinq, des
+chercheurs ont interrogé trois
+
+148
+00:05:53,916 --> 00:05:55,926
+cent dix-neuf travailleurs
+utilisant l'IA.
+
+149
+00:05:56,136 --> 00:05:58,621
+Plus ceux-ci déclaraient avoir
+confiance dans l'IA, moins ils
+
+150
+00:05:58,656 --> 00:06:00,261
+rapportaient mobiliser
+leur esprit critique.
+
+151
+00:06:00,296 --> 00:06:03,221
+Attention : c'est une association
+déclarative, pas une preuve
+
+152
+00:06:03,256 --> 00:06:05,246
+que l'IA détruit notre
+capacité à penser.
+
+153
+00:06:05,536 --> 00:06:07,766
+Chercher prend du
+temps. Vérifier aussi.
+
+154
+00:06:08,016 --> 00:06:10,121
+L'IA peut nous économiser le
+premier, tout en nous donnant
+
+155
+00:06:10,156 --> 00:06:11,866
+l'impression qu'on a
+déjà fait le second.
+
+156
+00:06:12,856 --> 00:06:14,926
+Alors j'ai fabriqué avec
+elle une petite convention.
+
+157
+00:06:15,216 --> 00:06:18,306
+Un triangle rouge. Reprends mes
+hypothèses, sans les déformer,
+
+158
+00:06:18,356 --> 00:06:20,461
+et regarde ce qui les
+soutient ou les affaiblit.
+
+159
+00:06:20,496 --> 00:06:22,786
+Explique ensuite ce qu'il
+serait intéressant de vérifier.
+
+160
+00:06:23,056 --> 00:06:25,641
+Deux triangles rouges. Commence
+par les faits, donne un
+
+161
+00:06:25,676 --> 00:06:28,581
+verdict pour chaque hypothèse,
+même s'il est indéterminé, et
+
+162
+00:06:28,616 --> 00:06:31,061
+montre des sources réellement
+consultées qui soutiennent tes
+
+163
+00:06:31,096 --> 00:06:31,961
+affirmations.
+
+164
+00:06:31,996 --> 00:06:34,486
+Une baguette de pain ? Une
+analyse plus approfondie.
+
+165
+00:06:34,656 --> 00:06:37,246
+Un cœur bleu ? La même idée
+expliquée plus simplement.
+
+166
+00:06:37,396 --> 00:06:39,286
+Deux cœurs ? Comme à
+un enfant de cinq ans.
+
+167
+00:06:39,416 --> 00:06:40,706
+Sans modifier le résultat.
+
+168
+00:06:40,816 --> 00:06:42,921
+J'ai même prévu une commande
+pour mettre le système en pause
+
+169
+00:06:42,956 --> 00:06:45,241
+quand il cesse d'être
+utile. Ce n'est pas à une IA
+
+170
+00:06:45,276 --> 00:06:47,166
+de décider si je suis
+en état de penser.
+
+171
+00:06:47,356 --> 00:06:49,681
+C'est à elle de me signaler qu'elle
+ne comprend plus ma demande.
+
+172
+00:06:49,716 --> 00:06:52,621
+Un triangle ne transforme pas
+une réponse fausse en réponse
+
+173
+00:06:52,656 --> 00:06:55,481
+vraie. L'IA peut respecter la
+structure et inventer quand même
+
+174
+00:06:55,516 --> 00:06:56,901
+une source. Il faut encore l'ouvrir.
+
+175
+00:06:56,936 --> 00:06:58,986
+Ce dispositif n'est pas infaillible.
+
+176
+00:07:00,116 --> 00:07:01,726
+Vous vous souvenez des antivirus ?
+
+177
+00:07:02,056 --> 00:07:04,621
+On a appris à ne pas exécuter
+n'importe quel programme, à
+
+178
+00:07:04,656 --> 00:07:05,921
+vérifier d'où vient un fichier.
+
+179
+00:07:05,956 --> 00:07:08,126
+C'est devenu une forme
+d'hygiène informatique.
+
+180
+00:07:08,356 --> 00:07:10,341
+En deux mille vingt-sept,
+j'aimerais acquérir aussi des
+
+181
+00:07:10,376 --> 00:07:12,306
+réflexes d'hygiène informationnelle.
+
+182
+00:07:12,376 --> 00:07:14,066
+Ce n'est pas littéralement
+un antivirus.
+
+183
+00:07:14,296 --> 00:07:16,761
+C'est une manière de ralentir
+le moment où une réponse bien
+
+184
+00:07:16,796 --> 00:07:20,081
+écrite devient une chose
+qu'on croit savoir.
+
+185
+00:07:20,116 --> 00:07:23,246
+Et maintenant, regardez un peu ce
+que vous êtes en train de regarder.
+
+186
+00:07:23,576 --> 00:07:24,536
+Cette vidéo.
+
+187
+00:07:25,456 --> 00:07:27,801
+J'ai transmis à une autre
+intelligence artificielle les
+
+188
+00:07:27,836 --> 00:07:28,821
+captures de cette conversation.
+
+189
+00:07:28,856 --> 00:07:30,861
+Je lui ai expliqué mon
+intention artistique.
+
+190
+00:07:30,896 --> 00:07:32,866
+Je lui ai demandé de
+fabriquer une vidéo.
+
+191
+00:07:33,036 --> 00:07:35,501
+La première version avait
+exactement l'esthétique que je
+
+192
+00:07:35,536 --> 00:07:38,126
+voulais éviter. Du contenu qui
+a l'air fabriqué à la chaîne.
+
+193
+00:07:38,256 --> 00:07:40,846
+Une voix affreuse. J'ai dû lui
+expliquer ce qui n'allait pas,
+
+194
+00:07:40,936 --> 00:07:42,346
+puis corriger ses propositions.
+
+195
+00:07:42,436 --> 00:07:44,181
+Et à force de le faire,
+je me suis retrouvé à
+
+196
+00:07:44,216 --> 00:07:46,566
+participer à la fabrication
+de ce que je critiquais.
+
+197
+00:07:46,696 --> 00:07:49,486
+Le texte que vous entendez
+a été élaboré avec une IA.
+
+198
+00:07:49,596 --> 00:07:51,861
+Cette voix est synthétique.
+Certaines images sont des
+
+199
+00:07:51,896 --> 00:07:54,501
+reconstitutions générées. Mais
+l'histoire est partie d'un vrai
+
+200
+00:07:54,536 --> 00:07:57,306
+problème, de vraies recherches
+et de mes propres idées.
+
+201
+00:07:57,616 --> 00:08:00,261
+Je paie pour un service.
+Je veux pouvoir l'utiliser
+
+202
+00:08:00,296 --> 00:08:03,101
+pleinement. D'un côté, ça donne
+à ma liberté d'expression une
+
+203
+00:08:03,136 --> 00:08:04,746
+envergure que je
+n'avais pas auparavant.
+
+204
+00:08:04,896 --> 00:08:06,166
+De l'autre… putain.
+
+205
+00:08:06,416 --> 00:08:08,921
+Plus le machin s'adapte à ma
+façon de penser, plus j'éprouve
+
+206
+00:08:08,956 --> 00:08:11,066
+quelque chose qui ressemble
+à une vallée de l'étrange.
+
+207
+00:08:11,296 --> 00:08:12,686
+Pas pour un visage ou une voix.
+
+208
+00:08:12,796 --> 00:08:15,126
+Pour la manière dont une
+machine dialogue avec moi.
+
+209
+00:08:15,436 --> 00:08:17,361
+Je ne sais pas si cette
+machine essaie de me convaincre
+
+210
+00:08:17,396 --> 00:08:20,501
+de quoi que ce soit. Mais ce qui
+m'inquiète, c'est précisément
+
+211
+00:08:20,536 --> 00:08:22,506
+ce qui rend le service
+si agréable à utiliser.
+
+212
+00:08:23,756 --> 00:08:26,301
+Le prompt est disponible à
+côté de la vidéo, avec les
+
+213
+00:08:26,336 --> 00:08:30,461
+sources. Vous pouvez l'utiliser,
+le modifier ou le contredire.
+
+214
+00:08:30,496 --> 00:08:32,906
+Ah oui. Mon putain de casque.
+
+215
+00:08:33,096 --> 00:08:35,301
+Dans le guide officiel,
+Sony explique qu'en appuyant
+
+216
+00:08:35,336 --> 00:08:37,801
+brièvement sur le bouton
+d'alimentation pendant que le casque
+
+217
+00:08:37,836 --> 00:08:40,341
+est allumé, on peut entendre
+une troisième estimation de sa
+
+218
+00:08:40,376 --> 00:08:43,061
+batterie. Comparez les trois
+lectures après une charge complète.
+
+219
+00:08:43,096 --> 00:08:45,908
+Coupez les autres connexions
+Bluetooth et essayez Sound
+
+220
+00:08:45,943 --> 00:08:47,426
+Connect sur un deuxième téléphone.
+
+221
+00:08:47,716 --> 00:08:50,181
+Si nécessaire, utilisez
+la procédure officielle de
+
+222
+00:08:50,216 --> 00:08:53,581
+réinitialisation, ou d'initialisation
+d'usine, qui efface les
+
+223
+00:08:53,616 --> 00:08:55,806
+appairages. Je vous laisse toutes
+les étapes à côté de la vidéo.
+
+224
+00:08:56,036 --> 00:08:58,641
+Si le second téléphone retrouve
+une valeur plausible, essayez
+
+225
+00:08:58,676 --> 00:09:01,501
+la mise à jour officielle.
+Sinon, contactez Sony sans
+
+226
+00:09:01,536 --> 00:09:02,966
+contourner le seuil de sécurité.
+
+227
+00:09:03,636 --> 00:09:06,286
+Je n'ai pas pu vérifier que cette
+méthode débloque mon casque.
+
+228
+00:09:07,056 --> 00:09:09,621
+Et c'est exactement pour cette
+raison que je ne vais pas
+
+229
+00:09:09,656 --> 00:09:10,626
+vous dire qu'elle a marché.
