@@ -1,81 +1,81 @@
-Zéro pour cent.
+[flat, mechanical voice, slowly] Zéro pour cent.
 
-Cent pour cent.
+[pause] Cent pour cent.
 
-Même casque. Même téléphone. Même instant.
+[long pause] [dry, conversational voice] Même casque. Même téléphone. Même instant.
 
-Et pendant ce temps, j'écoute de la musique.
+[mischievously] Et pendant ce temps, j'écoute de la musique.
 
-Mon casque Sony fonctionne. Mais son application le croit déchargé et refuse de le mettre à jour. C'est le genre de problème qui ne change absolument rien à votre vie, à part le fait que maintenant, vous avez envie de le résoudre.
+[matter-of-fact, mildly annoyed] Mon casque Sony fonctionne. Mais son application le croit déchargé et refuse de le mettre à jour. C'est le genre de problème qui ne change absolument rien à votre vie, à part le fait que maintenant, vous avez envie de le résoudre.
 
-Alors je demande à une intelligence artificielle.
+[pause] Alors je demande à une intelligence artificielle.
 
-Elle m'explique que c'est un bug connu. Elle me parle de deux protocoles Bluetooth différents, de synchronisation, de données mises en cache. Elle connaît même, apparemment, le nom de la requête informatique qui manque à mon casque.
+[calm, assured voice, slightly faster] Elle m'explique que c'est un bug connu. Elle me parle de deux protocoles Bluetooth différents, de synchronisation, de données mises en cache. Elle connaît même, apparemment, le nom de la requête informatique qui manque à mon casque.
 
-C'est une excellente réponse. Enfin… elle en a toutes les apparences.
+[pause] [sarcastic, quietly] C'est une excellente réponse. [pause] Enfin… elle en a toutes les apparences.
 
-En cherchant autour de ce problème, je me retrouve sur le Play Store. Et je tombe sur un catalogue d'applications assez particulier.
+[curious] En cherchant autour de ce problème, je me retrouve sur le Play Store. Et je tombe sur un catalogue d'applications assez particulier.
 
-Un outil pour apprendre le SQL. Un autre pour analyser les signaux radio. Un journal pour arroser ses plantes. Un outil de débogage Android. Un journal pour noter les cafés qu'on a bus.
+[snappy, growing curiosity] Un outil pour apprendre le SQL. Un autre pour analyser les signaux radio. Un journal pour arroser ses plantes. Un outil de débogage Android. [pause] [dryly] Un journal pour noter les cafés qu'on a bus.
 
-Tous publiés par le même éditeur.
+[pause] Tous publiés par le même éditeur.
 
-À première vue, ça me fait penser à du logiciel malveillant. Pourtant, je n'ai aucune preuve que ce soit le cas. Ça pourrait aussi être beaucoup plus banal.
+[thoughtful, conversational] À première vue, ça me fait penser à du logiciel malveillant. Pourtant, je n'ai aucune preuve que ce soit le cas. Ça pourrait aussi être beaucoup plus banal.
 
 J'imagine deux possibilités. Un informaticien qui a trouvé le moyen d'industrialiser des petites applications utiles, pour en tirer un revenu passif. Ou quelqu'un qui a découvert la programmation assistée par intelligence artificielle et qui, enthousiasmé par ce nouveau pouvoir, publie tout ce qu'il arrive à fabriquer.
 
-Je demande à l'IA ce qu'elle en pense.
+[pause] Je demande à l'IA ce qu'elle en pense.
 
 Elle est plutôt d'accord avec moi. Elle trouve des chiffres, des noms d'applications, une société. Elle m'explique même pourquoi mes hypothèses ne tiennent pas complètement.
 
-L'une de ses preuves ? Ce n'est pas un individu. C'est une entreprise.
+[calm, assured voice] L'une de ses preuves ? [precise, slightly mechanical voice] Ce n'est pas un individu. C'est une entreprise.
 
-Attendez.
+[long pause] [puzzled] Attendez.
 
-Depuis quand la présence d'une entreprise prouve-t-elle qu'il n'y a pas une seule personne derrière ?
+[incredulous, conversational] Depuis quand la présence d'une entreprise prouve-t-elle qu'il n'y a pas une seule personne derrière ?
 
 Je lui demande de recommencer. Cette fois, je veux les éléments qui soutiennent mes hypothèses, mais surtout ceux qui les contredisent.
 
 Et en vérifiant, on trouve des choses intéressantes. Une description sur la boutique Android qui parle d'iPhone et d'iPad. Des noms qui ressemblent à ceux d'outils existants. Un catalogue de produits très différents.
 
-Mais aucune de ces observations ne permet d'établir comment le code a été écrit, combien d'argent il rapporte, ou ce que voulait faire son auteur.
+[pause] [serious, measured voice] Mais aucune de ces observations ne permet d'établir comment le code a été écrit, combien d'argent il rapporte, ou ce que voulait faire son auteur.
 
 Un autre détail me dérange. Dans le guide officiel de Sony, il est effectivement écrit que le téléphone peut afficher une estimation incorrecte de la batterie. Mais je n'y trouve pas la confirmation du bug précis que l'intelligence artificielle m'a décrit avec autant d'assurance.
 
-Je suis parti chercher une réponse. J'ai maintenant deux enquêtes, dont l'une porte sur les réponses de l'outil censé m'aider à faire l'autre.
+[pause] [dry, amused] Je suis parti chercher une réponse. J'ai maintenant deux enquêtes, dont l'une porte sur les réponses de l'outil censé m'aider à faire l'autre.
 
 Alors, avec l'IA, je fabrique une petite convention.
 
-Un triangle rouge lui demande de prendre mes hypothèses au sérieux, y compris la possibilité qu'elles soient complètement fausses. Deux triangles lui demandent de séparer les faits vérifiés des suppositions et de montrer les sources. Un cœur bleu lui demande d'expliquer plus simplement. Sans sacrifier la vérité au passage.
+[clear, animated, not rushed] Un triangle rouge lui demande de prendre mes hypothèses au sérieux, y compris la possibilité qu'elles soient complètement fausses. [pause] Deux triangles lui demandent de séparer les faits vérifiés des suppositions et de montrer les sources. [pause] Un cœur bleu lui demande d'expliquer plus simplement. Sans sacrifier la vérité au passage.
 
-Ce n'est pas une formule magique. Ça ne transforme pas une réponse fausse en réponse vraie. Mais ça pose, dès le début, quelques règles sur la manière dont on va réfléchir ensemble.
+[pause] Ce n'est pas une formule magique. Ça ne transforme pas une réponse fausse en réponse vraie. Mais ça pose, dès le début, quelques règles sur la manière dont on va réfléchir ensemble.
 
 Vous vous souvenez des antivirus ? On installait un logiciel parce qu'on savait qu'un fichier pouvait contenir autre chose que ce qu'il prétendait contenir.
 
-Aujourd'hui, même sans télécharger un seul fichier, on peut recevoir une explication fausse, parfaitement adaptée à notre façon de penser.
+[slowly, serious] Aujourd'hui, même sans télécharger un seul fichier, on peut recevoir une explication fausse, parfaitement adaptée à notre façon de penser.
 
-Peut-être que cette nouvelle forme d'hygiène numérique commence par apprendre à douter des choses qui nous donnent raison.
+[thoughtful, quietly] Peut-être que cette nouvelle forme d'hygiène numérique commence par apprendre à douter des choses qui nous donnent raison.
 
-Et maintenant, le détail qui me plaît le moins dans cette histoire.
+[long pause] [hushed] Et maintenant, le détail qui me plaît le moins dans cette histoire.
 
-Cette vidéo.
+[pause] [quietly] Cette vidéo.
 
-J'ai raconté mon expérience à une autre intelligence artificielle. Je lui ai donné mes captures d'écran, mes idées, l'intention artistique. Je lui ai demandé de fabriquer quelque chose d'intéressant.
+[long pause] [natural conversational voice, candid] J'ai raconté mon expérience à une autre intelligence artificielle. Je lui ai donné mes captures d'écran, mes idées, l'intention artistique. Je lui ai demandé de fabriquer quelque chose d'intéressant.
 
-Le texte que vous entendez, les images de reconstitution, et même cette phrase qui vous invite à vous méfier des réponses trop séduisantes… font partie de ce travail.
+[measured, reflective] Le texte que vous entendez, les images de reconstitution, et même cette phrase qui vous invite à vous méfier des réponses trop séduisantes… font partie de ce travail.
 
-Je paie pour ce service. Il me donne une liberté d'expression que je n'avais pas auparavant. Et en même temps, plus il s'adapte à moi, plus j'éprouve cette espèce d'inquiétude étrange. Presque une vallée de l'étrange, mais pour la pensée.
+[earnest, gradually uneasy] Je paie pour ce service. Il me donne une liberté d'expression que je n'avais pas auparavant. [pause] [uneasy, voice becomes quieter] Et en même temps, plus il s'adapte à moi, plus j'éprouve cette espèce d'inquiétude étrange. Presque une vallée de l'étrange, mais pour la pensée.
 
-Je ne sais pas si la machine essaie de me convaincre de quoi que ce soit.
+[pause] [softly, thoughtful] Je ne sais pas si la machine essaie de me convaincre de quoi que ce soit.
 
-Je sais simplement qu'elle est devenue très douée pour me donner envie de l'écouter.
+[slowly, quietly] Je sais simplement qu'elle est devenue très douée pour me donner envie de l'écouter.
 
-Le prompt est disponible à côté de la vidéo. Faites-en ce que vous voulez. Modifiez-le. Contredisez-le.
+[long pause] [conversational, relaxed] Le prompt est disponible à côté de la vidéo. Faites-en ce que vous voulez. Modifiez-le. Contredisez-le.
 
-Ah. Le casque ?
+[pause] [playful] Ah. Le casque ?
 
-Sony propose de vérifier directement la batterie en appuyant brièvement sur le bouton d'alimentation. C'est une troisième estimation. Essayez ensuite une connexion sur un autre téléphone, sans connexion Bluetooth multipoint, et vérifiez si l'application retrouve une valeur plausible. Si elle reste bloquée à zéro après la charge et la réinitialisation prescrite par Sony, il faut faire constater le problème au support plutôt que forcer une mise à jour.
+[clear, practical, matter-of-fact] Sony propose de vérifier directement la batterie en appuyant brièvement sur le bouton d'alimentation. C'est une troisième estimation. Essayez ensuite une connexion sur un autre téléphone, sans connexion Bluetooth multipoint, et vérifiez si l'application retrouve une valeur plausible. Si elle reste bloquée à zéro après la charge et la réinitialisation prescrite par Sony, il faut faire constater le problème au support plutôt que forcer une mise à jour.
 
-Je n'ai pas encore la preuve que ça résout mon problème.
+[pause] [quietly, sincerely] Je n'ai pas encore la preuve que ça résout mon problème.
 
-Et pour cette fois, je préfère vous le dire.
+[long pause] [softly] Et pour cette fois, je préfère vous le dire.
