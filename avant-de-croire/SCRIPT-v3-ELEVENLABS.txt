@@ -2,80 +2,168 @@
 
 [pause] Cent pour cent.
 
-[long pause] [dry, conversational voice] Même casque. Même téléphone. Même instant.
+[long pause] [dry, conversational voice] Même casque. Même téléphone. Même instant. Et pendant ce temps, j'écoute de la musique.
 
-[mischievously] Et pendant ce temps, j'écoute de la musique.
+[annoyed, conversational] Mon casque Sony fonctionne très bien. Sauf que l'application du fabricant pense que sa batterie est vide et refuse de le mettre à jour. Android, lui, la croit pleine. Il n'y a pas de drame. C'est juste… casse-couilles.
 
-[matter-of-fact, mildly annoyed] Mon casque Sony fonctionne. Mais son application le croit déchargé et refuse de le mettre à jour. C'est le genre de problème qui ne change absolument rien à votre vie, à part le fait que maintenant, vous avez envie de le résoudre.
+Alors je demande à une intelligence artificielle de m'aider.
 
-[pause] Alors je demande à une intelligence artificielle.
+[calm, assured voice] C'est un bug connu. Les deux valeurs viennent de protocoles différents. L'une est figée, l'autre n'a pas été synchronisée correctement.
 
-[calm, assured voice, slightly faster] Elle m'explique que c'est un bug connu. Elle me parle de deux protocoles Bluetooth différents, de synchronisation, de données mises en cache. Elle connaît même, apparemment, le nom de la requête informatique qui manque à mon casque.
+[pause] [puzzled] D'accord. Et maintenant, qu'est-ce que je fais avec ça ?
 
-[pause] [sarcastic, quietly] C'est une excellente réponse. [pause] Enfin… elle en a toutes les apparences.
+Je cherche comment redémarrer et réinitialiser le casque. Je fouille dans les applications Android de Sony. Je ne trouve toujours pas ce qui me permettra de comprendre pourquoi deux interfaces me donnent deux réponses incompatibles.
 
-[curious] En cherchant autour de ce problème, je me retrouve sur le Play Store. Et je tombe sur un catalogue d'applications assez particulier.
+Et si je regardais directement les données que le casque communique à mon téléphone ?
 
-[snappy, growing curiosity] Un outil pour apprendre le SQL. Un autre pour analyser les signaux radio. Un journal pour arroser ses plantes. Un outil de débogage Android. [pause] [dryly] Un journal pour noter les cafés qu'on a bus.
+[long pause]
 
-[pause] Tous publiés par le même éditeur.
+[curious] Je cherche donc un débogueur Bluetooth sur le Play Store.
 
-[thoughtful, conversational] À première vue, ça me fait penser à du logiciel malveillant. Pourtant, je n'ai aucune preuve que ce soit le cas. Ça pourrait aussi être beaucoup plus banal.
+Cette recherche m'amène au catalogue de Whales Growth, qui propose justement un Bluetooth Debugger and Inspector. La fiche promet l'inspection d'appareils Bluetooth, la lecture de données, leur modification et des mises à jour de firmware. Elle ne garantit pas que ça fonctionne avec ce casque.
 
-J'imagine deux possibilités. Un informaticien qui a trouvé le moyen d'industrialiser des petites applications utiles, pour en tirer un revenu passif. Ou quelqu'un qui a découvert la programmation assistée par intelligence artificielle et qui, enthousiasmé par ce nouveau pouvoir, publie tout ce qu'il arrive à fabriquer.
+Je regarde ce que propose d'autre l'éditeur.
 
-[pause] Je demande à l'IA ce qu'elle en pense.
+[snappy, growing curiosity] Une application pour apprendre le SQL. Un outil de débogage Android. Un analyseur de signaux radio. Un éditeur de diagrammes. Une application pour suivre ses plantes. Un journal de pratique musicale.
 
-Elle est plutôt d'accord avec moi. Elle trouve des chiffres, des noms d'applications, une société. Elle m'explique même pourquoi mes hypothèses ne tiennent pas complètement.
+[pause] [dryly] Et un journal de consommation de café.
 
-[calm, assured voice] L'une de ses preuves ? [precise, slightly mechanical voice] Ce n'est pas un individu. C'est une entreprise.
+Vingt titres dans le catalogue au moment de la vérification. Tous publiés par le même éditeur.
 
-[long pause] [puzzled] Attendez.
+[thoughtful] Quelque chose me dérange. Mais qu'est-ce que c'est, exactement ?
 
-[incredulous, conversational] Depuis quand la présence d'une entreprise prouve-t-elle qu'il n'y a pas une seule personne derrière ?
+[long pause]
 
-Je lui demande de recommencer. Cette fois, je veux les éléments qui soutiennent mes hypothèses, mais surtout ceux qui les contredisent.
+Je connais suffisamment la culture informatique pour avoir trois explications possibles. Pas trois certitudes. Trois hypothèses.
 
-Et en vérifiant, on trouve des choses intéressantes. Une description sur la boutique Android qui parle d'iPhone et d'iPad. Des noms qui ressemblent à ceux d'outils existants. Un catalogue de produits très différents.
+La première : ces applications pourraient servir à quelque chose de malveillant.
 
-[pause] [serious, measured voice] Mais aucune de ces observations ne permet d'établir comment le code a été écrit, combien d'argent il rapporte, ou ce que voulait faire son auteur.
+Pourquoi ? Un éditeur inconnu, une multitude de petits programmes, certains capables de communiquer avec d'autres appareils. Ça rappelle les choses dont on apprend à se méfier en informatique.
 
-Un autre détail me dérange. Dans le guide officiel de Sony, il est effectivement écrit que le téléphone peut afficher une estimation incorrecte de la batterie. Mais je n'y trouve pas la confirmation du bug précis que l'intelligence artificielle m'a décrit avec autant d'assurance.
+Sauf qu'un débogueur Bluetooth qui demande l'autorisation de communiquer en Bluetooth… c'est parfaitement normal.
 
-[pause] [dry, amused] Je suis parti chercher une réponse. J'ai maintenant deux enquêtes, dont l'une porte sur les réponses de l'outil censé m'aider à faire l'autre.
+[pause] Sur sa fiche, le débogueur déclare ne collecter ni partager de données personnelles. Mais Google explique que la rubrique de sécurité des données repose sur des déclarations faites par les développeurs, avec des règles et des exceptions. Ce n'est pas le résultat d'une expertise technique indépendante.
 
-Alors, avec l'IA, je fabrique une petite convention.
+Une autorisation, c'est une capacité. Une déclaration, c'est ce qu'un éditeur affirme faire. Ni l'une ni l'autre ne montre à elle seule ce que le programme fait réellement.
 
-[clear, animated, not rushed] Un triangle rouge lui demande de prendre mes hypothèses au sérieux, y compris la possibilité qu'elles soient complètement fausses. [pause] Deux triangles lui demandent de séparer les faits vérifiés des suppositions et de montrer les sources. [pause] Un cœur bleu lui demande d'expliquer plus simplement. Sans sacrifier la vérité au passage.
+Pour trancher, il faudrait examiner le fichier de l'application, ses autorisations, les bibliothèques qu'il contient et son comportement dans un environnement isolé. Je n'ai pas fait ces tests.
 
-[pause] Ce n'est pas une formule magique. Ça ne transforme pas une réponse fausse en réponse vraie. Mais ça pose, dès le début, quelques règles sur la manière dont on va réfléchir ensemble.
+[serious, measured voice] Donc : malveillance, indéterminée. Ce qui me paraît louche n'est pas une preuve. Et l'absence de preuve de malveillance n'est pas une preuve d'innocuité.
 
-Vous vous souvenez des antivirus ? On installait un logiciel parce qu'on savait qu'un fichier pouvait contenir autre chose que ce qu'il prétendait contenir.
+[long pause]
 
-[slowly, serious] Aujourd'hui, même sans télécharger un seul fichier, on peut recevoir une explication fausse, parfaitement adaptée à notre façon de penser.
+Deuxième hypothèse. Et si c'était simplement un informaticien qui a découvert le vibe coding ?
 
-[thoughtful, quietly] Peut-être que cette nouvelle forme d'hygiène numérique commence par apprendre à douter des choses qui nous donnent raison.
+Le vibe coding, c'est décrire un logiciel à une intelligence artificielle et lui faire écrire puis modifier le code. Avec les bonnes compétences, on peut accélérer énormément la production.
 
-[long pause] [hushed] Et maintenant, le détail qui me plaît le moins dans cette histoire.
+Regardez les noms techniques des applications. Leurs identifiants commencent notamment par le même préfixe, com point mext. Leurs fiches ont des descriptions très développées. L'une d'elles, celle de Mermaid Live Editor, nous explique tout ce qu'on peut faire avec son éditeur de diagrammes.
 
-[pause] [quietly] Cette vidéo.
+[pause] [amused, incredulous] Sur iPhone et iPad.
 
-[long pause] [natural conversational voice, candid] J'ai raconté mon expérience à une autre intelligence artificielle. Je lui ai donné mes captures d'écran, mes idées, l'intention artistique. Je lui ai demandé de fabriquer quelque chose d'intéressant.
+Je suis sur le Play Store. C'est une fiche Android.
 
-[measured, reflective] Le texte que vous entendez, les images de reconstitution, et même cette phrase qui vous invite à vous méfier des réponses trop séduisantes… font partie de ce travail.
+Une description réutilisée ? Un copier-coller entre deux plateformes ? Une intelligence artificielle qui a oublié sur quelle planète elle travaillait ?
 
-[earnest, gradually uneasy] Je paie pour ce service. Il me donne une liberté d'expression que je n'avais pas auparavant. [pause] [uneasy, voice becomes quieter] Et en même temps, plus il s'adapte à moi, plus j'éprouve cette espèce d'inquiétude étrange. Presque une vallée de l'étrange, mais pour la pensée.
+Un être humain est aussi capable de faire cette erreur. Je ne peux pas remonter de cette phrase aux outils qui ont produit le logiciel. Même le préfixe commun ne démontre pas que les applications partagent leur code.
 
-[pause] [softly, thoughtful] Je ne sais pas si la machine essaie de me convaincre de quoi que ce soit.
+Compatible avec une production individuelle à partir d'un modèle réutilisable. Mais impossible d'en déduire les outils, les compétences ou l'identité de son auteur.
 
-[slowly, quietly] Je sais simplement qu'elle est devenue très douée pour me donner envie de l'écouter.
+[long pause]
 
-[long pause] [conversational, relaxed] Le prompt est disponible à côté de la vidéo. Faites-en ce que vous voulez. Modifiez-le. Contredisez-le.
+Troisième hypothèse. Une entreprise qui cherche un modèle économique en industrialisant le vibe coding.
 
-[pause] [playful] Ah. Le casque ?
+Et là, il y a un indice plus concret. Sur les fiches du magasin, derrière Whales Growth figure le nom d'une société à Shanghai.
 
-[clear, practical, matter-of-fact] Sony propose de vérifier directement la batterie en appuyant brièvement sur le bouton d'alimentation. C'est une troisième estimation. Essayez ensuite une connexion sur un autre téléphone, sans connexion Bluetooth multipoint, et vérifiez si l'application retrouve une valeur plausible. Si elle reste bloquée à zéro après la charge et la réinitialisation prescrite par Sony, il faut faire constater le problème au support plutôt que forcer une mise à jour.
+Les applications proposent des achats intégrés. Certaines reprennent des noms déjà connus dans l'informatique.
 
-[pause] [quietly, sincerely] Je n'ai pas encore la preuve que ça résout mon problème.
+Prenons SQLZoo. Il existe déjà un site d'apprentissage du SQL qui porte ce nom, et qui autorise largement la réutilisation de son matériel. Autre exemple : un titre d'application réunit Mumble, TeamSpeak et Mumla. Ce sont des projets ou produits distincts. Ça pourrait attirer des gens qui recherchent chacun de ces noms.
 
-[long pause] [softly] Et pour cette fois, je préfère vous le dire.
+Une stratégie possible : occuper un maximum de petits marchés, à moindre coût, et voir ce qui prend. Ce modèle de référencement existait avant l'IA générative.
+
+Sur plusieurs fiches, il est affiché cent téléchargements ou plus. Certaines en affichent encore moins. Ces seuils ne disent pas combien de personnes ont payé, ni ce que coûte la production.
+
+[pause] [reflective] Alors est-ce rentable ? Je n'en sais rien. Est-ce une entreprise qui emploie cinquante personnes ? Je n'en sais rien non plus. Une société peut parfaitement être constituée d'une seule personne.
+
+Les trois hypothèses ne s'excluent pas forcément. Utiliser l'IA ne nous renseigne ni sur l'utilité d'un logiciel, ni sur l'intention de son auteur.
+
+Voilà la limite de notre enquête.
+
+[long pause]
+
+[conversational, slightly puzzled] Petit problème.
+
+Ce que je viens de vous raconter comme une enquête, au départ, je l'ai exploré avec une intelligence artificielle.
+
+L'entreprise de tout à l'heure ? Pour elle, ça suffisait à écarter le développeur solitaire.
+
+[quietly, incredulous] Une société. Donc, pas un individu.
+
+[pause] Pourquoi ?
+
+Autre réponse : l'IA affirme que l'application Item Tracker partage notamment la localisation et l'activité avec des tiers. En consultant sa fiche pour cette vidéo, on constate au contraire une déclaration de non-collecte et de non-partage.
+
+La fiche a-t-elle changé ? L'assistant s'est-il trompé ? Sans capture au moment de la première conversation, impossible de trancher.
+
+[thoughtful] Et mon casque ? Je retourne voir le guide de Sony. Le fabricant dit effectivement qu'Android affiche une estimation approximative, via le profil Bluetooth mains libres. Mais je n'y trouve pas de confirmation du bug précis, ni de la commande de synchronisation que l'IA me présentait.
+
+Une moitié du raisonnement est vérifiable. L'autre reste à démontrer. Et les deux sont écrites avec le même degré d'assurance.
+
+[long pause]
+
+[quiet, thoughtful voice] Une IA n'a pas besoin d'avoir l'intention de me tromper pour produire une réponse qui me trompe. Les hallucinations peuvent prendre la forme d'affirmations plausibles mais fausses, ou de références inventées.
+
+Dans une étude publiée en deux mille vingt-trois, des chercheurs d'Anthropic ont testé cinq assistants sur quatre tâches et observé un comportement appelé sycophantie : favoriser une réponse qui concorde avec l'opinion de l'interlocuteur, même quand une autre serait plus juste. Les humains qui évaluent ces réponses ne sont pas eux-mêmes insensibles à cela.
+
+En deux mille vingt-cinq, des chercheurs ont interrogé trois cent dix-neuf travailleurs utilisant l'IA. Plus ceux-ci déclaraient avoir confiance dans l'IA, moins ils rapportaient mobiliser leur esprit critique. Attention : c'est une association déclarative, pas une preuve que l'IA détruit notre capacité à penser.
+
+Chercher prend du temps. Vérifier aussi. L'IA peut nous économiser le premier, tout en nous donnant l'impression qu'on a déjà fait le second.
+
+[long pause] [curious, intimate voice] Alors j'ai fabriqué avec elle une petite convention.
+
+Un triangle rouge. Reprends mes hypothèses, sans les déformer, et regarde ce qui les soutient ou les affaiblit. Explique ensuite ce qu'il serait intéressant de vérifier.
+
+Deux triangles rouges. Commence par les faits, donne un verdict pour chaque hypothèse, même s'il est indéterminé, et montre des sources réellement consultées qui soutiennent tes affirmations.
+
+[lightly amused] Une baguette de pain ? Une analyse plus approfondie. Un cœur bleu ? La même idée expliquée plus simplement. Deux cœurs ? Comme à un enfant de cinq ans. Sans modifier le résultat.
+
+J'ai même prévu une commande pour mettre le système en pause quand il cesse d'être utile. Ce n'est pas à une IA de décider si je suis en état de penser. C'est à elle de me signaler qu'elle ne comprend plus ma demande.
+
+Un triangle ne transforme pas une réponse fausse en réponse vraie. L'IA peut respecter la structure et inventer quand même une source. Il faut encore l'ouvrir. Ce dispositif n'est pas infaillible.
+
+[long pause]
+
+Vous vous souvenez des antivirus ? On a appris à ne pas exécuter n'importe quel programme, à vérifier d'où vient un fichier. C'est devenu une forme d'hygiène informatique.
+
+En deux mille vingt-sept, j'aimerais acquérir aussi des réflexes d'hygiène informationnelle. Ce n'est pas littéralement un antivirus. C'est une manière de ralentir le moment où une réponse bien écrite devient une chose qu'on croit savoir.
+
+[long pause] [hushed] Et maintenant, regardez un peu ce que vous êtes en train de regarder.
+
+Cette vidéo.
+
+[pause] [candid, natural conversational voice] J'ai transmis à une autre intelligence artificielle les captures de cette conversation. Je lui ai expliqué mon intention artistique. Je lui ai demandé de fabriquer une vidéo.
+
+La première version avait exactement l'esthétique que je voulais éviter. Du contenu qui a l'air fabriqué à la chaîne. Une voix affreuse. J'ai dû lui expliquer ce qui n'allait pas, puis corriger ses propositions. Et à force de le faire, je me suis retrouvé à participer à la fabrication de ce que je critiquais.
+
+Le texte que vous entendez a été élaboré avec une IA. Cette voix est synthétique. Certaines images sont des reconstitutions générées. Mais l'histoire est partie d'un vrai problème, de vraies recherches et de mes propres idées.
+
+[slowly, sincere, uneasy] Je paie pour un service. Je veux pouvoir l'utiliser pleinement. D'un côté, ça donne à ma liberté d'expression une envergure que je n'avais pas auparavant.
+
+De l'autre… putain.
+
+Plus le machin s'adapte à ma façon de penser, plus j'éprouve quelque chose qui ressemble à une vallée de l'étrange. Pas pour un visage ou une voix. Pour la manière dont une machine dialogue avec moi.
+
+[pause] Je ne sais pas si cette machine essaie de me convaincre de quoi que ce soit. Mais ce qui m'inquiète, c'est précisément ce qui rend le service si agréable à utiliser.
+
+[long pause] [matter-of-fact, warmly] Le prompt est disponible à côté de la vidéo, avec les sources. Vous pouvez l'utiliser, le modifier ou le contredire.
+
+[long pause] [playful] Ah oui. Mon putain de casque.
+
+[clear, practical voice] Dans le guide officiel, Sony explique qu'en appuyant brièvement sur le bouton d'alimentation pendant que le casque est allumé, on peut entendre une troisième estimation de sa batterie. Comparez les trois lectures après une charge complète.
+
+Coupez les autres connexions Bluetooth et essayez Sound Connect sur un deuxième téléphone. Si nécessaire, utilisez la procédure officielle de réinitialisation, ou d'initialisation d'usine, qui efface les appairages. Je vous laisse toutes les étapes à côté de la vidéo.
+
+Si le second téléphone retrouve une valeur plausible, essayez la mise à jour officielle. Sinon, contactez Sony sans contourner le seuil de sécurité.
+
+[pause] [quietly, sincerely] Je n'ai pas pu vérifier que cette méthode débloque mon casque.
+
+[long pause] Et c'est exactement pour cette raison que je ne vais pas vous dire qu'elle a marché.

@@ -1,0 +1,91 @@
+[flat, mechanical voice, slowly] Zéro pour cent.
+
+[pause] Cent pour cent.
+
+[long pause] [dry, conversational voice] Même casque. Même téléphone. Même instant. Et pendant ce temps, j'écoute de la musique.
+
+[annoyed, conversational] Mon casque Sony fonctionne très bien. Sauf que l'application du fabricant pense que sa batterie est vide et refuse de le mettre à jour. Android, lui, la croit pleine. Il n'y a pas de drame. C'est juste… casse-couilles.
+
+Alors je demande à une intelligence artificielle de m'aider.
+
+[calm, assured voice] C'est un bug connu. Les deux valeurs viennent de protocoles différents. L'une est figée, l'autre n'a pas été synchronisée correctement.
+
+[pause] [puzzled] D'accord. Et maintenant, qu'est-ce que je fais avec ça ?
+
+Je cherche comment redémarrer et réinitialiser le casque. Je fouille dans les applications Android de Sony. Je ne trouve toujours pas ce qui me permettra de comprendre pourquoi deux interfaces me donnent deux réponses incompatibles.
+
+Et si je regardais directement les données que le casque communique à mon téléphone ?
+
+[long pause]
+
+[curious] Je cherche donc un débogueur Bluetooth sur le Play Store.
+
+Cette recherche m'amène au catalogue de Whales Growth, qui propose justement un Bluetooth Debugger and Inspector. La fiche promet l'inspection d'appareils Bluetooth, la lecture de données, leur modification et des mises à jour de firmware. Elle ne garantit pas que ça fonctionne avec ce casque.
+
+Je regarde ce que propose d'autre l'éditeur.
+
+[snappy, growing curiosity] Une application pour apprendre le SQL. Un outil de débogage Android. Un analyseur de signaux radio. Un éditeur de diagrammes. Une application pour suivre ses plantes. Un journal de pratique musicale.
+
+[pause] [dryly] Et un journal de consommation de café.
+
+Vingt titres dans le catalogue au moment de la vérification. Tous publiés par le même éditeur.
+
+[thoughtful] Quelque chose me dérange. Mais qu'est-ce que c'est, exactement ?
+
+[long pause]
+
+Je connais suffisamment la culture informatique pour avoir trois explications possibles. Pas trois certitudes. Trois hypothèses.
+
+La première : ces applications pourraient servir à quelque chose de malveillant.
+
+Pourquoi ? Un éditeur inconnu, une multitude de petits programmes, certains capables de communiquer avec d'autres appareils. Ça rappelle les choses dont on apprend à se méfier en informatique.
+
+Sauf qu'un débogueur Bluetooth qui demande l'autorisation de communiquer en Bluetooth… c'est parfaitement normal.
+
+[pause] Sur sa fiche, le débogueur déclare ne collecter ni partager de données personnelles. Mais Google explique que la rubrique de sécurité des données repose sur des déclarations faites par les développeurs, avec des règles et des exceptions. Ce n'est pas le résultat d'une expertise technique indépendante.
+
+Une autorisation, c'est une capacité. Une déclaration, c'est ce qu'un éditeur affirme faire. Ni l'une ni l'autre ne montre à elle seule ce que le programme fait réellement.
+
+Pour trancher, il faudrait examiner le fichier de l'application, ses autorisations, les bibliothèques qu'il contient et son comportement dans un environnement isolé. Je n'ai pas fait ces tests.
+
+[serious, measured voice] Donc : malveillance, indéterminée. Ce qui me paraît louche n'est pas une preuve. Et l'absence de preuve de malveillance n'est pas une preuve d'innocuité.
+
+[long pause]
+
+Deuxième hypothèse. Et si c'était simplement un informaticien qui a découvert le vibe coding ?
+
+Le vibe coding, c'est décrire un logiciel à une intelligence artificielle et lui faire écrire puis modifier le code. Avec les bonnes compétences, on peut accélérer énormément la production.
+
+Regardez les noms techniques des applications. Leurs identifiants commencent notamment par le même préfixe, com point mext. Leurs fiches ont des descriptions très développées. L'une d'elles, celle de Mermaid Live Editor, nous explique tout ce qu'on peut faire avec son éditeur de diagrammes.
+
+[pause] [amused, incredulous] Sur iPhone et iPad.
+
+Je suis sur le Play Store. C'est une fiche Android.
+
+Une description réutilisée ? Un copier-coller entre deux plateformes ? Une intelligence artificielle qui a oublié sur quelle planète elle travaillait ?
+
+Un être humain est aussi capable de faire cette erreur. Je ne peux pas remonter de cette phrase aux outils qui ont produit le logiciel. Même le préfixe commun ne démontre pas que les applications partagent leur code.
+
+Compatible avec une production individuelle à partir d'un modèle réutilisable. Mais impossible d'en déduire les outils, les compétences ou l'identité de son auteur.
+
+[long pause]
+
+Troisième hypothèse. Une entreprise qui cherche un modèle économique en industrialisant le vibe coding.
+
+Et là, il y a un indice plus concret. Sur les fiches du magasin, derrière Whales Growth figure le nom d'une société à Shanghai.
+
+Les applications proposent des achats intégrés. Certaines reprennent des noms déjà connus dans l'informatique.
+
+Prenons SQLZoo. Il existe déjà un site d'apprentissage du SQL qui porte ce nom, et qui autorise largement la réutilisation de son matériel. Autre exemple : un titre d'application réunit Mumble, TeamSpeak et Mumla. Ce sont des projets ou produits distincts. Ça pourrait attirer des gens qui recherchent chacun de ces noms.
+
+Une stratégie possible : occuper un maximum de petits marchés, à moindre coût, et voir ce qui prend. Ce modèle de référencement existait avant l'IA générative.
+
+Sur plusieurs fiches, il est affiché cent téléchargements ou plus. Certaines en affichent encore moins. Ces seuils ne disent pas combien de personnes ont payé, ni ce que coûte la production.
+
+[pause] [reflective] Alors est-ce rentable ? Je n'en sais rien. Est-ce une entreprise qui emploie cinquante personnes ? Je n'en sais rien non plus. Une société peut parfaitement être constituée d'une seule personne.
+
+Les trois hypothèses ne s'excluent pas forcément. Utiliser l'IA ne nous renseigne ni sur l'utilité d'un logiciel, ni sur l'intention de son auteur.
+
+Voilà la limite de notre enquête.
+
+[long pause]

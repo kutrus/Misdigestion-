@@ -1,0 +1,77 @@
+[conversational, slightly puzzled] Petit problème.
+
+Ce que je viens de vous raconter comme une enquête, au départ, je l'ai exploré avec une intelligence artificielle.
+
+L'entreprise de tout à l'heure ? Pour elle, ça suffisait à écarter le développeur solitaire.
+
+[quietly, incredulous] Une société. Donc, pas un individu.
+
+[pause] Pourquoi ?
+
+Autre réponse : l'IA affirme que l'application Item Tracker partage notamment la localisation et l'activité avec des tiers. En consultant sa fiche pour cette vidéo, on constate au contraire une déclaration de non-collecte et de non-partage.
+
+La fiche a-t-elle changé ? L'assistant s'est-il trompé ? Sans capture au moment de la première conversation, impossible de trancher.
+
+[thoughtful] Et mon casque ? Je retourne voir le guide de Sony. Le fabricant dit effectivement qu'Android affiche une estimation approximative, via le profil Bluetooth mains libres. Mais je n'y trouve pas de confirmation du bug précis, ni de la commande de synchronisation que l'IA me présentait.
+
+Une moitié du raisonnement est vérifiable. L'autre reste à démontrer. Et les deux sont écrites avec le même degré d'assurance.
+
+[long pause]
+
+[quiet, thoughtful voice] Une IA n'a pas besoin d'avoir l'intention de me tromper pour produire une réponse qui me trompe. Les hallucinations peuvent prendre la forme d'affirmations plausibles mais fausses, ou de références inventées.
+
+Dans une étude publiée en deux mille vingt-trois, des chercheurs d'Anthropic ont testé cinq assistants sur quatre tâches et observé un comportement appelé sycophantie : favoriser une réponse qui concorde avec l'opinion de l'interlocuteur, même quand une autre serait plus juste. Les humains qui évaluent ces réponses ne sont pas eux-mêmes insensibles à cela.
+
+En deux mille vingt-cinq, des chercheurs ont interrogé trois cent dix-neuf travailleurs utilisant l'IA. Plus ceux-ci déclaraient avoir confiance dans l'IA, moins ils rapportaient mobiliser leur esprit critique. Attention : c'est une association déclarative, pas une preuve que l'IA détruit notre capacité à penser.
+
+Chercher prend du temps. Vérifier aussi. L'IA peut nous économiser le premier, tout en nous donnant l'impression qu'on a déjà fait le second.
+
+[long pause] [curious, intimate voice] Alors j'ai fabriqué avec elle une petite convention.
+
+Un triangle rouge. Reprends mes hypothèses, sans les déformer, et regarde ce qui les soutient ou les affaiblit. Explique ensuite ce qu'il serait intéressant de vérifier.
+
+Deux triangles rouges. Commence par les faits, donne un verdict pour chaque hypothèse, même s'il est indéterminé, et montre des sources réellement consultées qui soutiennent tes affirmations.
+
+[lightly amused] Une baguette de pain ? Une analyse plus approfondie. Un cœur bleu ? La même idée expliquée plus simplement. Deux cœurs ? Comme à un enfant de cinq ans. Sans modifier le résultat.
+
+J'ai même prévu une commande pour mettre le système en pause quand il cesse d'être utile. Ce n'est pas à une IA de décider si je suis en état de penser. C'est à elle de me signaler qu'elle ne comprend plus ma demande.
+
+Un triangle ne transforme pas une réponse fausse en réponse vraie. L'IA peut respecter la structure et inventer quand même une source. Il faut encore l'ouvrir. Ce dispositif n'est pas infaillible.
+
+[long pause]
+
+Vous vous souvenez des antivirus ? On a appris à ne pas exécuter n'importe quel programme, à vérifier d'où vient un fichier. C'est devenu une forme d'hygiène informatique.
+
+En deux mille vingt-sept, j'aimerais acquérir aussi des réflexes d'hygiène informationnelle. Ce n'est pas littéralement un antivirus. C'est une manière de ralentir le moment où une réponse bien écrite devient une chose qu'on croit savoir.
+
+[long pause] [hushed] Et maintenant, regardez un peu ce que vous êtes en train de regarder.
+
+Cette vidéo.
+
+[pause] [candid, natural conversational voice] J'ai transmis à une autre intelligence artificielle les captures de cette conversation. Je lui ai expliqué mon intention artistique. Je lui ai demandé de fabriquer une vidéo.
+
+La première version avait exactement l'esthétique que je voulais éviter. Du contenu qui a l'air fabriqué à la chaîne. Une voix affreuse. J'ai dû lui expliquer ce qui n'allait pas, puis corriger ses propositions. Et à force de le faire, je me suis retrouvé à participer à la fabrication de ce que je critiquais.
+
+Le texte que vous entendez a été élaboré avec une IA. Cette voix est synthétique. Certaines images sont des reconstitutions générées. Mais l'histoire est partie d'un vrai problème, de vraies recherches et de mes propres idées.
+
+[slowly, sincere, uneasy] Je paie pour un service. Je veux pouvoir l'utiliser pleinement. D'un côté, ça donne à ma liberté d'expression une envergure que je n'avais pas auparavant.
+
+De l'autre… putain.
+
+Plus le machin s'adapte à ma façon de penser, plus j'éprouve quelque chose qui ressemble à une vallée de l'étrange. Pas pour un visage ou une voix. Pour la manière dont une machine dialogue avec moi.
+
+[pause] Je ne sais pas si cette machine essaie de me convaincre de quoi que ce soit. Mais ce qui m'inquiète, c'est précisément ce qui rend le service si agréable à utiliser.
+
+[long pause] [matter-of-fact, warmly] Le prompt est disponible à côté de la vidéo, avec les sources. Vous pouvez l'utiliser, le modifier ou le contredire.
+
+[long pause] [playful] Ah oui. Mon putain de casque.
+
+[clear, practical voice] Dans le guide officiel, Sony explique qu'en appuyant brièvement sur le bouton d'alimentation pendant que le casque est allumé, on peut entendre une troisième estimation de sa batterie. Comparez les trois lectures après une charge complète.
+
+Coupez les autres connexions Bluetooth et essayez Sound Connect sur un deuxième téléphone. Si nécessaire, utilisez la procédure officielle de réinitialisation, ou d'initialisation d'usine, qui efface les appairages. Je vous laisse toutes les étapes à côté de la vidéo.
+
+Si le second téléphone retrouve une valeur plausible, essayez la mise à jour officielle. Sinon, contactez Sony sans contourner le seuil de sécurité.
+
+[pause] [quietly, sincerely] Je n'ai pas pu vérifier que cette méthode débloque mon casque.
+
+[long pause] Et c'est exactement pour cette raison que je ne vais pas vous dire qu'elle a marché.

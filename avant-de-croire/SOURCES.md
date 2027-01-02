@@ -30,3 +30,12 @@ La comparaison avec les antivirus est une métaphore de l'hygiène numérique, p
 
 ## Post-scriptum
 Voir [POSTSCRIPTUM.md](POSTSCRIPTUM.md) pour les étapes et les liens officiels de dépannage. Le problème physique n'a pas été déclaré résolu sans test.
+
+## Complément d’enquête V3 — 2 janvier 2027
+
+- [Bluetooth Debugger & Inspector, Google Play](https://play.google.com/store/apps/details?id=com.mext.bthelper) : outil effectivement présent au catalogue Whales Growth. La fiche annonce l’inspection de périphériques, la lecture et l’écriture de données, l’export de journaux et la mise à jour de firmware. Les fonctionnalités sont des déclarations de l’éditeur, non des fonctions testées. La recherche d’un débogueur Bluetooth après les applications Sony est le chaînon rapporté par l’auteur entre le casque et le catalogue.
+- [Autorisations Bluetooth, Android Developers](https://developer.android.com/develop/connectivity/bluetooth/bt-permissions?hl=fr) : les autorisations de découverte et de connexion aux périphériques proches sont normales pour certains outils Bluetooth. Elles ne démontrent ni innocuité ni malveillance.
+- [Lee et al., étude et publication CHI 2025, Microsoft Research](https://www.microsoft.com/en-us/research/publication/the-impact-of-generative-ai-on-critical-thinking-self-reported-reductions-in-cognitive-effort-and-confidence-effects-from-a-survey-of-knowledge-workers/) : 319 travailleurs du savoir interrogés, résultats déclaratifs associatifs et non démonstration d’un déclin causal.
+- [ElevenLabs, bonnes pratiques Eleven v4](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices) et [guide des pauses](https://elevenlabs.io/blog/how-to-add-pauses-in-ai-voiceover) : narration dirigée par balises audio entre crochets, pas par SSML. 
+
+Les trois hypothèses (malveillance, production individuelle assistée par IA, entreprise industrialisant la production assistée par IA) restent indéterminées quant aux intentions et aux procédés effectifs. Elles ne sont pas mutuellement exclusives. La présence d'une société dans la fiche établit une identité déclarée, pas le nombre de ses membres. Les fiches Google Play ont été revérifiées le 2 janvier ; le débogueur, Mermaid Live Editor, SQLZoo, Item Tracker et Mumble Voip figurent bien dans le catalogue. Aucun APK n'a été exécuté ni audité au cours de cette nouvelle vérification.
